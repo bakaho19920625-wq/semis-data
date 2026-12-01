@@ -1,4 +1,4 @@
-last_us_as_of: '2026-11-30'
+last_us_as_of: '2026-12-01'
 reported_urls:
 - https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-reports-third-quarter-2026-financial-results.html
 - https://stockti.com/earnings-calendar/oct-26-30-2026
@@ -71,36 +71,44 @@ reported_urls:
 - https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/
 - https://vistapglobal.com/stocks-rally-into-month-end-november-30-2026-nasdaq-jumps-1-45-as-ai-trade-rebounds-summit-therapeutics-soars-and-cybersecurity-climbs-on-way-to-jobs-data-ant-eprx-googl-modd-mu-nflx-n/
 - https://www.stocktitan.net/articles/stock-market-today-live-november-30-2026
+- https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm
+- https://www.gurufocus.com/news/9233427/marvell-technology-mrvl-q3-fy2027-gaap-eps-of-075-beats-054-estimate-revenue-of-3155b-slightly-misses
+- https://www.stocktitan.net/articles/stock-market-today-live-december-1-2026
+- https://finance.yahoo.com/markets/article/nvidia-broadcom-lead-500b-rally-as-chips-get-their-best-start-to-december-in-nearly-30-years-211320709.html
+- https://finance.yahoo.com/markets/stocks/articles/us-10-yield-rises-past-145401381.html
+- https://247wallst.com/investing/2026/12/01/traders-now-see-the-fed-hiking-rates-in-december-and-again-in-january/
 review_candidates:
-- 上げの引き金の第一段階：VIX÷VIX3M 1.00→0.97で「1未満」が成立（vol_term、tight・unwinding）、VIX 25割れも継続（21.96）で3条件のうち2つ。SOXの11/5終値9,011.14の上は11/27・11/30の2日目（11/30 9,438.71、9,011.14はいまから−4.5%。12/3の終値で5日目）
-- 10年実質金利 DFII10 2.79%（11/27）、21本 +15bp（基準10/27の2.64%。週次は11/25の2.73%・+7bpで X1 −1→0）→ X1 と上げの引き金のファンダ条件（FOMC後も±10bp以内）の点検材料。5本は−9bp
-- 11/27の段階の改訂：USD/KRW 1,333.00→1,343.53でSKHYプレミアム 43.51%→44.64%、D5 +1→0、D 15.0→12.5、TECHNICAL 9.8→9.0（levels_prev・history_levels.csv。週次 LEVELS の D5 +1・D 15.0 は報告値）。11/30は D5 0→−1（36.63%、20日平均42.54%）、S3 0→−1、S5 −2→−1、S 7.5・D 10.0・TECHNICAL 8.2
-- 対中：NVIDIA が輸出規制の順守体制を拡大（最高コンプライアンス責任者、一部の米国外クラウドに設置場所の確認の仕組み。StockTitan 11/30）、Huang CEO が12/1に下院3委員会へ非公開の説明・12/3に上院銀行委員会（Vista Partners・24/7 Wall St. 11/30）→ X3
-- 韓国：株価安定基金の資金の払い込み要請、SK hynix の1日あたりの自社株買いを11/30に倍増（24/7 Wall St.）。KB証券の推計で2027年の HBM のDRAMウェハー比率32%（今年22%）、2028〜29年分を前払い・長期契約で確保 → M5・HBM の確認材料。Microchip がDC事業を PMC Solutions として分離（上場は12〜18か月以内、Vista は2027年4月）・12月期の売上見通しを引き上げ（StockTitan、会社リリース未確認）→ E1
-- 米国株側：長く持つ分の目安 40%→60%（composite 40→60）、先導株 66→75（半導体は SWKS の1のまま）、S&P500 は上げ188・下げ313。公式ステージは週足11/27のまま。底の局面は反発中・二番底待ち（SOXX 137.91、起点比+4.56%、30週線の−20%≈139.96の手前で底の目安の「−20%以下」が外れる位置）
+- 上げの引き金の第一段階：SOXの11/5終値9,011.14の上が3日目（11/27・11/30・12/1。12/1 9,883.19で9,011.14はいまから−8.8%、12/3の終値で5日目）。VIX 25割れ（19.26）・VIX÷VIX3M 1未満（0.927）は成立のまま。第二段階の半導体SMA50上比率 9.5%→21.4%（30%まであと4銘柄）、SOX 10,447まで+5.7%、S 12.5
+- 米10年金利 ^TNX 5.054%（+2.66%、5%超え）、「12月に続き1月の利上げも」の見方（24/7 Wall St. 見出し、12/1）、JOLTS 10月 770万件（StockTitan）。DFII10 2.78%（11/30）、21本 +11bp（基準10/28 2.67%）で ±10bp の外のまま → X1・X2 と上げの引き金のファンダ条件
+- Marvell FQ3 FY2027：売上 US$3.155B（+52%）、DC US$2,650.4M（+75%）、FQ4 ガイダンス US$3.900B±5%（FQ3比+23.6%、DC は前年の2倍超）、2028年度の売上見通しを引き上げ（SEC 8-K Ex.99.1、12/1）→ E1 の材料、F2026-11-27-2 の条件に当たる。Lumentum 買収は S-4 提出、2027年末までの完了を目指す
+- 11/30の段階の改訂：SOXXの出来高の確定で上昇/下落出来高比 0.7997→0.80以上、S3 −1→0、S 7.5→11.2、TECHNICAL 8.2→10.8（levels_prev／scores_prev。history_levels.csv の11/30の行は報告値のまま）。12/1は S 12.5（S2 −2→−1、S3 0→−1）、D 10.0→15.0（D5 −1→+1、SKHYプレミアム 37.19%→41.09%）、TECHNICAL 13.2
+- セクター：底の目安 2/3→1/3（SOXXの30週線比 −21.17%→−17.19%で「−20%以下」が外れた。局面は反発中・二番底待ちのまま、起点比 +9.83%）、短期の帯 0/4→3/4（SPY・XLK・IGV が緑、ハードは赤）、次の候補 2→4（ENTG・MPWR）、リーダー・中立・ラガード 11・19・12→9・22・11、半導体のRS線EMA21上 6→15
+- 米国株側：長く持つ分の目安 60%→80%（composite 60→80）、megacap_led 真→偽、S&P500・SPY が SMA200 を上抜け、先導株 75→77・半導体 1→3（ENTG・SWKS・TXN）。Tapeレジーム C のまま、分配日 S&P 9・ナスダック総合 6、FTD なし。テック内部 broad_decline（64.9%）
 pending_forecast_resolution:
-- F2026-11-27-2：Marvell の FQ4 FY2027 ガイダンス中央値 ≥ FQ3 実績（12/1 決算、期限12/5）→ 12/2 朝の日次で結果を確認、判定は週次
-- F2026-11-13-2：年内のFF金利上限の引き上げ → 12/8〜9会合の0.25ポイント利上げの織り込みが続く（Vista Partners 11/30）。判定は12/9の声明で
-- F2026-11-06-2：テキサスのTCEQの停止の公式発表による解除・条件付き再開 → 知事室・TCEQの公式発表の確認が要るまま（11/30も e は調べず）
+- F2026-11-27-2：Marvell の FQ4 ガイダンス中央値 US$3.900B ≥ FQ3 実績 US$3.155B（SEC 8-K Ex.99.1、12/1）→ 条件に当たる。判定は次回週次（期限12/5）
+- F2026-11-13-2：年内のFF金利上限の引き上げ → 12/8〜9会合。12/1は「12月に続き1月も利上げ」の見方の見出し（24/7 Wall St.）。判定は12/9の声明で
+- F2026-11-06-2：テキサスのTCEQの停止の公式発表による解除・条件付き再開 → 知事室・TCEQの公式発表の確認が要るまま（12/1も e は調べず）
 - F2026-11-06-1：CoreWeave・Nebiusの3Qは出たが、受電・引き渡し・課金開始の日付は未確認
-- F2026-10-30-4：12/31終値が10,688.80以上。11/30終値9,438.71で条件まで+13.2%
-- F2026-11-13-3：11/16〜12/31にSOXが10,447以上を5営業日連続。11/30も0日（条件まで+10.7%）
-- F2026-11-13-5：SOXXの2027-05-07終値が131.90超。11/30終値137.91（上）
-- F2026-11-20-1：SOXXの12/31終値が118.71以上。11/30終値137.91
-- F2026-11-20-3：VIXの12/31終値が25未満。11/30終値21.96
+- F2026-10-30-4：12/31終値が10,688.80以上。12/1終値9,883.19で条件まで+8.2%
+- F2026-11-13-3：11/16〜12/31にSOXが10,447以上を5営業日連続。12/1も0日（条件まで+5.7%）
+- F2026-11-13-5：SOXXの2027-05-07終値が131.90超。12/1終値144.86（上）
+- F2026-11-20-1：SOXXの12/31終値が118.71以上。12/1終値144.86
+- F2026-11-20-3：VIXの12/31終値が25未満。12/1終値19.26
 - F2026-11-27-1：TSMC 11月売上の前年比 +40%以上（12/10ごろ）。F2026-11-27-3：Nanya 11月売上 ≥ NT$46,476M（12月上旬）
-- F2026-10-30-3・F2026-11-06-5：TrendForce 1Q27 DRAM予測+5%以上／NAND予測0%以上。12月下旬〜1月上旬のリリース待ち（「TrendForce の DRAM の警告」の見出しは11/27の発表に当たるとみられ、週次で反映済み）
+- F2026-10-30-3・F2026-11-06-5：TrendForce 1Q27 DRAM予測+5%以上／NAND予測0%以上。12月下旬〜1月上旬のリリース待ち
 unconfirmed_next_daily:
-- MRVL・CRDO 決算（12/1）の結果：FQ4 ガイダンス、カスタム半導体・光の受注、設置場所・電力の発言
-- Huang CEO の12/1（下院3委員会、非公開）・12/3（上院銀行委員会）の発言と、輸出規制・中国への横流しに関する当局の反応
-- QCOM の11/30の下げ（−4.76%、出来高は20日平均の1.43倍、SMA50・SMA200割れ）の理由
+- CRDO 決算（12/1 引け後）の結果：ガイダンス、光・通信チップの受注、設置場所・電力の発言。MRVL・CRDO の12/2の値動き
+- Marvell の説明会の発言（カスタム半導体・光の受注、設置場所・電力）と、売上のコンセンサス比（gurufocus の見出しは「わずかに下回る」）
+- Huang CEO の12/1（下院3委員会、非公開）の中身と12/3（上院銀行委員会）の発言、輸出規制・中国への横流しに関する当局の反応
+- NVIDIA の SpaceX と設計した宇宙向けコンピューター、Cerebras との複数年契約の会社発表の原文（StockTitan 12/1 の記述のみ）
+- ISM製造業・建設支出（12/1）の結果、12/4 雇用統計の予想
+- QCOM の11/30の下げ（−4.76%、出来高は20日平均の1.43倍）の理由
 - Microchip の PMC Solutions の分離と12月期の売上見通しの引き上げの会社リリースの原文（数字）
 - SK hynix の自社株買いの倍増と韓国の株価安定基金の払い込みの規模・期間（一次）、KB証券の HBM 推計の原文
 - Kioxia と NVIDIA の SSD で GPU のメモリーを広げる発表の日付と中身
 - 11/27期限の中国のガリウム・ゲルマニウム・アンチモン禁輸の停止措置の延長・失効の公式発表（商務部）
 - PUCT 11/19 会合の結果（監査の進捗、Batch Zero の新期限）。TCEQの再開の公式文書、ERCOTの系統接続の審査の扱い。12/10 の ERCOT 監査結果の提出
-- 追跡案件5社（ORCL・CRWV・NBIS・IREN・GLXY）の受電・引き渡し・課金開始の予定変更、新規調達の条件。IREN決算の日付
-- ISM製造業・建設支出の日付と結果、JOLTS（12/1 10:00 ET）の結果
+- 追跡案件5社（ORCL・CRWV・NBIS・IREN・GLXY）の受電・引き渡し・課金開始の予定変更、新規調達の条件。IREN決算の日付。Hut 8 の18年・72億ドルの AI DC 賃貸（追跡外）の相手と稼働時期
 - VIXの11/23の日中安値15.39（異常値とみられる）が直るか
 notes:
 - 2026-10-27・10-28・10-29 08:54 JST：朝の定期ワークフローが起動せず、手動で再実行。定期実行は10/27 01:32 UTCの1回のみ
@@ -147,3 +155,5 @@ notes:
 - 2026-11-27：休場日11/26に VIX（26.80）・USD/KRW（1,342.97）・USD/JPY（159.215）とアジア株の行があり、table の前日比はその行が基準（VIX −11.16%、11/25比では−15.84%＝market-data の値）。11/25のUSD/KRWが1,343.27→1,342.65に改訂され、11/25のSKHYプレミアムは44.94%（報告）→44.88%。11/25のUSD/JPYも159.14→159.26に改訂。11/25の売買代金の50日平均比は出来高の確定で SPY 1.37→1.38、QQQ 1.58→1.61、SOXX 1.17→1.18、半導体の合計の5日平均比 0.87→0.89（history_rebound.csv）、SOXLの11/25の出来高比 2.01→2.08。11/25の段階・スコア・セクターの状態は報告値のまま（levels_prev・history_levels.csv・history_health.csv が一致）。11/25の日次の8節の曜日の誤り（12/1は火曜、FOMCは12/8火〜9水）を11/27の日次の10節で訂正
 - 2026-12-01 07:45 JST：7:21定期実行の時点で data は基準日 11-27 のままで、流れの側が 2026-11-30T22:21:58Z に refresh/request.txt の push でデータ更新を起動。prices 22:23:00Z（83/83銘柄）、data 生成 22:23:52Z、run_status 22:23:54Z（全ステップ success）の終値のデータで11/30分を作成。取得失敗なし（前日のSOXLのstale:2dは解消、11/27の値36.57が入った）。market-data signals.json も基準日 11-30（生成 22:11:48Z）、公式ステージは週足 11/27週末。fuel_latest.yaml は11/13週（更新 11/22 09:22 JST）。Web確認6回（検索3〔うち拡張1〕・取得3〔24/7 Wall St.・Vista Partners・StockTitan の11/30を使用〕。最初の検索1回と QCOM の検索1回は11/30の記事がなく不使用）。e（DC規制）は調べず。点検は合格（注意1：分量 約26,600字）
 - 2026-11-30：11/27のUSD/KRWが1,333.00→1,343.53に改訂され、11/27のSKHYプレミアムは43.51%（報告）→44.64%、11/27の D5 +1→0・D 15.0→12.5・TECHNICAL 9.8→9.0（levels_prev と history_levels.csv が一致。週次11/27は報告値を使用）。11/27のUSD/JPYも159.515→159.281。土曜11/28に USD/KRW 1,333.90・USD/JPY 159.515 の行があり、table の為替の前日比はその行が基準（11/27比は USD/KRW −1.31%、USD/JPY +0.15%）。11/27の売買代金の比・セクターの状態は報告値のまま（history_rebound.csv・history_health.csv）。table の VIX の1週（−17.51%）は休場日11/26の行を含む5本前（11/23）が基準（market-data の1週は−38.81%＝11/20比）。VIXの11/23の日中安値15.39は直らず low20 に残る
+- 2026-12-02 07:35 JST：7:21定期実行の時点で朝の自動更新は完了済み（prices 21:59:43Z〔83/83銘柄〕、data 生成 22:00:43Z、run_status 22:00:47Z、全ステップ success）で、流れの側の更新の起動はなし。終値のデータで12/1分を作成。取得失敗なし。market-data signals.json も基準日 12-01（生成 22:02:04Z）、公式ステージは週足 11/27週末。fuel_latest.yaml は11/13週（更新 11/22 09:22 JST）。Web確認6回（検索4〔うち拡張2〕・取得2〔SEC の Marvell 8-K Ex.99.1・StockTitan 12/1 を使用〕。最初の検索1回は2025年の Marvell の記事ばかりで不使用。Yahoo・24/7 Wall St.・gurufocus は見出しのみ）。e（DC規制）は調べず。点検は合格（注意1：分量 約27,000字）
+- 2026-12-01：11/30のSOXXの出来高の確定で上昇/下落出来高比 0.7997→0.80以上となり、11/30の S3 −1→0・S 7.5→11.2・TECHNICAL 8.2→10.8（daily_signals.json の levels_prev／scores_prev は計算し直した値。history_levels.csv の11/30の行は報告値のまま）。11/30のUSD/KRWが1,325.97→1,331.47に改訂され、11/30のSKHYプレミアムは36.63%（報告）→37.19%（D5 −1 は同じ）。11/30のUSD/JPYも159.527→159.561。12/1の前日比は改訂後が基準。11/30の売買代金の50日平均比は出来高の確定で SPY 1.13→1.16、QQQ 0.96→1.01、SOXX 0.87→0.89、半導体の合計の5日平均比 0.87→0.88（history_rebound.csv）。table の VIX の1週（−26.93%）は休場日11/26の行を含む5本前（11/24）が基準。VIXの11/23の日中安値15.39は直らず low20 に残る
