@@ -12,6 +12,7 @@
   読み方は market-data の 05 の7節（多い＝売る物が少なく買い戻しで上がりやすい位置だが上がる保証ではない／半分ほど／少ない＝買い戻しはほぼ一巡）。
   半導体側では集めない。
   届かなければ「未取得」
+  `inputs` のうち、`percentile` があり `as_of` が週次の基準日から14日以内のものが2つ未満の週は、棒と割合に「（古いデータ：○/○ 週。いまの値は判定できず）」と添える（値の転記と YAML の FLOWS_CREDIT.fuel はそのまま。米国株側の日次・半導体の日次と同じ扱い）。
   ②信用の市場の値（表1つ）：行＝CRWV 5年CDS、CRWV 社債（銘柄と利回り）、ORCL 5年CDS、証拠YAMLにあるそのほかの発行体、HYスプレッド（BAMLH0A0HYM2）、CCC格（BAMLH0A3HYC）。
   列＝今回、前回、変化、基準日、出典と状態。
   CDS・社債利回りは報道値（reported_unverified）、HY・CCC は FRED の機械取得（manifest の macro.latest。chg_5obs・chg_21obs も使う）。
