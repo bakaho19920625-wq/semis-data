@@ -1,45 +1,36 @@
 # SEMI_EVIDENCE
 EVIDENCE_VERSION: v7.3
 AS_OF:
-  market: 2026-11-27
-  collected: "2026-11-28 10:19 JST"
-  previous_report: 2026-11-20
+  market: 2026-12-04
+  collected: "2026-12-05 10:35 JST"
+  previous_report: 2026-11-27
 BUDGET:
-  searches_used: 13
+  searches_used: 14
   fetches_used: 15
   limit: 30
   sec_checks_used: 2
   stopped_early: false
-  note: "合計28回（検索13・取得15）で上限30の手前で終了。内訳：P1-4 価格 検索2・取得5（247wallst は PROVENANCE で送信されず＝1回に数える、XenoSpectrum、TrendForce リリース3本、TrendForce News 11/17）、P1-5 対中 検索2・取得1（Ga/Ge、BIS＝Morgan Lewis）、P1-6 マクロ 検索1・取得1（BEA）、P1-7 の a・b・e は6回ちょうど（テキサス 検索2・取得2〔TechTarget は 9/24 の旧記事〕、案件 検索1・取得1〔IREN の転載ページは client_error〕、e は追加の検索なし）、f は別枠で検索1・取得1（2025年の旧記事）、g は月1回の項目で今回は対象外、SOXL の補い 検索1・取得1（日付なしの値で不採用）、P2-10 検索1・取得1（Kioxia）、P2-12 E3 検索1・取得1、P2-9 検索1。P1-1〜P1-3 は期間内の対象の発表がなく検索なし（ADI は日次11/24 の 8-K の転記）。取得15回のうち失敗2回、旧記事2回。SEC確認は data.sec.gov に届かず2回（シェル curl＝プロキシ CONNECT 403、WebFetch＝PROVENANCE）。日次11/23〜11/27 の報道は予算に数えず転記"
+  note: "合計29回（検索14・取得15）で上限30の手前で終了。内訳：P1-1 検索1・取得1（NVIDIA の 10-Q＝Crypto Briefing）、P1-3 検索1（Nanya・Winbond の11月売上、見つからず）、P1-4 検索1・取得2（TrendForce 12/1、Kyunghyang）、P1-5 検索1・取得1（S&P Global）、P1-6 検索1（2025年の記事のみ）、P1-7 の a・b・e は6回ちょうど（テキサス 検索2・取得2〔Utility Dive は 8/21 の旧記事〕、IREN 検索1・取得1〔streetinsider は client_error〕、e は日次の転記で追加なし）、g は月1回の項目で取得2回（census.gov は WebFetch＝PROVENANCE_REQUIRED、curl＝CONNECT 403）を P1-7 の6回とは別に数えた、f は別枠で検索1・取得1（AI Weekly、11/20 の値）、13 DRAM ETF 検索1・取得3（Roundhill 1回目は PROVENANCE_REQUIRED、検索で出たURLで2回目に取得、Cboe）、P2-8 検索1、P2-9 検索1、P2-10 検索1・取得1（Kioxia 11/26）、P2-12 検索1・取得1（Yahoo の古い表示で不使用）。取得15回のうち失敗・不使用5回。SEC確認は data.sec.gov に届かず2回（シェル curl＝CONNECT 403、WebFetch＝PROVENANCE_REQUIRED）。P1-1 の Marvell・Credo・Microchip、P1-5 の召喚状・証言、P1-6 の雇用統計などは日次11/30〜12/4 の報道・8-K の転記（予算に数えず）"
 DATA_NOTES:
-  github_us_as_of: 2026-11-27
-  run_status: "prices/macro/fundamentals/snapshot/health/rebound/signals すべて success（run_utc 2026-11-27T22:23:17Z、82行、missing_tickers なし、prices_failed は SOXL のみ）"
+  github_us_as_of: 2026-12-04
+  run_status: "prices/macro/fundamentals/snapshot/health/rebound/signals すべて success（run_utc 2026-12-04T22:23:19Z、82行、missing_tickers なし、prices_failed なし。prices_manifest は83銘柄すべて ok、tickers_behind_us なし）"
   missing_filled_from_web: []
-  ret_1w_note: "11/26 の休場で、data ブランチの ret_1w（5営業日）は 11/19 終値比。前回 AS_OF（11/20 終値）との比較は FUNDAMENTAL_LEVELS で計算した"
   flags_checked:
-    - flag: "SKHY: adr_ratio_or_data_suspect, short_history:99"
-      result: "比率の再確認はしない（1 ADS＝普通株0.1株、SEC 424B4 2026-07-09、確認済み。manifest の local_shares_per_ads 0.1 と一致）。終値の整合：ADS 119.50（11/27、+7.52%、1週 +0.25%）、原株 000660.KS 1,110,000ウォン（11/27、+5.41%、1週 −0.27%）、USD/KRW 1,333.0（11/27）。理論ADS価値 1,110,000×0.1÷1,333.0＝US$83.27、プレミアム43.51%（計算 43.51%、manifest と一致。20日平均42.69%、20日レンジ24.21〜61.2%）。direction_match false（1週で ADS +0.25%・原株 −0.27%、差は小さい）。KRX終値（韓国15:30）は米国の同じ日付の終値の約14.5時間前で、11/26 は米国が休場（感謝祭）のため ADS は 11/25→11/27 の2日分、原株は 11/26・11/27 の2営業日分を映す（manifest の timing_note）"
-    - flag: "DRAM: short_history:166"
-      result: "設定日2026-04-02（Roundhill 公式ページで確認済み）と整合。終値37.57（11/27、+7.87%、1週 −2.24%）"
+    - flag: "SKHY: adr_ratio_or_data_suspect, short_history:104"
+      result: "比率の再確認はしない（1 ADS＝普通株0.1株、SEC 424B4 2026-07-09、確認済み。manifest の local_shares_per_ads 0.1・ratio_source と一致）。終値の整合：ADS 132.32（12/4、−5.77%、1週 +10.73%）、原株 000660.KS 1,253,000ウォン（12/4、−6.28%、1週 +12.88%）、USD/KRW 1,318.08（12/4）。理論ADS価値 1,253,000×0.1÷1,318.08＝US$95.06、プレミアム39.19%（計算 39.19%、manifest・adr_premium.csv と一致。20日平均42.93%、20日レンジ24.21〜61.2%）。direction_match true（1週で ADS・原株とも上昇、日次でも両方下落）。KRX終値（韓国15:30）は同じ日付の米国終値の約14.5時間前（manifest の timing_note）"
+    - flag: "DRAM: short_history:171"
+      result: "設定日2026-04-02（Roundhill 公式ページで確認済み）と整合。終値42.23（12/4、−5.25%、1週 +12.40%）"
     - flag: "^VIX: jump:2026-11-05"
-      result: "11/5終値28.18の実際の急騰（確認済み）。11/27は23.81（−11.16%、1週 −33.66%）。新しい jump フラグなし"
-    - flag: "SOXL: stale:2d（prices_failed: SOXL）"
-      result: "data ブランチの SOXL は last_date 2026-11-25（終値32.02、−1.78%）で 11/27 の値なし（11/26 は休場）。missing_tickers には入っていない。検索1回・取得1回（Yahoo の quote ページ）で補おうとしたが、ページは日付のない日中の値 46.92（前日終値 49.26）で 11/25 の 32.02 と合わず、採用しない（MARKET_FILL は unconfirmed）"
-  transcribed_from_daily:
-    - "NVIDIA の取締役会がフアン氏を CEO に戻した、AI 関連の買い戻し、12月利上げの織り込み（Yahoo Finance、日次11/23）"
-    - "ADI FQ4 FY2026 決算（Form 8-K Ex.99.1、日次11/24）、AI 関連の売りの再燃・Anthropic の公開価格割れ・12月利上げの織り込み95%・HPE FQ4（Yahoo Finance、日次11/24）"
-    - "米10月PCE・GDP 改定・新規失業保険申請、301条の新しい関税案、AI 関連株の日中の急落と戻り（Vista Partners、日次11/25）、韓国株の下落（見出し、日次11/25）"
-    - "メモリー株の戻りと『TrendForce の DRAM の警告』の見出し、半導体の戻りの理由、上海の DC の Blackwell（CNBC・Bloomberg の要約）、中国の半導体株の急伸、議会の輸出規制の証言の予定（Motley Fool・StockTitan、日次11/27）"
-    - "値動き（SOX 11/27 終値 9,186.71 等）は data ブランチ"
-  machine_generated: "2026-11-27T22:23:15Z"
+      result: "11/5終値28.18の実際の急騰（確認済み）。12/4は21.67（+17.39%、1週 −8.99%）。新しい jump フラグなし"
+  machine_generated: "2026-12-04T22:23:15Z"
   machine_source_kind: yahoo
   machine_status: ok
   machine_issues:
     - "sec_probe: unreachable（HTTP 403 'Undeclared Automated Tool'）のため全40社 Yahoo（階層4）。SEC経路の new_filings_since_prev は空。errors は空、notes は『SEC に到達できないため Yahoo に切り替え』の1件"
-    - "今回の収集でも SEC の XBRL API（data.sec.gov）に届かない：シェル curl はプロキシで CONNECT 403、WebFetch は PROVENANCE（許可要求に応答なし）。sec_check_urls の照合は実施できず（SEC確認2回を使用、4週連続）"
-    - "NVDA は latest_quarter.period_end が 2026-07-31 のまま（11/17 発表の FQ3〔2026-10-25期〕が Yahoo に未反映、2週目）。AMAT は 2026-07-31 のまま（11/12 発表の FQ4 が未反映、3週目）。TER は 2026-06-30 のまま（3Q26 未反映）。ADI は 2026-07-31 のまま（11/24 発表の FQ4 FY2026 が未反映）"
-    - "前回（2026-11-20T22:23:51Z 生成）から値が変わった会社なし（40社とも同じ四半期・同じ値。prev_generated_utc は 2026-11-27T14:47:15Z）"
-    - "META・ORCL・ARM の inventory は null（Yahooに項目なし）。GOOGL の days_prev_y・AMZN の revenue qoq／days_prev_q は null"
+    - "今回の収集でも SEC の XBRL API（data.sec.gov）に届かない：シェル curl はプロキシで CONNECT 403、WebFetch は PROVENANCE_REQUIRED（許可要求に応答なし）。sec_check_urls の照合は実施できず（SEC確認2回を使用、5週連続）"
+    - "NVDA は latest_quarter.period_end が 2026-07-31 のまま（11/17 発表の FQ3〔2026-10-25期〕が Yahoo に未反映、3週目）。AMAT は 2026-07-31 のまま（11/12 発表の FQ4 が未反映、4週目）。TER は 2026-06-30 のまま。ADI は 2026-07-31 のまま（11/24 発表の FQ4 が未反映、2週目）。MRVL は 2026-07-31 のまま（12/1 発表の FQ3 が未反映）、CRDO は 2026-07-31 のまま（12/1 発表の FQ2 が未反映）"
+    - "前回（2026-11-27T22:23:15Z 生成）から値が変わった会社なし（40社とも同じ四半期・同じ値。在庫日数10社・4社CapEx とも前回 evidence と同一）。prev_generated_utc は 2026-12-04T10:51:06Z"
+    - "META・ORCL・ARM の inventory は null（Yahooに項目なし）。GOOGL の days_prev_y・AMZN の revenue qoq／days_prev_q は null（継続）"
     - "AMZN の capex は basis に『純額（PaymentsToAcquireProductiveAssets）』とあるが、値 77,259 は10-Qの総額『Purchases of property and equipment』と一致（純額は 75,878、前々回確認）。定義表記のずれ（継続）"
 
 MACHINE_FUNDAMENTALS:
@@ -60,54 +51,96 @@ MACHINE_FUNDAMENTALS:
     - {ticker: GOOGL, item: capex, period_end: 2026-09-30, machine_value: 51355000000, sec_value: 51355000000, diff_pct: 0.0, result: confirmed, url: "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm", note: "10-Q照合を継承（9か月−6か月）"}
     - {ticker: AMZN, item: capex, period_end: 2026-09-30, machine_value: 77259000000, sec_value: 77259000000, diff_pct: 0.0, result: confirmed, url: "https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000040/amzn-20260930.htm", note: "10-Q照合を継承（総額。純額75,878M）"}
     - {ticker: META, item: capex, period_end: 2026-09-30, machine_value: 33942000000, sec_value: 33942000000, diff_pct: 0.0, result: confirmed, url: "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066773/meta-20260930.htm", note: "10-Q照合を継承（9か月−6か月）"}
-    - {ticker: MU, item: "inventory／revenue", period_end: 2026-08-31, machine_value: "10,372M／54,229M", sec_value: unconfirmed, diff_pct: null, result: no_data, url: "https://data.sec.gov/api/xbrl/companyconcept/CIK0000723125/us-gaap/InventoryNet.json", note: "XBRL API 未到達（4週連続）。8-K ex99.1（IR）で同じ値を一次確認済み（10月）"}
+    - {ticker: MU, item: "inventory／revenue", period_end: 2026-08-31, machine_value: "10,372M／54,229M", sec_value: unconfirmed, diff_pct: null, result: no_data, url: "https://data.sec.gov/api/xbrl/companyconcept/CIK0000723125/us-gaap/InventoryNet.json", note: "XBRL API 未到達（5週連続）。8-K ex99.1（IR）で同じ値を一次確認済み（10月）"}
     - {ticker: SNDK, item: "inventory／revenue", period_end: 2026-09-30, machine_value: "3,016M／11,031M", sec_value: unconfirmed, diff_pct: null, result: no_data, url: "https://data.sec.gov/api/xbrl/companyconcept/CIK0002023554/us-gaap/InventoryNet.json", note: "XBRL API 未到達。IRリリースで同じ値を一次確認済み"}
     - {ticker: WDC, item: "inventory／revenue", period_end: 2026-09-30, machine_value: "1,781M／4,381M", sec_value: unconfirmed, diff_pct: null, result: no_data, url: "https://data.sec.gov/api/xbrl/companyconcept/CIK0000106040/us-gaap/InventoryNet.json", note: "XBRL API 未到達"}
-    - {ticker: NVDA, item: revenue, period_end: 2026-07-31, machine_value: 96221000000, sec_value: unconfirmed, diff_pct: null, result: no_data, url: "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json", note: "今回の SEC 確認2回はこのURL（シェル curl＝CONNECT 403、WebFetch＝PROVENANCE）。FQ3 FY27（2026-10-25期）は Yahoo にも未反映。発表文の売上 US$115.8B（前回 EARNINGS）は pending_xbrl のまま"}
+    - {ticker: NVDA, item: revenue, period_end: 2026-07-31, machine_value: 96221000000, sec_value: unconfirmed, diff_pct: null, result: no_data, url: "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json", note: "今回の SEC 確認2回はこのURL（シェル curl＝CONNECT 403、WebFetch＝PROVENANCE_REQUIRED）。FQ3 FY27（2026-10-25期）は Yahoo にも未反映（3週目）。発表文の売上 US$115.8B は pending_xbrl のまま"}
   new_filings_since_prev: []
 
 EARNINGS:
-  - company: "Analog Devices（監視の40社。P1-1 の21社の外）"
-    period: "FQ4 FY2026（2026-11-01 ごろ終了の四半期）"
-    reported_on: 2026-11-24
-    revenue: "US$4,373M（機械取得の前四半期 FQ3 US$4,021.9M）"
-    yoy: "+42%（QoQ +8.7%〔計算：4,373÷4,021.9〕）"
-    segment_note: "前年比：産業 +55%、自動車 +21%、通信 +81%、民生 +7%。通年 US$15.18B（+38%）。調整後の営業利益率52.3%、調整後EPS US$4.06。棚卸資産 US$2,084M（前年 US$1,656M、+25.8%）。CEO『AIインフラ投資がデータセンターと半導体試験装置（ATE）の事業の大きな伸びを支えている』、2026年度の伸びの3分の2超は AI 中心ではない市場から。株価 11/24 −17.37%（出来高は20日平均の2.34倍、日次11/24）"
-    guidance: "FQ1 FY2027：売上 US$4.4B±0.15B、調整後の営業利益率 約50.5%、調整後EPS US$3.82±0.20"
-    guidance_vs_prior: "FQ1 中央値 US$4.4B は FQ4 実績 US$4,373M 比 +0.6%（計算）。調整後EPS の中央値 3.82 は FQ4 の 4.06 を下回る"
-    surprise: "unconfirmed（コンセンサス比は未取得。見出し『記録的な42%成長の後に横ばいの第1四半期見通し』〔gurufocus〕）"
-    source: "https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm（Form 8-K Ex.99.1、2026-11-24。日次11/24 で取得した値を転記）； https://www.gurufocus.com/news/9217261/analog-devices-stocks-fall-1049-as-flat-firstquarter-guide-follows-record-42-growth（見出し）"
+  - company: "Marvell Technology"
+    period: "FQ3 FY2027（2026-10-31 ごろ終了の四半期）"
+    reported_on: 2026-12-01
+    revenue: "US$3,155M（機械取得の前四半期 FQ2 US$2,739.3M）"
+    yoy: "+52%（QoQ +15.2%〔計算：3,155÷2,739.3〕）"
+    segment_note: "データセンター売上 US$2,650.4M（+75% YoY、売上の84%）。non-GAAP 粗利率58.4%、non-GAAP EPS US$1.11（GAAP EPS US$0.75〔gurufocus の見出し〕）。2028年度の売上見通しを 10/6 の説明会の値から引き上げ（金額は日次の転記の範囲で未確認）。Lumentum の買収（株式交換、LITE 1株＝MRVL 4.500株、11/2 発表）は 12/1 に Form S-4 を提出。完了時期は日次の転記『2027年末までの完了を目指す』と market-data の会社イベントの控え『2028年前半の見込み』で食い違う（未確認）。設置場所・電力による後ろ倒しの記述は決算リリースの範囲でなし（日次12/1）。12/2 の見出しは『Marvell の未達』（Bloomberg、未達の中身は記事になし）、株価 12/2 +0.16%・12/4 −5.91%（151.91、1週 +8.09%）"
+    guidance: "FQ4 FY2027：売上 US$3,900M±5%、non-GAAP 粗利率59.0〜60.0%、non-GAAP EPS US$1.47±0.09。データセンターは前年の2倍超の見込み"
+    guidance_vs_prior: "FQ4 中央値 US$3,900M は FQ3 実績 US$3,155M 比 +23.6%（計算）。FQ3 のガイダンスの前回値は未取得"
+    surprise: "unconfirmed（GAAP EPS は予想 US$0.54 を上回り、売上はわずかに予想を下回ったとの見出し〔gurufocus〕。コンセンサスの値は未取得）"
+    source: "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm（Form 8-K Ex.99.1、2026-12-01。日次12/1 で取得した値を転記）； https://www.gurufocus.com/news/9233427/marvell-technology-mrvl-q3-fy2027-gaap-eps-of-075-beats-054-estimate-revenue-of-3155b-slightly-misses（見出し）； /home/claude/market-data/reports/events/corporate_actions.yaml（MRVL-LITE、読むだけ）"
     source_kind: sec_8k
     tier: 1
     status: "confirmed（8-K の値、日次の転記）"
     pending_xbrl: true
-  - company: "NVIDIA（前回の決算分、継続）"
+  - company: "Credo Technology（監視の40社。P1-1 の21社の外）"
+    period: "FQ2 FY2027（2026-11-01 ごろ終了の四半期）"
+    reported_on: 2026-12-01
+    revenue: "US$540.2M（機械取得の前四半期 FQ1 US$479.0M）"
+    yoy: "+101.5%（QoQ +12.8%〔計算：540.2÷479.0〕）"
+    segment_note: "non-GAAP 粗利率67.6%。Barron's は粗利率の縮小の兆しを株価の下げの理由に挙げた（日次12/2、StockTitan 経由）。株価 12/2 −3.42%（出来高は20日平均の2.18倍）、12/4 −9.95%（102.25、1週 −11.53%）"
+    guidance: "FQ3 FY2027：売上 US$645〜655M、non-GAAP 粗利率65.0〜67.0%"
+    guidance_vs_prior: "FQ3 中央値 US$650M は FQ2 実績 US$540.2M 比 +20.3%（計算）。粗利率の見通しの中央値66.0%は FQ2 実績67.6%を下回る"
+    surprise: "unconfirmed（コンセンサスの値は未取得）"
+    source: "https://www.stocktitan.net/articles/stock-market-today-live-december-2-2026（2026-12-02、会社発表 12/1 16:05 ET の要約。日次12/2 の転記）"
+    source_kind: press
+    tier: 3
+    status: "reported_unverified（報道1本の要約。会社のリリース・8-K は未取得）"
+    pending_xbrl: true
+  - company: "NVIDIA（前回の決算分、継続＋10-Q の提出）"
     period: "FQ3 FY2027（2026-07-27〜10-25、13週）"
     reported_on: 2026-11-17
     revenue: "US$115.8B（前回 evidence のまま）"
     yoy: "+103%（QoQ +20%）"
-    segment_note: "DC US$107.6B（+110% YoY）、棚卸資産 US$39,724M、FQ4 ガイダンス US$130.0B±3%（前回のまま）。11/23 に取締役会がフアン氏を CEO・社長・取締役に戻した（報道、日次11/23。8-K 未確認）。機械取得は 2026-07-31 のまま（2週目）"
+    segment_note: "DC US$107.6B（+110% YoY）、棚卸資産 US$39,724M、FQ4 ガイダンス US$130.0B±3%（前回のまま）。10-Q は決算発表の 11/17 に出さず（それまで9四半期続けて同日提出）、理由は Huang 氏に関する社内調査（独立取締役の調査は継続）、提出期限は 2026-12-04（Crypto Briefing 11/23）。12/4 朝に Semafor が『期限に間に合わない見通し』と報道し、5日の延長（Form 12b-25）を使えるとの解説（Motley Fool 12/4、日次12/4）。延長の届け出の有無・理由は未確認。株価 12/4 −7.81%（138.81、1週 −7.76%）。機械取得は 2026-07-31 のまま（3週目）"
     guidance: "FQ4 FY2027：売上 US$130.0B±3%、粗利率 71.0〜72.0%（中国DC演算ゼロの前提、前回）"
-    guidance_vs_prior: "前回のまま（FQ3 ガイダンスの前回値は未取得）"
+    guidance_vs_prior: "前回のまま"
     surprise: "前回のまま（コンセンサスの値は未取得）"
-    source: "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx（前回）"
-    source_kind: ir
+    source: "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx（前回）； https://cryptobriefing.com/nvidia-delays-10-q-filing-huang-investigation/（2026-11-23） ； https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-nvidia-stock-sinks-8-as-sec-filing-fears-spark-a-semiconductor-sell-off/（日次12/4）"
+    source_kind: "ir／press"
+    tier: "1（決算の値）／3〜4（10-Q の件）"
+    status: "confirmed（発表文の数値、前回）／reported_unverified（10-Q の提出の遅れ）"
+    pending_xbrl: true
+  - company: "Microchip Technology（監視の40社）"
+    period: "12月期（FQ3 FY2027）の見通しの引き上げ、DC 向け事業の分離（会社発表 11/29）"
+    reported_on: 2026-11-29
+    revenue: "n/a（見通しの修正。数値は未確認）"
+    yoy: "n/a"
+    segment_note: "データセンター向けの事業を新会社『PMC Solutions』として分離し、12〜18か月以内の上場を計画（StockTitan。Vista Partners は分離を2027年4月としている）。株価 11/30 +2.60%、12/4 −6.49%（62.50）"
+    guidance: "12月期の売上見通しを引き上げ（金額は未確認）"
+    guidance_vs_prior: "引き上げ（幅は未確認）"
+    surprise: "n/a"
+    source: "https://www.stocktitan.net/articles/stock-market-today-live-november-30-2026 ； https://vistapglobal.com/stocks-rally-into-month-end-november-30-2026-nasdaq-jumps-1-45-as-ai-trade-rebounds-summit-therapeutics-soars-and-cybersecurity-climbs-on-way-to-jobs-data-ant-eprx-googl-modd-mu-nflx-n/（日次11/30）"
+    source_kind: press
+    tier: 3
+    status: "reported_unverified（報道2本。会社のリリースの原文・金額は未取得）"
+    pending_xbrl: false
+  - company: "Analog Devices（前回の決算分、継続）"
+    period: "FQ4 FY2026"
+    reported_on: 2026-11-24
+    revenue: "US$4,373M（前回 evidence のまま）"
+    yoy: "+42%"
+    segment_note: "前回のまま。機械取得は 2026-07-31 のまま（2週目）"
+    guidance: "FQ1 FY2027：売上 US$4.4B±0.15B、調整後EPS US$3.82±0.20（前回）"
+    guidance_vs_prior: "前回のまま"
+    surprise: "unconfirmed"
+    source: "https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm（前回）"
+    source_kind: sec_8k
     tier: 1
-    status: "confirmed（発表文の数値、前回）"
+    status: "confirmed（8-K の値、前回）"
     pending_xbrl: true
   - company: "その他の監視企業（P1-1 の21社）"
-    period: "2026-11-21〜11-27"
+    period: "2026-11-28〜12-04"
     reported_on: "該当なし"
-    revenue: "期間内に決算発表なし（MRVL・CRDO は 12/1〔米国株側の決算日程〕、AVGO・MU・ORCL は12月中旬、Nanya・Winbond の11月売上は12月上旬）"
+    revenue: "期間内の決算発表は MRVL のみ（上）。次は SNPS 12/8、AVGO 12/9（引け後）、CIEN 12/10（market-data signals.json の earnings_within_5d）、Micron FQ1 は 12/17（24/7 Wall St. 12/3、会社の発表は未確認）、Oracle FQ2 は12月中旬（日付未確認）"
     yoy: "n/a"
-    segment_note: "監視外の川下：HPE FQ4（11/23 引け後）売上 +50%・受注 +88%、2027年度のクラウド・AI 部門の営業利益率 約14%（前年度18.4%）の見通し（報道、日次11/24）。DELL（11/24 引け後）・HPQ の決算の中身は未確認"
+    segment_note: "会議での発言（決算ではない）：Micron は UBS の会議で『顧客の供給契約は2031年より先まで、2027・28年は2026年より需給が締まる』『2027年の HBM 供給の大半で顧客と合意』（24/7 Wall St. 12/2・12/3、一次未確認）。SanDisk は UBS の会議（12/2）で『大口の企業向け SSD はスポット市場では買わない』、複数年契約の価格の下限をすべて合わせると粗利率は約80%（Motley Fool 12/3、一次未確認）"
     guidance: "n/a"
     guidance_vs_prior: "n/a"
     surprise: "n/a"
-    source: "日次11/23〜11/27 の7・8節、market-data signals.json の earnings_within_5d（MRVL・CRDO 2026-12-01）"
+    source: "日次11/30〜12/4 の7・8節 ／ https://247wallst.com/investing/2026/12/03/jim-cramer-picks-micron-over-sk-hynix-as-both-rise-5-sandisk-surges-11/ ； https://www.fool.com/investing/2026/12/03/sandisk-s-ceo-says-investors-are-reading-too-much-into-falling-flash-memory-spot-prices-here-s-my-take-on-the-stock/"
     source_kind: press
-    tier: "n/a"
-    status: "confirmed（期間内の発表なし）"
+    tier: "3〜4"
+    status: "confirmed（期間内の発表なし）／reported_unverified（会議での発言）"
     pending_xbrl: false
 
 CAPEX:
@@ -117,10 +150,10 @@ CAPEX:
       actual: "US$39,367M（現金ベース、機械取得＝10-Qで一致）。ファイナンスリースを含むCapEx US$45.2B（tier4、前々回まで）"
       lease: "ファイナンスリースROU取得 US$5,192M、オペレーティングリースROU取得 US$6,523M、未開始リース US$364.6B（主にデータセンター）（tier4、前々回まで）"
       guidance: "暦年2026年『approximately $170 billion』（CFO、tier4）。FQ2『over $50 billion』"
-      change_vs_prior: "0（今週の新しい発言なし）"
+      change_vs_prior: "0（11/28〜12/4 の新しい会社の発言は日次の範囲で確認せず）"
       breakdown: undisclosed
       timing_note: "『第三者からの容量引き渡しの遅れ』で暦年2026年を引き下げ（前々回まで、tier4）。今週の更新なし"
-      note: "機械取得の yoy +103.0%（前年同期 US$19,394M）"
+      note: "機械取得の yoy +103.0%（前年同期 US$19,394M）。株価の週足ステージは 2B→1A(-)（上抜け失敗、market-data signals.json の key_events_today、12/4）"
       source: "https://finance.yahoo.com/quote/MSFT/financials/ ； https://www.universalassetowners.com/newsroom/hyperscaler-q3-capex-debt-equity-leases/（前々回まで）"
       source_kind: "yahoo（10-Qで一致）／press"
       tier: "1（実績）／4（ガイダンス）"
@@ -131,10 +164,10 @@ CAPEX:
       actual: "US$51,355M（機械取得、yoy +114.4%。10-Qで一致）"
       lease: undisclosed
       guidance: "2026年 US$195B〜205B、2027年『US$300B超を示唆』（tier4、前回まで）"
-      change_vs_prior: "0（今週の新しい発言なし）"
+      change_vs_prior: "0（今週の新しい会社の発言なし）"
       breakdown: undisclosed
       timing_note: undisclosed
-      note: "今週の新しい開示なし"
+      note: "11/30 に Morgan Stanley が AI 関連の買い増し銘柄に Alphabet を挙げた（証券会社の見方、日次11/30）。会社の CapEx 計画の変更ではない"
       source: "https://finance.yahoo.com/quote/GOOGL/financials/ ； https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm（前々回まで）"
       source_kind: "yahoo（10-Qで一致）"
       tier: "1（実績）／4（ガイダンス）"
@@ -172,29 +205,29 @@ CAPEX:
       period: "FQ1 FY2027（2026年6-8月）実績"
       actual: "US$28,499M（Yahoo、yoy +235.2%）"
       lease: undisclosed
-      guidance: "unconfirmed（次回決算は12月）"
+      guidance: "unconfirmed（FQ2 決算は12月中旬、日付未確認）"
       change_vs_prior: unconfirmed
       breakdown: undisclosed
       timing_note: undisclosed
-      note: "11/2 の増資US$100億＋社債約US$100億（前々回まで）。株価 11/27 107.13（1週 −3.11%）"
+      note: "11/2 の増資US$100億＋社債約US$100億（前々回まで）。株価 12/4 97.52（−9.44%、1週 −8.97%）"
       source: "https://finance.yahoo.com/quote/ORCL/financials/"
       source_kind: yahoo
       tier: 4
       status: reported_unverified
       pending_xbrl: true
-    - company: "第三者の推計・見方（参考、会社の計画ではない）"
-      period: "2027年〜2030年"
+    - company: "第三者の推計・川下の需要（参考、会社の計画ではない）"
+      period: "2026-11〜2027年"
       actual: "n/a"
       lease: "n/a"
-      guidance: "SemiAnalysis の AIアクセラレーター設備投資の推計引き下げ（2028年 US$7,580億、2030年 US$9,230億。前回、原文未確認）。TrendForce（11/19）は『U.S. CSPs raised 2027 forecasts again』（北米 CSP が2027年の見通しを再び引き上げ、NAND の需要の文脈）、中国 CSP は 2027年の enterprise SSD・server DRAM の調達を削減（11/19・11/25）"
-      change_vs_prior: "中国 CSP の削減は今回初出（TrendForce）"
+      guidance: "OpenAI の年換算の売上は11月末で約500億ドルと9月から横ばいで、自社の10〜12月期の見通しを2割近く下回る。計算能力の約束は約7,500億ドル（売上の約15倍）、NVIDIA はオハイオの拠点のリースを最大1,050億ドル保証（WSJ を引用した Yahoo Finance〔TIKR〕、12/4。日次12/4）。KB証券の推計：2027年に Samsung・SK hynix・Micron の DRAM ウェハーに占める HBM の割合 32%（2026年 22%）、顧客は前払いと長期契約で2028〜29年分を確保（24/7 Wall St. 11/30）。SemiAnalysis の推計（前回まで）"
+      change_vs_prior: "OpenAI の売上の横ばいは今回初出（報道）"
       breakdown: "n/a"
-      timing_note: "TrendForce（11/27）：サプライチェーンは 4Q26 の初めから 2027〜2028年の生産・販売計画を見直し"
-      note: "会社の CapEx 計画の変更ではない"
-      source: "https://www.trendforce.com/presscenter/news/20261119-13314.html ； https://www.trendforce.com/presscenter/news/20261125-13321.html ； https://www.trendforce.com/presscenter/news/20261127-13327.html ； https://invezz.com/news/2026/11/16/why-micron-and-sandisk-stocks-are-falling-on-monday/（前回）"
-      source_kind: "research／press"
-      tier: "2／4"
-      status: "confirmed（TrendForce の発表文）／reported_unverified（SemiAnalysis）"
+      timing_note: "n/a"
+      note: "会社の CapEx 計画の変更ではない。WSJ の原文は未取得"
+      source: "https://finance.yahoo.com/markets/stocks/articles/nvidia-sinks-8-report-openai-162438770.html（日次12/4）； https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/（日次11/30）"
+      source_kind: press
+      tier: "3〜4"
+      status: reported_unverified
       pending_xbrl: false
   total_4_yoy:
     value: "+107.6%（3Q26 合計 US$201,923M vs 3Q25 US$97,271M）"
@@ -207,36 +240,36 @@ DC_TIMING:
   regulation:
     texas_pause:
       state: 条件付き再開
-      state_note: "前回と同じ『条件付き再開』。TCEQ（州環境当局）の許可審査は再開（Gibson Dunn の 11/18 の更新『resumed its permit review processing』、11/16 に DC とガス火力の大気の許可を発行）。一方で ERCOT は検証と審査が終わるまで新しい大口負荷（Large Load）の DC の受電（energize）の承認を止めている（『paused approvals to energize new Large Load data centers』、中規模負荷 25MW〜75MW未満は対象外）。前回『ERCOT の大口接続は未確認』だった点が、法律事務所の解説で『受電承認は停止中』と分かった"
+      state_note: "前回と同じ『条件付き再開』。TCEQ は 11/16 に通常の許可審査に戻った（OilPrice 11/24、Gibson Dunn を引用。前回の 11/18 の更新と整合）。ERCOT の新しい大口負荷（Large Load）の受電承認の停止は、11/28〜12/4 に解除・変更の公式発表を確認せず（OilPrice は8月の接続凍結が 11/24 時点で続くかを書いていない）。ERCOT は 11/5 に PUCT へ『情報提供の要請に93%の会社が回答』と報告（全結果は非公開）。11/28〜12/4 の州機関（知事室・ERCOT・PUCT・TCEQ）の新しい措置は検索2回の範囲で見つからず"
       scope:
-        - "ERCOT大口接続：新しい Large Load の DC の受電承認を停止（検証〔Batch Zero Eligibility Verification〕と地域影響の審査が終わるまで）。25MW〜75MW未満の中規模負荷は除外。9月初めに 204案件（66.4GW）を base load、158案件（127.9GW）を studied load に条件付きで分類（検証が条件）。Batch Zero の検討の期限 2027-04-09（PGRR 145）に ERCOT は『間に合わない』と表明、延長が見込まれる（代替期限は未提示）"
-        - "TCEQ許認可：審査を再開（11/18 の更新）。知事の指示（2026-09-21）は ERCOT の監査完了まで DC の許可を出さないよう TCEQ に指示したもので『固定の終了日はない』。停止は系統接続のない案件の大気・雨水・水の許可にも及んだため、保留中の案件は TCEQ に直接確認するよう助言"
-        - "その他：TWDB の水使用報告（前回まで）。州議会では DC の売上税免除の廃止、水使用の開示、地方の税優遇の禁止の法案（SB 35・SB 36 ほか）が事前提出済み（11/9 から事前提出）"
-      resume_conditions: "ERCOT：Batch Zero の適格性の検証報告と地域影響の審査報告（目標 2026-12-10）の完了。PUCT 12/17 の公開会合で報告を議論し、ERCOT は good cause exception の申請をそこで出す見込み。TCEQ：ERCOT の結果を審査に取り込む（前回まで）。公表された数値の再開条件はなし"
-      latest_action_date: "2026-11-18（TCEQ の審査再開の更新。11/16 に大気の許可の発行。ERCOT の受電承認の停止の開始日は解説に記載なし）"
-      source: "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/（Gibson Dunn クライアントアラート、2026-11-16 公開・11-18 更新・11-19 最終更新）。前回：https://www.texastribune.org/2026/11/17/tceq-environmental-data-center-permits-resume/ ； https://www.fox7austin.com/news/texas-data-center-permits-moving-forward-again-after-abbott-pause"
-      tier: "2（法律事務所の解説）／3（前回の報道2本）。gov.texas.gov・TCEQ・ERCOT・PUCT の公式ページは未取得"
-      status: "reported_unverified（解説と報道で一致。州機関の一次は未取得）"
+        - "ERCOT大口接続：新しい Large Load の DC の受電承認を停止（検証〔Batch Zero Eligibility Verification〕・監査と地域影響の審査が終わるまで。25MW〜75MW未満は対象外、前回）。8/20 時点で、受電の最終承認以外のすべての段階を通った大口負荷は17件・ピーク需要 約6.6GW（5年ほどで立ち上げ、Utility Dive 8/21、旧記事）。大口負荷の待ち行列は 474GW（過去最大需要 約90GW の5倍超）"
+        - "TCEQ許認可：11/16 に通常の審査に戻った。許可の停止解除後の最初の許可は SpaceX の Starbase（US$240億）とみられる（Politico、OilPrice 経由）。知事の報道官『No permits have been approved』（9月の指示の直後に3件のガス火力の仮承認が郵送されたとの FracTracker・Public Citizen の報告に対して）"
+        - "その他：Abbott 知事は正式なモラトリアムを宣言しておらず、指示は次の知事が認める間だけ有効（Gibson Dunn、OilPrice 経由）。州議会の法案：DC の売上税免除の廃止（Huffman 上院議員の案に31人中23人が署名、Foley）、SB 36（地方の税優遇の禁止）。成立すれば原則 2027-09-01 施行"
+      resume_conditions: "ERCOT の検証・監査報告（目標 2026-12-10）と PUCT 12/17 の会合での議論（Gibson Dunn、OilPrice 11/24 経由で日程は変わらず）。公表された数値の再開条件はなし"
+      latest_action_date: "2026-11-16（TCEQ の通常審査への復帰。11/28〜12/4 の新しい公式措置は確認せず）"
+      source: "https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html（OilPrice、2026-11-24）； https://utilitydive.com/news/ercot-texas-puc-data-center-audit/828472（Utility Dive、2026-08-21、旧記事）； https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/（前回）"
+      tier: "3〜4（報道・解説の転記）／2（前回の Gibson Dunn）。gov.texas.gov・TCEQ・ERCOT・PUCT の公式ページは未取得"
+      status: "reported_unverified（州機関の一次は未取得）"
     governor_actions:
       - date: 2026-09-21
-        action: "現知事（Abbott）の指示：ERCOT の監査が終わるまで TCEQ は DC の許可を出さない（固定の終了日なし、Gibson Dunn）。TCEQ は 11/18 までに審査を再開（11/13〔推定〕に知事室が ERCOT の情報収集の完了を通知、前回）"
+        action: "現知事（Abbott）の指示：ERCOT の監査が終わるまで TCEQ は DC の許可を出さない（固定の終了日なし）。TCEQ は 11/16 に通常審査へ。Abbott 知事は DC の特別会期を招集していない（次期知事と次期副知事は招集を要求、OilPrice 11/24）"
         covers_existing_permits: "no（新規の許可が対象）"
         covers_under_construction: unclear
         covers_expansion_on_operating_site: unclear
-        source: "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/"
-        tier: 2
+        source: "https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html ； https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/"
+        tier: "2〜3"
         status: reported_unverified
       - date: "2026-11-03〜（選挙後の発言）"
-        action: "次期知事 Gina Hinojosa（2027-01-19 就任）：『議会が新しい保護策を通すまで』DC の承認のモラトリアムを公約。命令の『form, scope, and duration』は就任して実行するまで分からず、どの州機関に及ぶかも未定（Gibson Dunn）。就任後に現知事の指示を取り消し・縮小・拡大できる。見出し『Hinojosa Wants Data Centers to Pay Costs; Queue Is 2.1x Peak』（fourweekmba、本文未取得）。就任前で公約扱い"
+        action: "次期知事 Gina Hinojosa（2027-01-19 就任）：『議会が新しい保護策を通すまで』DC の承認を止めると公約。『I don't hate data centers』、企業がテキサスを離れるとは考えていないと発言。就任後すぐに PUCT・TCEQ の委員長を指名でき、1年目に両委員会の過半数を任命できる。停止の形式・範囲・期間は署名するまで不明（OilPrice 11/24）。就任前で公約扱い"
         covers_existing_permits: unclear
         covers_under_construction: unclear
         covers_expansion_on_operating_site: unclear
-        source: "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/ ； https://fourweekmba.com/ai-hinojosa-wants-data-centers-to-pay-costs-queue-is-2-1x-peak/（見出し）"
-        tier: 2
+        source: "https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html"
+        tier: 3
         status: "estimate（公約）"
     other_states:
       - state: "ニューヨーク州"
-        action: "Hochul 知事が 50MW 以上の大型DC の新規の裁量的許可を1年間出さないモラトリアム（2026-07-14 発表、前回確認）。法的形式・既存許可と建設中の扱いは未確認のまま。今週の新しい措置は確認せず"
+        action: "Hochul 知事が 50MW 以上の大型DC の新規の裁量的許可を1年間出さないモラトリアム（2026-07-14 発表、前回まで）。法的形式・既存許可と建設中の扱いは未確認のまま。今週の新しい措置は確認せず"
         date: 2026-07-14
         source: "https://www.aljazeera.com/amp/economy/2026/7/14/new-york-imposes-landmark-one-year-ban-on-large-data-centres（前回）"
         tier: 3
@@ -248,26 +281,18 @@ DC_TIMING:
         tier: 3
         status: reported_unverified
       - state: "その他"
-        action: "11/21〜11/27 に新しく停止・新規制を出した州は今回調べず（P1-7 の予算6回をテキサス4回・案件2回に使用）。Gibson Dunn の解説はテキサス以外の州に触れず。停止・新規制の州の数は前回と同じ2（テキサス＝条件付き再開、NY州）として数える"
-        date: "2026-11-21〜11-27"
+        action: "11/28〜12/4 に新しく停止・新規制を出した州は今回も調べず（P1-7 の予算6回をテキサス4回・案件2回に使用）。停止・新規制の州の数は前回と同じ2（テキサス＝条件付き再開、NY州）として数える"
+        date: "2026-11-28〜12-04"
         source: "n/a"
         tier: "n/a"
         status: unconfirmed
     federal:
-      - date: "2026-11-30以降（日付未確認）"
-        body: "連邦議会"
-        subject: "半導体の輸出規制についての証言（Motley Fool、委員会名・日付は記事になし）。DC・電気料金の公聴会ではない"
-        companies: unconfirmed
-        stage: 予定
-        source: "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-chip-stocks-rebound-sharply-on-broad-ai-enthusiasm/（日次11/27）"
-        tier: 3
-        status: reported_unverified
-      - date: "2026-11-18ごろ（報道、前回）"
-        body: "連邦議会"
-        subject: "NVIDIA の前CEO・暫定CEO への議会の聞き取り（委員会名・日程は未確認）。11/23 にフアン氏が CEO に復帰"
+      - date: "2026-12-01／2026-12-03"
+        body: "下院3委員会（12/1、非公開の説明）／上院銀行委員会（12/3、公開）"
+        subject: "NVIDIA の Huang CEO の半導体の輸出規制・中国への横流しについての説明・証言（POLICY_GEO）。DC・電気料金の公聴会ではない。12/2 に NVIDIA の法務責任者が下院に出た（24/7 Wall St.、中身は未確認）"
         companies: "NVIDIA"
-        stage: 予定
-        source: "https://www.fool.com/coverage/stock-market-today/2026/11/18/stock-market-today-nov-18-nvidia-slips-on-strong-results-as-succession-and-china-business-risks-weigh/（前回）"
+        stage: 開催
+        source: "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html ； https://vistapglobal.com/stocks-rally-into-month-end-november-30-2026-nasdaq-jumps-1-45-as-ai-trade-rebounds-summit-therapeutics-soars-and-cybersecurity-climbs-on-way-to-jobs-data-ant-eprx-googl-modd-mu-nflx-n/（日次11/30〜12/3）"
         tier: 3
         status: reported_unverified
       - date: 2026-09-18
@@ -299,32 +324,60 @@ DC_TIMING:
       project: "Childress（テキサス）Horizon 1〜4（Microsoft 5年US$97億、GB300 NVL72）"
       location: "Childress, TX"
       planned_capacity_mw: "50MW（IT負荷）×4＝200MW（前回まで）"
-      stage: "Horizon 1：引き渡し済（2026-08）。Horizon 2〜4：建設中（8/13時点。Q1 FY27 決算での更新は本文未取得）"
+      stage: "Horizon 1：引き渡し済（2026-08）。Horizon 2〜4：建設中（8/13時点）。Q1 FY27 決算での更新は本文未取得"
       energization_eta: undisclosed
-      delivery_eta: "Horizon 2〜4 は『2026年中』（8/13時点）。Q1 FY27 決算（11月、日付未確認）の更新は本文未取得"
+      delivery_eta: "unconfirmed（Q1 FY27 決算の説明会の見出し『CEO Addresses Microsoft Delivery Delay, Over $4 Billion ARR Target Pushed to January』〔itiger〕、『IREN Says Microsoft's Design Change Moved Its $4B Target』〔fourweekmba〕、『$4 billion ARR target moves to January』〔Blockspace〕。年率売上 US$40億超の目標時期が1月にずれ、理由は顧客〔Microsoft〕の設計変更とする見出しが3本で一致。どの Horizon の引き渡しが何か月ずれたかは本文未取得）"
       billing_eta: undisclosed
-      prev_eta: "2026年中（前回 evidence）"
-      shift_months: "unconfirmed（Q1 FY27 決算を受けた見出しに『a slipped ARR target and a financing-driven capex cut』（finviz）、『iren delays 4 billion annualized revenue january』（cryptobriefing）。年率売上の目標時期が1月にずれたことを示す見出しだが、どの案件の受電・引き渡し・課金のずれか、何か月かは本文未取得〔プレスリリースの転載ページは client_error、P1-7 の予算6回に到達〕）"
-      status_change: "none（縮小・中止・解約の発表は確認せず。見出しの『capex cut』は本文未確認）"
-      source: "https://www.sec.gov/Archives/edgar/data/0001878848/000114036126032638/ef20080141_ex99-1.htm（8-K ex99.1、2026-08-13）； https://finviz.com/news/418178/irens-ai-cloud-revenue-nearly-triples-but-a-wider-than-expected-loss-a-slipped-arr-target-and-a-financing-driven-capex-cut-set-the-tone（見出し）； https://cryptobriefing.com/iren-delays-4-billion-annualized-revenue-january/（見出し）； https://www.streetinsider.com/Press+Releases/IREN+Reports+Q1+FY27+Results/27299448.html（client_error）"
+      prev_eta: "2026年中（8/13時点、前回 evidence）"
+      shift_months: "unconfirmed（見出しでは年率売上の目標が1月へ。理由は顧客の設計変更〔電力・許認可ではない〕とされるが、本文未取得で月数は数えない）"
+      status_change: "none（縮小・中止・解約の発表は確認せず）。株価 12/4 14.48（−11.17%、1週 +6.39%）"
+      source: "https://www.streetinsider.com/Press+Releases/IREN+Reports+Q1+FY27+Results/27299461.html（client_error、2回目）； 見出し：https://www.itiger.com/news/1107534645 ； https://fourweekmba.com/ai-iren-says-microsofts-design-change-moved-its-4b-target/ ； https://blockspace.media/insight/iren-ai-cloud-revenue-growth/ ； https://www.sec.gov/Archives/edgar/data/0001878848/000114036126032638/ef20080141_ex99-1.htm（8-K ex99.1、2026-08-13）"
       tier: "1（8/13時点）／4（見出し）"
       status: "confirmed（8/13時点）。Q1 FY27 の変更は unconfirmed（見出しのみ）"
+    - company: "Oracle"
+      project: "Stargate Abilene（テキサス）ほか OCI"
+      location: "Abilene, TX ほか"
+      planned_capacity_mw: "8棟。Oracle は 9/10 に8棟のうち6棟を引き渡し済と説明（Epoch AI の換算で618MW）"
+      stage: "引き渡し済（6棟、9/10 時点）。残り2棟は Epoch AI が11/1ごろ稼働と推定（Oracle は未確認）。Vera Rubin NVL72 と Vera CPU が OCI で一般提供（NVIDIA 11/17、前回）"
+      energization_eta: unconfirmed
+      delivery_eta: "残り2棟：11/1ごろ（Epoch AI の推定、Oracle の確認なし）"
+      billing_eta: unconfirmed
+      prev_eta: "unconfirmed（前回は案件の日付なし）"
+      shift_months: "n/a（前回の比較の値なし）"
+      status_change: "none（縮小・中止の発表は確認せず。FQ2 決算は12月中旬）。株価 12/4 97.52（−9.44%）"
+      source: "https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html（OilPrice 11/24、Oracle 9/10 の説明と Epoch AI の推定を引用）"
+      tier: 3
+      status: "reported_unverified（Oracle の一次は未取得）"
+    - company: "Galaxy Digital"
+      project: "Helios（テキサス）CoreWeave向け第1フェーズ"
+      location: "Dickens County, TX"
+      planned_capacity_mw: "133MW（第1フェーズ、15年リース）。用地は2022年に買った約180MWのマイニング拠点"
+      stage: "引き渡し済（133MW、The Block 2026-07-07 による。OilPrice 11/24 経由）"
+      energization_eta: undisclosed
+      delivery_eta: "2026-07-07 までに133MW 引き渡し済（報道）"
+      billing_eta: undisclosed
+      prev_eta: "2Q26末（前回 evidence）"
+      shift_months: "0（2Q26末の目標に対し7月上旬までに引き渡しの報道。日付の一次は未取得）"
+      status_change: none
+      source: "https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html（The Block 7/7 を引用）"
+      tier: 3
+      status: reported_unverified
     - company: "CoreWeave"
-      project: "全社（3Q26決算 11/10）。Vera Rubin NVL72 のラックが稼働中（NVIDIA 発表文 11/17）"
+      project: "全社（3Q26決算 11/10）。Vera Rubin NVL72 のラックが稼働中（NVIDIA 11/17）。Helios（Galaxy）133MW の借り手"
       location: "米国各地（テキサス含む）"
-      planned_capacity_mw: "稼働電力を2026年末までに1.85GW とする目標（前回まで、CNBC要約）。契約電力は未確認"
+      planned_capacity_mw: "稼働電力を2026年末までに1.85GW とする目標（前回まで、CNBC要約）"
       stage: "課金中（一部）／建設中（一部）。案件別の段階は未確認"
       energization_eta: unconfirmed
       delivery_eta: unconfirmed
       billing_eta: unconfirmed
       prev_eta: "unconfirmed（前回）"
-      shift_months: "unconfirmed（比較不能。今週の新しい開示は調べず）"
-      status_change: "none（縮小・中止の発表は日次の範囲で確認せず）。株価 11/27 44.15（1週 −1.69%、高値比 −68.0%）"
+      shift_months: "unconfirmed（今週は調べず）"
+      status_change: "none（縮小・中止の発表は日次の範囲で確認せず）。株価 12/4 47.94（−12.23%、1週 +8.58%）"
       source: "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx ； https://aiweekly.co/alerts/coreweave-q3-revenue-jumps-168-yoy-to-366b-as-backlog-climbs-to-1325b-and-debt（前回まで）"
       tier: "1（稼働の事実）／3〜4"
       status: reported_unverified
     - company: "Nebius"
-      project: "全社（3Q26決算 11/12）。Vera Rubin NVL72 のラックが稼働中（NVIDIA 発表文 11/17）"
+      project: "全社（3Q26決算 11/12）。Vera Rubin NVL72 のラックが稼働中（NVIDIA 11/17）"
       location: "米国・欧州"
       planned_capacity_mw: unconfirmed
       stage: "課金中（一部、Vera Rubin 稼働）。案件別の段階は未確認"
@@ -333,99 +386,92 @@ DC_TIMING:
       billing_eta: unconfirmed
       prev_eta: "unconfirmed（前回）"
       shift_months: unconfirmed
-      status_change: "none（縮小・中止の発表は日次の範囲で確認せず）"
+      status_change: "none（縮小・中止の発表は日次の範囲で確認せず）。株価 12/4 101.65（−11.49%、1週 +13.63%）"
       source: "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
       tier: 1
       status: "unconfirmed（案件の日付）"
-    - company: "Galaxy Digital"
-      project: "Helios（テキサス）CoreWeave向け第1フェーズ"
-      location: "Dickens County, TX"
-      planned_capacity_mw: "133MW（第1フェーズ）"
-      stage: "unconfirmed（2026年5月時点：最初のデータホール引き渡し済、133MW全体は2Q26末までの目標）"
-      energization_eta: undisclosed
-      delivery_eta: "2Q26末（5月時点の目標）。達成の有無は今回も未確認"
-      billing_eta: undisclosed
-      prev_eta: "2Q26末（前回 evidence）"
-      shift_months: unconfirmed
+    - company: "ERCOT の大口接続の待ち行列（参考、案件の集計）"
+      project: "Batch Zero（9月初めの条件付き分類）"
+      location: "テキサス（ERCOT）"
+      planned_capacity_mw: "base load 204案件・66.4GW、studied load 158案件・127.9GW（条件付き、前回）。待ち行列の合計 474GW（約9割が DC、Abbott 知事の書簡）"
+      stage: 計画
+      energization_eta: "新しい Large Load の受電承認は停止中（検証・監査の完了まで）。最終承認だけが残る17件・約6.6GW（8/20 時点、旧記事）"
+      delivery_eta: "n/a"
+      billing_eta: "n/a"
+      prev_eta: "n/a"
+      shift_months: "n/a（2027-04-09 の検討期限に間に合わない見込み、延長の見込み。前回と同じ）"
       status_change: none
-      source: "https://www.theenergymag.com/news/market-news/galaxy-digital-reports-q1-2026-results-and-delivery-of-first-helios-data-hall（見出し、前回まで）"
-      tier: 3
+      source: "https://utilitydive.com/news/ercot-texas-puc-data-center-audit/828472（2026-08-21）； https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html ； https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/（前回）"
+      tier: "2〜3"
       status: reported_unverified
-    - company: "Oracle"
-      project: "OCI データセンター（Abilene ほか）。Vera Rubin NVL72 と Vera CPU が OCI で一般提供（NVIDIA 発表文 11/17）"
-      location: "米国（テキサス含む）"
-      planned_capacity_mw: unconfirmed
-      stage: "課金中（一部、Vera Rubin の一般提供）。案件別の段階は未確認"
-      energization_eta: unconfirmed
-      delivery_eta: unconfirmed
-      billing_eta: unconfirmed
-      prev_eta: "unconfirmed（前回）"
-      shift_months: unconfirmed
-      status_change: "none（縮小・中止の発表は確認せず。次回決算は12月）"
-      source: "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
-      tier: 1
-      status: "unconfirmed（案件の日付）"
     - company: "SpaceX（参考、監視外）"
       project: "Starbase（テキサス）の DC（US$240億の計画）"
       location: "Starbase, TX"
       planned_capacity_mw: unconfirmed
-      stage: 計画
+      stage: "計画（TCEQ の停止解除後の最初の許可とみられる、Politico が報道・OilPrice 11/24 経由）"
       energization_eta: unconfirmed
       delivery_eta: unconfirmed
       billing_eta: unconfirmed
       prev_eta: "unconfirmed（前回）"
       shift_months: "n/a"
-      status_change: "none。TCEQ が 11/16 に DC とガス火力の大気の許可を発行（Gibson Dunn は案件名を書かず、前回の Fox 7＝Politico 引用の Starbase と同じ件かは未確認）"
-      source: "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/ ； https://www.fox7austin.com/news/texas-data-center-permits-moving-forward-again-after-abbott-pause（前回）"
-      tier: "2／3"
-      status: reported_unverified
-    - company: "ERCOT の大口接続の待ち行列（参考、案件の集計）"
-      project: "Batch Zero（9月初めの条件付き分類）"
-      location: "テキサス（ERCOT）"
-      planned_capacity_mw: "base load 204案件・66.4GW、studied load 158案件・127.9GW（条件付き）"
-      stage: 計画
-      energization_eta: "新しい Large Load の受電承認は停止中（検証完了まで）"
-      delivery_eta: "n/a"
-      billing_eta: "n/a"
-      prev_eta: "n/a（今回初出）"
-      shift_months: "n/a（2027-04-09 の検討期限に間に合わない見込み、延長の見込み）"
       status_change: none
-      source: "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/"
-      tier: 2
+      source: "https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html"
+      tier: 3
+      status: reported_unverified
+    - company: "Hut 8（参考、監視外）"
+      project: "AI データセンターの18年・US$72億の賃貸契約（相手は名前を伏せた先端 AI モデルの開発会社、12/1 6:30 ET の会社発表）"
+      location: unconfirmed
+      planned_capacity_mw: unconfirmed
+      stage: 計画
+      energization_eta: unconfirmed
+      delivery_eta: unconfirmed
+      billing_eta: unconfirmed
+      prev_eta: "n/a（新規）"
+      shift_months: "n/a"
+      status_change: none
+      source: "https://www.stocktitan.net/articles/stock-market-today-live-december-1-2026（日次12/1）"
+      tier: 3
       status: reported_unverified
   financing:
-    - {company: "IREN", instrument: "資産売却／借入（見出し）", amount: "unconfirmed（Q1 FY27 決算の見出しに『financing-driven capex cut』。金額・条件は本文未取得）", rate_pct: unconfirmed, tenor: unconfirmed, secured: unknown, date: "2026-11（日付未確認）", vs_prev_terms: unknown, source: "https://finviz.com/news/418178/irens-ai-cloud-revenue-nearly-triples-but-a-wider-than-expected-loss-a-slipped-arr-target-and-a-financing-driven-capex-cut-set-the-tone（見出し）", tier: 4, status: "unconfirmed（見出しのみ）"}
-    - {company: "Anthropic（監視外、ハイパースケーラーの出資先）", instrument: 増資, amount: "IPO 公開価格83ドル（約US$813億、11/19、前回）。11/24 の寄り付き前に 82.30ドルと公開価格を下回り、Needham は資金需要・格付けの非開示・内部者の売りの可能性・上場後の利益確定を挙げた（Yahoo Finance、日次11/24）", rate_pct: "n/a", tenor: "n/a", secured: "n/a", date: 2026-11-24, vs_prev_terms: unknown, source: "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-november-24-dow-sp-500-nasdaq-chip-stocks-nvidia-140629923.html（日次11/24）", tier: 3, status: reported_unverified}
-    - {company: "CoreWeave・Oracle・Nebius・Galaxy・ハイパースケーラー5社", instrument: "社債・借入・増資・リース・資産売却", amount: "11/21〜11/27 の新規発表は日次の範囲で確認せず（P1-7 c は変化があったときだけ。今回は調べず）。前回まで：CoreWeave 総負債 約US$47B（3Q26末）、Oracle 11/2 の増資US$100億＋社債 約US$100億", rate_pct: unconfirmed, tenor: unconfirmed, secured: unknown, date: unconfirmed, vs_prev_terms: unknown, source: "evidence/2026-11-20.yaml", tier: "n/a", status: unconfirmed}
+    - {company: "NVIDIA（OpenAI 向け、参考）", instrument: リース, amount: "OpenAI のオハイオの拠点のリースを最大 US$1,050億保証（WSJ を引用した報道）。同じ報道で OpenAI の計算能力の約束は約 US$7,500億（年換算の売上 約US$500億の約15倍）、売上は9月から横ばいで10〜12月期の自社見通しを2割近く下回る", rate_pct: "n/a", tenor: unconfirmed, secured: unknown, date: 2026-12-03, vs_prev_terms: unknown, source: "https://finance.yahoo.com/markets/stocks/articles/nvidia-sinks-8-report-openai-162438770.html（Yahoo Finance〔TIKR〕、WSJ を引用、日次12/4）", tier: 3, status: "reported_unverified（WSJ の原文は未取得）"}
+    - {company: "IREN", instrument: "資産売却／借入（見出し）", amount: "unconfirmed（Q1 FY27 決算の見出しに『financing-driven capex cut』、前回。本文は今回も取得できず）", rate_pct: unconfirmed, tenor: unconfirmed, secured: unknown, date: "2026-11（日付未確認）", vs_prev_terms: unknown, source: "https://finviz.com/news/418178/irens-ai-cloud-revenue-nearly-triples-but-a-wider-than-expected-loss-a-slipped-arr-target-and-a-financing-driven-capex-cut-set-the-tone（見出し、前回）", tier: 4, status: "unconfirmed（見出しのみ）"}
+    - {company: "CoreWeave・Oracle・Nebius・Galaxy・ハイパースケーラー5社", instrument: "社債・借入・増資・リース・資産売却", amount: "11/28〜12/4 の新規発表は日次の範囲で確認せず（P1-7 c は変化があったときだけ。今回は調べず）。前回まで：CoreWeave 総負債 約US$47B（3Q26末）、Oracle 11/2 の増資US$100億＋社債 約US$100億", rate_pct: unconfirmed, tenor: unconfirmed, secured: unknown, date: unconfirmed, vs_prev_terms: unknown, source: "evidence/2026-11-27.yaml", tier: "n/a", status: unconfirmed}
     - {company: "全社", instrument: 減損, amount: "減損計上の発表は確認せず", rate_pct: "n/a", tenor: "n/a", secured: "n/a", date: unconfirmed, vs_prev_terms: unknown, source: "n/a", tier: "n/a", status: unconfirmed}
-    - {company: "NVIDIA（ネオクラウド向けの資金支援、参考）", instrument: "その他（支援の変化）", amount: "TrendForce が DRAM 需要のリスクとして『NVIDIA のネオクラウド向け資金支援の変化』を挙げた（11/27 のリリース。中身・金額の記載なし）", rate_pct: "n/a", tenor: "n/a", secured: unknown, date: 2026-11-27, vs_prev_terms: unknown, source: "https://www.trendforce.com/presscenter/news/20261127-13327.html", tier: 2, status: "unconfirmed（言及のみ）"}
   gpu_rental:
     - {item: avg_price_disclosed, gpu: "CoreWeave／Nebius／IREN の平均単価", value: undisclosed, unit: "US$/GPU時", period: "3Q26", source: "n/a（P1-7 d は変化があったときだけ。今回は調べず）", tier: "n/a", status: unconfirmed}
-    - {item: spot_press, gpu: "H100／B200", value: unconfirmed, unit: "US$/GPU時", period: "2026-11", source: "n/a（単一ブローカーの提示価格は使わない）", tier: "n/a", status: unconfirmed}
+    - {item: spot_press, gpu: "H100／B200", value: unconfirmed, unit: "US$/GPU時", period: "2026-12", source: "n/a（単一ブローカーの提示価格は使わない）", tier: "n/a", status: unconfirmed}
   semis_passthrough:
-    - company: "Analog Devices（監視の40社、11/24 決算）"
-      date: 2026-11-24
-      quote: "CEO『AIインフラ投資がデータセンターと半導体試験装置（ATE）の事業の大きな伸びを支えている』、2026年度の伸びの3分の2超は AI 中心ではない市場から（日次11/24 の 8-K Ex.99.1 の転記）。設置場所・電力・許認可による後ろ倒しの記述は日次の転記の範囲でなし"
+    - company: "Marvell（12/1 決算）"
+      date: 2026-12-01
+      quote: "決算リリース（8-K Ex.99.1）に設置場所・電力・許認可による出荷・売上計上の後ろ倒し・振り替えの記述なし（日次12/1 の転記）。FQ4 ガイダンスは FQ3 比 +23.6%、データセンターは前年の2倍超の見込み"
       direction: 影響なし
       regions_affected: unclear
-      source: "https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm（日次11/24）"
+      source: "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm（日次12/1）"
       tier: 1
-      status: "confirmed（日次の転記の範囲）"
-    - company: "NVIDIA・Applied Materials・Onto Innovation（前回まで）"
-      date: "2026-11-09〜11-17"
-      quote: "発表文に設置場所・電力・許認可による出荷・売上計上の後ろ倒し・振り替えの記述なし（前回まで）"
-      direction: 影響なし
-      regions_affected: unclear
-      source: "evidence/2026-11-20.yaml"
-      tier: 1
-      status: "confirmed（リリース本文の範囲、前回まで）"
-    - company: "HPE（監視外、川下のサーバー）"
-      date: 2026-11-23
-      quote: "FQ4 売上 +50%・受注 +88%、2027年度のクラウド・AI 部門の営業利益率 約14%（前年度18.4%）の見通し（Yahoo Finance、日次11/24）。設置場所・電力による後ろ倒しの記述は報道になし"
+      status: "confirmed（リリース本文の範囲、日次の転記）"
+    - company: "Credo（12/1 決算）"
+      date: 2026-12-01
+      quote: "報道の要約（StockTitan）に設置場所・電力による後ろ倒しの記述なし。会社のリリース・説明会の記録は未取得"
       direction: unclear
       regions_affected: unclear
-      source: "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-november-24-dow-sp-500-nasdaq-chip-stocks-nvidia-140629923.html（日次11/24）"
+      source: "https://www.stocktitan.net/articles/stock-market-today-live-december-2-2026（日次12/2）"
       tier: 3
+      status: "unconfirmed（一次未取得）"
+    - company: "IREN（川下、Q1 FY27 決算）"
+      date: "2026-11（日付未確認）"
+      quote: "見出し『CEO Addresses Microsoft Delivery Delay, Over $4 Billion ARR Target Pushed to January』（itiger）、『IREN Says Microsoft's Design Change Moved Its $4B Target』（fourweekmba）。理由は顧客の設計変更とされ、電力・許認可ではない（見出しの範囲）"
+      direction: 後ろ倒し
+      regions_affected: unclear
+      source: "https://www.itiger.com/news/1107534645 ； https://fourweekmba.com/ai-iren-says-microsofts-design-change-moved-its-4b-target/（見出し）"
+      tier: 4
+      status: "unconfirmed（見出しのみ）"
+    - company: "Micron・SanDisk（UBS の会議、12/1〜12/2）"
+      date: "2026-12-01〜12-02"
+      quote: "Micron『2027・28年は2026年より需給が締まる』『2027年の HBM 供給の大半で顧客と合意』、SanDisk『大口の企業向け SSD はスポット市場では買わない』（報道）。設置場所・電力による出荷の後ろ倒しの発言は報道の範囲でなし"
+      direction: 影響なし
+      regions_affected: unclear
+      source: "https://247wallst.com/investing/2026/12/03/jim-cramer-picks-micron-over-sk-hynix-as-both-rise-5-sandisk-surges-11/ ； https://www.fool.com/investing/2026/12/03/sandisk-s-ceo-says-investors-are-reading-too-much-into-falling-flash-memory-spot-prices-here-s-my-take-on-the-stock/（日次12/3）"
+      tier: "3〜4"
       status: reported_unverified
     - company: "Microsoft（買い手側、前々回記録）"
       date: 2026-10-28
@@ -435,28 +481,21 @@ DC_TIMING:
       source: "https://www.universalassetowners.com/newsroom/hyperscaler-q3-capex-debt-equity-leases/"
       tier: 4
       status: reported_unverified
-    - company: "IREN（川下、Q1 FY27 決算）"
-      date: "2026-11（日付未確認）"
-      quote: "見出し『a slipped ARR target』『delays 4 billion annualized revenue january』。理由（電力・許認可・建設・GPU 納入のどれか）は本文未取得"
-      direction: unclear
-      regions_affected: unclear
-      source: "https://cryptobriefing.com/iren-delays-4-billion-annualized-revenue-january/（見出し）"
-      tier: 4
-      status: "unconfirmed（見出しのみ）"
-    - company: "MU・SNDK・LITE・COHR・VRT・AMD・MRVL"
+    - company: "NVIDIA・AMD・LITE・COHR・VRT"
       date: unconfirmed
-      quote: "期間内に決算説明会なし（MRVL は 12/1、MU は12月中旬）"
+      quote: "期間内に決算説明会なし（AVGO は 12/9、MU は 12/17〔報道〕）"
       direction: unclear
       regions_affected: unclear
       source: "n/a"
       tier: "n/a"
       status: unconfirmed
   market_credit:
-    - {issuer: "CoreWeave", instrument: 5y_cds, detail: "5年CDS。11/5に1,289bp超、11/6（金）に約1,155bp（前回までの値）", value: "約1,155（11/6）", unit: bp, as_of: 2026-11-06, data_vendor: unknown, source: "https://coinpaper.com/38478/core-weave-default-protection-costs-top-1-000-basis-points-even-as-nasdaq-rebounds（2026-11-07、前回まで）", tier: 4, status: reported_unverified, note: "11/21〜11/27 の値は検索1回・取得1回の範囲で見つからず（取得した investing.com の分析は 2025-11-20 の記事で、Oracle 108bp・CoreWeave 675bp は1年前の値のため使わない）。3週続けて今週の値なし。株価 CRWV 11/27 44.15（1週 −1.69%）"}
-    - {issuer: "CoreWeave", instrument: bond_yield, detail: "2032年満期 9.625% 社債（US$12.5億）", value: "16超（前回までの値）", unit: "%", as_of: "2026-11-06ごろ（記事に日付なし）", data_vendor: unknown, source: "https://coinpaper.com/38478/core-weave-default-protection-costs-top-1-000-basis-points-even-as-nasdaq-rebounds", tier: 4, status: reported_unverified, note: "今週の値なし"}
-    - {issuer: "Oracle", instrument: 5y_cds, detail: "5年CDS", value: "約298（11/6）。10/15は288（S&P Global・LSEG）", unit: bp, as_of: 2026-11-06, data_vendor: "unknown（11/6）／S&P Global・LSEG（10/15）", source: "docs/sources.md 13節の確認済みの例（24/7 Wall St.、Yahoo Finance）", tier: 4, status: reported_unverified, note: "今週の値なし。株価 ORCL 11/27 107.13（1週 −3.11%）"}
-    - {issuer: "NVIDIA", instrument: 5y_cds, detail: "5年CDS", value: "約139（11/6）", unit: bp, as_of: 2026-11-06, data_vendor: unknown, source: "https://fourweekmba.com/ai-coreweave-cds-is-8x-nvidias-139bp-as-credit-prices-ai-risk/（見出し、前回まで）", tier: 4, status: reported_unverified, note: "CEO 復帰（11/23）後の値は未確認"}
-  construction_actuals: {month: "2026-08（月1回の項目。今週は月の最初の実行ではなく、新しい月次〔10月分〕は 12/1 ごろ公表のため今回は対象外。9月分は未取得のまま）", saar_usd_bn: 84.95, mom_pct: unconfirmed, yoy_pct: 73, source: "docs/sources.md 13節の確認済みの例（報道経由、2026-11-10 確認）。一次 https://www.census.gov/construction/c30/pdf/privsa.pdf は未取得", tier: 3, status: reported_unverified, note: "建物の建設費で GPU 等の機器は含まない。値は前回の転記"}
+    - {issuer: "CoreWeave", instrument: 5y_cds, detail: "5年CDS。1日で最大76.2bp 拡大、5年の推定デフォルト確率65%超", value: "1,232.6", unit: bp, as_of: 2026-11-20, data_vendor: unknown, source: "https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle（AI Weekly、2026-11-20、Bloomberg『ai-credit-risk-gauges-worsen-as-tech-selloff-roils-markets』の要約）", tier: 4, status: reported_unverified, note: "前回の値 約1,155bp（11/6、coinpaper）とは出どころが違うため前回比を作らない。11/28〜12/4 の値は見つからず（見出し『Insuring CoreWeave Debt Now Costs 13% a Year; SoftBank 5%』〔fourweekmba、日付不明〕は UNCONFIRMED）。株価 CRWV 12/4 47.94（1週 +8.58%）"}
+    - {issuer: "CoreWeave", instrument: bond_yield, detail: "社債（銘柄の特定なし）", value: "16近く", unit: "%", as_of: 2026-11-20, data_vendor: unknown, source: "https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle", tier: 4, status: reported_unverified, note: "2032年満期 9.625% 債と特定できない。前回は『16超』（11/6ごろ、coinpaper）"}
+    - {issuer: "Oracle", instrument: 5y_cds, detail: "5年CDS。10/20 以来の高さ（1年前は約76bp）", value: "327.9", unit: bp, as_of: 2026-11-20, data_vendor: unknown, source: "https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle", tier: 4, status: reported_unverified, note: "前回 約298（11/6、出どころ不明）とは出どころが違う。見出し『Oracle Default Insurance Jumps 7% to 356 Basis Points』（fourweekmba、日付不明）は UNCONFIRMED。株価 ORCL 12/4 97.52（1週 −8.97%）"}
+    - {issuer: "Alphabet", instrument: 5y_cds, detail: "5年CDS。過去最高（記事の表現）", value: "93.7", unit: bp, as_of: 2026-11-20, data_vendor: unknown, source: "https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle", tier: 4, status: reported_unverified, note: "今回初出"}
+    - {issuer: "NVIDIA", instrument: 5y_cds, detail: "5年CDS", value: "約139（11/6、前回）", unit: bp, as_of: 2026-11-06, data_vendor: unknown, source: "https://fourweekmba.com/ai-coreweave-cds-is-8x-nvidias-139bp-as-credit-prices-ai-risk/（見出し、前回まで）", tier: 4, status: reported_unverified, note: "CEO の証言・10-Q の遅れの後の値は未確認"}
+  construction_actuals: {month: "2026-08（前回値。9月・10月分は取得できず）", saar_usd_bn: 84.95, mom_pct: unconfirmed, yoy_pct: 73, source: "一次 https://www.census.gov/construction/c30/pdf/privsa.pdf は WebFetch＝PROVENANCE_REQUIRED、シェル curl＝CONNECT 403 で取得できず（2回）。値は docs/sources.md 13節の確認済みの例（報道経由、2026-11-10 確認）の転記", tier: 3, status: "reported_unverified（前回値の転記。12月の最初の実行で更新を試みたが取得できず）", note: "建物の建設費で GPU 等の機器は含まない。10月分（12/1 ごろ公表の予定）の公表の有無も未確認"}
 
 FOUNDRY:
   tsmc_monthly:
@@ -469,147 +508,125 @@ FOUNDRY:
     status: "confirmed（前回値。今週の新規なし）"
   taiwan_memory_monthly:
     - company: "Nanya Technology"
-      month: "2026-10"
+      month: "2026-10（11月分は検索1回の範囲で見つからず。結果は2025年の記事と 11/30 の株価の記事）"
       revenue: "NT$46,476M（連結、過去最高）"
       yoy: "+487.7%"
       mom: "+3.1%。1〜10月累計 NT$311,761M（+602.2%）"
       source: "https://finance.technews.tw/2026/11/03/ntc-2408-202610-financial-report/（見出し）； https://www.setn.com/ampnews/1936719（前回まで）"
-      status: "reported_unverified（報道3本で金額が一致、前回値。MOPS一次は未取得。11月分は12月上旬で期間内の新規なし）"
+      status: "reported_unverified（報道3本で金額が一致、前回値。MOPS一次は未取得。11月分は unconfirmed）"
     - company: "Winbond"
-      month: "2026-10"
+      month: "2026-10（11月分は検索1回の範囲で見つからず）"
       revenue: "NT$29,361M（過去最高）"
       yoy: "+257.0%"
       mom: "+3.9%。1〜10月累計 NT$209,788M（+195.4%）"
       source: "https://finance.technews.tw/2026/11/06/wec-2344-202610-financial-report/（見出し）； https://www.setn.com/ampnews/1936719（前回まで）"
-      status: "reported_unverified（報道2本で金額が一致、前回値。MOPS一次は未取得。11月分は12月上旬）"
+      status: "reported_unverified（報道2本で金額が一致、前回値。MOPS一次は未取得。11月分は unconfirmed）"
 MEMORY_PRICES:
-  - product: "NAND Flash（契約、全体）"
-    type: contract
-    period: "4Q26（予測の改定、2026-11-19 公表）"
-    change_qoq_or_mom: "+8〜13% QoQ に引き下げ（9/30 の予測は +15〜20%。発表文に旧値の記載はなく、旧値は前回 evidence の 9/30 リリース）。中央値で 17.5%→10.5%（−7pt、計算）"
-    level: undisclosed
-    source: "https://www.trendforce.com/presscenter/news/20261119-13314.html（TrendForce プレスリリース、2026-11-19）"
-    tier: 2
-    status: confirmed
-  - product: "NAND Flash（契約、全体）"
-    type: contract
-    period: "1Q27（予測、2026-11-19 公表、初出）"
-    change_qoq_or_mom: "−0〜5% QoQ（『overall NAND Flash contract prices will decline by 0–5% QoQ in the first quarter』）。2Q27 から全製品が下落の局面（『all product categories entering a downward price cycle beginning in the second quarter』）、2027年は年の後半ほど下げ幅が広がる見通し（数値なし）。製品別（eSSD・client SSD・eMMC/UFS・wafer・TLC/QLC）の数値は発表文になし"
-    level: undisclosed
-    source: "https://www.trendforce.com/presscenter/news/20261119-13314.html"
-    tier: 2
-    status: confirmed
-  - product: "NAND Flash の需給・設備投資（2027年、TrendForce 2026-11-19）"
-    type: contract
-    period: "2027年"
-    change_qoq_or_mom: "ビット供給 +25〜30% YoY、業界の設備投資 US$29.9B（+26.7% YoY）。中国の CSP が 2027年の enterprise SSD の発注を減らし、その量が北米 CSP の追加発注を上回る（量の数値なし）。北米 CSP は2027年の見通しを再び引き上げ"
-    level: undisclosed
-    source: "https://www.trendforce.com/presscenter/news/20261119-13314.html"
-    tier: 2
-    status: confirmed
   - product: "Conventional DRAM（契約、全体）"
     type: contract
-    period: "2027年〜2028年（見通し、2026-11-27 公表）"
-    change_qoq_or_mom: "数値なし。基本シナリオ：2027年を通じて四半期ごとの上げ幅は徐々に縮小（『conventional DRAM contract price increases are expected to narrow progressively throughout 2027』）、2H27 に横ばいの可能性、2028年に下落（server 出荷の伸びが鈍れば 1Q28 から全製品で下落）。bear case（TrendForce の呼び方）：4Q27 から下落に転じ、2028年に下げ幅が拡大。1Q27 の数値予測は発表文になし（4Q26 Server DRAM Datasheet〔有料〕にあるとの記載）。リスクとして米中間選挙の DC 建設への影響、NVIDIA のネオクラウド向け資金支援の変化、BIS の新規則を挙げた"
+    period: "4Q26（予測、2026-12-01 のリリースで再掲）"
+    change_qoq_or_mom: "+10〜15% QoQ（『conventional DRAM contract prices are projected to rise 10–15% QoQ』。9/30 の予測と同じ幅で改定なし）"
     level: undisclosed
-    source: "https://www.trendforce.com/presscenter/news/20261127-13327.html（TrendForce プレスリリース、2026-11-27）"
-    tier: 2
-    status: "confirmed（方向のみ。数値なし）"
-  - product: "server DRAM（需要）"
-    type: contract
-    period: "4Q26〜2027年"
-    change_qoq_or_mom: "一部の中国 CSP が 4Q26 の初めから長期契約の外の 2027年の server DRAM ビット需要を減らし、北米 CSP がすぐに吸収（DRAM のビット需要は強いまま）。サプライチェーンは 4Q26 の初めから 2027〜2028年の計画を見直し、DRAM の調達がやや減速（量の数値なし）"
-    level: undisclosed
-    source: "https://www.trendforce.com/presscenter/news/20261125-13321.html ； https://www.trendforce.com/presscenter/news/20261127-13327.html"
-    tier: 2
-    status: "confirmed（方向のみ）"
-  - product: "メモリー業界の売上見通し（2027年、TrendForce 2026-11-25、引き下げ）"
-    type: contract
-    period: "2027年"
-    change_qoq_or_mom: "DRAM 売上 US$1.15兆（+69% YoY）、NAND 売上 US$4,193億（+29% YoY）。見出しは『中国 CSP の需要削減で価格見通しが重くなり、2027年の売上の伸びが鈍る』。旧予測の値は記載なし。DRAM は『quarterly contract price increases are projected to narrow progressively』、NAND は供給拡大で下落の局面へ。PC・スマホは低価格のメモリー在庫が尽き、2027年に端末価格の上昇圧力、ブランドは NAND の搭載容量を減らす計画（数値なし）"
-    level: undisclosed
-    source: "https://www.trendforce.com/presscenter/news/20261125-13321.html（TrendForce プレスリリース、2026-11-25）"
+    source: "https://www.trendforce.com/presscenter/news/20261201-13333.html（TrendForce プレスリリース、2026-12-01）"
     tier: 2
     status: confirmed
-  - product: "NAND wafer スポット（TLC）"
-    type: spot
-    period: "2026-10-19〜11-09（週次）"
-    change_qoq_or_mom: "TrendForce News（11/17）：NAND のスポット価格は2週間で20%下落（『driving NAND spot prices down 20% in just two weeks』、製品・価格水準の記載なし。理由は弱い消費者需要・YMTC との競争〔見出し〕）。同記事が引く BofA（Seoul Economic Daily）：512Gb wafer US$14.30（前期比 −32%）、1Tb 製品 US$24.90（−19%、期間の記載なし）。XenoSpectrum が転載した TrendForce の週次：512Gb TLC wafer US$18.592（10/19）→16.883（10/26、−9.19%）→16.152（11/2、−4.33%）→14.267（11/9、−11.67%、3週で −23.3%）、256Gb TLC US$18.142（11/9、−1.21%）、128Gb TLC US$9.967（11/9、横ばい）"
-    level: "US$14.267（512Gb TLC wafer、11/9、XenoSpectrum の転載）"
-    source: "https://www.trendforce.com/news/2026/11/17/news-nand-spot-prices-reverse-course-sliding-20-in-2-weeks-amid-weak-consumer-demand-ymtc-competition/（TrendForce News、2026-11-17）； https://xenospectrum.com/en/nand-contract-price-forecast-cut/（2026-11-20、週次の値の転載）"
-    tier: "2（20%/2週間）／4（週次の価格、BofA の値）"
-    status: "confirmed（TrendForce の2週間で−20%）／reported_unverified（週次の価格水準・BofA の値）"
-  - product: "NAND（契約、製品別、BofA の予測。参考）"
+  - product: "DRAM（契約、HBM を含む全体）"
     type: contract
-    period: "1Q27"
-    change_qoq_or_mom: "スマホ・PC 向け −5〜−10% QoQ、enterprise は横ばい〜小幅上昇（Bank of America、Seoul Economic Daily の報道を XenoSpectrum が引用）"
+    period: "4Q26（予測、2026-12-01）"
+    change_qoq_or_mom: "+15〜20% QoQ（『overall DRAM contract prices, including HBM, are expected to increase by 15–20%』）。調達量の半分近くが LTA の価格上限の対象（『nearly half of procurement volumes are subject to price ceilings stipulated in LTAs』）。HBM 単独の価格・出荷の数値は記載なし（Samsung の ASP は HBM4 の出荷の増加で上昇と記載）"
     level: undisclosed
-    source: "https://xenospectrum.com/en/nand-contract-price-forecast-cut/"
-    tier: 4
-    status: "reported_unverified（証券会社の予測の孫引き。1本のみ）"
+    source: "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+    tier: 2
+    status: confirmed
+  - product: "DRAM 業界の売上（3Q26 実績、TrendForce 2026-12-01）"
+    type: contract
+    period: "3Q26"
+    change_qoq_or_mom: "業界売上 US$1,926億超（+24.5% QoQ）。Samsung US$728億（+19.4%、シェア37.8%）、SK hynix 約US$553.4億（+43.4%、28.7%）、Micron US$397.5億（+10.4%、20.6%）、Nanya 約US$41.8億（+59.9%）、Winbond 約US$14.9億（+48.9%）、PSMC US$2億（+74.2%、受託除く）。北米 CSP が複数年の LTA の交渉を終えた後に RDIMM を追加発注したことが 3Q26 の契約価格上昇の主因"
+    level: "n/a"
+    source: "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+    tier: 2
+    status: confirmed
+  - product: "PC DRAM DDR4 8Gb（1Gx8、契約の月平均）"
+    type: contract
+    period: "2026-11（DRAMeXchange、11/30 公表）"
+    change_qoq_or_mom: "+1.8% MoM（US$27.5→28）。4月から8か月連続の上昇。上げ幅は以前の月4〜25%から大きく鈍化（Kyunghyang）"
+    level: "US$28（最高値、24/7 Wall St.）"
+    source: "https://www.khan.co.kr/en/article/202611302352007（Kyunghyang Shinmun、2026-11-30 23:52 KST）； https://247wallst.com/investing/2026/12/03/is-the-memory-chip-boom-over-nand-prices-just-cracked/（24/7 Wall St.、2026-12-03、日次12/3）"
+    tier: 3
+    status: "reported_unverified（報道2本で数値が一致。DRAMeXchange の一次〔有料 RP261130EV『DRAM Contract Price Nov. 2026』〕は未取得）"
+  - product: "NAND 128Gb MLC（16Gx8、メモリーカード・USB 向け、契約の月平均）"
+    type: contract
+    period: "2026-11（DRAMeXchange、11/30 公表）"
+    change_qoq_or_mom: "−8.0% MoM。23か月ぶりの下落（前回の下落は2024年12月 −3.5%）。2025年1月の US$2.2 から2026年9月の US$30.6 まで21か月続けて上昇していた（Kyunghyang）。Motley Fool は TrendForce を引いて NAND の wafer の契約価格が11月に全面的に下落と記載（TrendForce の公表日・数値は記事になし）"
+    level: "US$28.2"
+    source: "https://www.khan.co.kr/en/article/202611302352007 ； https://247wallst.com/investing/2026/12/03/is-the-memory-chip-boom-over-nand-prices-just-cracked/ ； https://www.fool.com/investing/2026/12/03/sandisk-s-ceo-says-investors-are-reading-too-much-into-falling-flash-memory-spot-prices-here-s-my-take-on-the-stock/（日次12/3）"
+    tier: 3
+    status: "reported_unverified（報道2本で数値が一致。DRAMeXchange の一次は未取得）"
+  - product: "NAND Flash（契約、全体）"
+    type: contract
+    period: "4Q26／1Q27（予測、2026-11-19、前回）"
+    change_qoq_or_mom: "4Q26 +8〜13% QoQ（9/30 の +15〜20% から引き下げ）、1Q27 −0〜5% QoQ、2Q27 から全製品が下落の局面。今週の改定の発表は確認せず"
+    level: undisclosed
+    source: "https://www.trendforce.com/presscenter/news/20261119-13314.html（前回）"
+    tier: 2
+    status: "confirmed（前回の発表文）"
+  - product: "Conventional DRAM（契約、2027〜2028年の見通し、前回）"
+    type: contract
+    period: "2027年〜2028年（2026-11-27 公表）"
+    change_qoq_or_mom: "数値なし。2027年を通じて上げ幅が縮小、2H27 に横ばいの可能性、2028年に下落（基本）、4Q27 から下落（bear case）。1Q27 の数値は今週も公開なし（12/1 のリリースにも 1Q27 の予測なし）"
+    level: undisclosed
+    source: "https://www.trendforce.com/presscenter/news/20261127-13327.html（前回）； https://www.trendforce.com/presscenter/news/20261201-13333.html"
+    tier: 2
+    status: "confirmed（方向のみ）"
   - product: "enterprise SSD（契約）"
     type: contract
     period: "4Q26（予測、10月末時点）"
-    change_qoq_or_mom: "+15〜20% QoQ（TrendForce News 11/17『forecasts enterprise SSD contract prices to rise 15%–20% QoQ in 4Q26』）。11/19 の発表文に製品別の数値なし（改定の有無は unconfirmed）。有料レポート題名『Enterprise SSD Cuts Pull NAND Price Drop to 2Q27』（RP261116WI）"
+    change_qoq_or_mom: "+15〜20% QoQ（TrendForce News 11/17、前回）。改定の有無は unconfirmed。SanDisk の経営陣は UBS の会議（12/2）で『大口の企業向け SSD はスポット市場では買わない』、複数年契約の価格の下限をすべて合わせると粗利率は約80%、データセンターはフラッシュ市場の約半分と説明（Motley Fool 12/3、一次未確認）"
     level: undisclosed
-    source: "https://www.trendforce.com/news/2026/11/17/news-nand-spot-prices-reverse-course-sliding-20-in-2-weeks-amid-weak-consumer-demand-ymtc-competition/ ； https://www.trendforce.com/research/download/RP261116WI（有料の題名）"
-    tier: 2
-    status: "confirmed（11/17 時点の予測）"
-  - product: "HBM／server DDR5／mobile LPDDR／DDR4"
+    source: "https://www.trendforce.com/news/2026/11/17/news-nand-spot-prices-reverse-course-sliding-20-in-2-weeks-amid-weak-consumer-demand-ymtc-competition/（前回）； https://www.fool.com/investing/2026/12/03/sandisk-s-ceo-says-investors-are-reading-too-much-into-falling-flash-memory-spot-prices-here-s-my-take-on-the-stock/（日次12/3）"
+    tier: "2／3"
+    status: "confirmed（11/17 時点の予測）／reported_unverified（SanDisk の発言）"
+  - product: "NAND wafer スポット（TLC、前回）"
+    type: spot
+    period: "2026-10-19〜11-09（週次、前回）"
+    change_qoq_or_mom: "2週間で −20%（TrendForce News 11/17）、512Gb TLC wafer US$14.267（11/9、3週で −23.3%、XenoSpectrum の転載）。11/10 以降の週次の値は今回調べず"
+    level: "US$14.267（512Gb TLC wafer、11/9、前回）"
+    source: "https://www.trendforce.com/news/2026/11/17/news-nand-spot-prices-reverse-course-sliding-20-in-2-weeks-amid-weak-consumer-demand-ymtc-competition/ ； https://xenospectrum.com/en/nand-contract-price-forecast-cut/（前回）"
+    tier: "2／4"
+    status: "confirmed（−20%/2週）／reported_unverified（週次の価格水準）"
+  - product: "HBM／server DDR5／mobile LPDDR（契約、製品別）"
     type: contract
     period: "4Q26〜1Q27"
-    change_qoq_or_mom: "unconfirmed（今週の TrendForce の公開リリース3本に製品別の数値なし。4Q26 の conventional DRAM +10〜15% の予測〔9/30〕を改定したとの記載もなし）"
+    change_qoq_or_mom: "unconfirmed（12/1 の TrendForce のリリースに製品別の数値なし。HBM を含む全体の +15〜20% のみ）。Micron は UBS の会議で『2027年の HBM 供給の大半で顧客と合意』（24/7 Wall St. 12/3、一次未確認、価格の記載なし）。KB証券の推計：2027年に DRAM ウェハーに占める HBM の割合 32%（2026年 22%、24/7 Wall St. 11/30）"
     level: unconfirmed
-    source: "https://www.trendforce.com/presscenter/news/20261127-13327.html ； https://www.trendforce.com/presscenter/news/20261125-13321.html"
-    tier: 2
+    source: "https://www.trendforce.com/presscenter/news/20261201-13333.html ； https://247wallst.com/investing/2026/12/03/jim-cramer-picks-micron-over-sk-hynix-as-both-rise-5-sandisk-surges-11/ ； https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/"
+    tier: "2／4"
     status: unconfirmed
-  - product: "Conventional DRAM（契約、全体）"
-    type: contract
-    period: "4Q26（予測、2026-09-30 公表）"
-    change_qoq_or_mom: "+10〜15% QoQ（9/30 の予測。今週の発表文に 4Q26 の改定の記載なし）"
-    level: undisclosed
-    source: "https://iconnect007.com/article/151792/ai-server-demand-drives-4q26-memory-price-increases-consumer-pressure-persists/151789/smt（TrendForce リリースの転載、2026-09-30、前回まで）"
-    tier: 2
-    status: "confirmed（9/30時点の予測。改定の有無は unconfirmed）"
-  - product: "Counterpoint・TrendForce の有料レポート（参考）"
-    type: "contract／spot"
-    period: "2026-11"
-    change_qoq_or_mom: "題名のみ：『DRAM Market Bulletin - Nov. 18, 2026』（TrendForce）、『memory price tracker november』（Counterpoint）、『Memory Outlook: Chinese CSP Cuts Slow 2027 Revenue Growth』（TrendForce RP261120IT）"
-    level: unconfirmed
-    source: "https://www.trendforce.com/research/download/RP261118PS ； https://counterpointresearch.com/cn/reports/memory-price-tracker-november"
-    tier: 2
-    status: "unconfirmed（題名のみ）"
 SUPPLY_INVENTORY:
-  - {company: "Micron", item: inventory_days, value: 131.4, prev_q: 121.8, prev_y: 121.4, period: "FQ4 2026（2026-08-31）。棚卸資産US$10,372M（8-Kで一次確認済み）。更新なし（次回12月中旬）", source: "https://finance.yahoo.com/quote/MU/financials/", source_kind: yahoo, status: "reported_unverified（日数。金額は8-Kで一致。XBRL未照合）"}
+  - {company: "Micron", item: inventory_days, value: 131.4, prev_q: 121.8, prev_y: 121.4, period: "FQ4 2026（2026-08-31）。棚卸資産US$10,372M（8-Kで一次確認済み）。更新なし（FQ1 は 12/17 発表の報道）", source: "https://finance.yahoo.com/quote/MU/financials/", source_kind: yahoo, status: "reported_unverified（日数。金額は8-Kで一致。XBRL未照合）"}
   - {company: "SanDisk", item: inventory_days, value: 166.0, prev_q: 177.5, prev_y: 107.1, period: "FQ1 FY2027（2026-09-30）。棚卸資産US$3,016M（IRで一次確認済み）", source: "https://finance.yahoo.com/quote/SNDK/financials/", source_kind: yahoo, status: "reported_unverified（日数。XBRL未照合）"}
   - {company: "Western Digital", item: inventory_days, value: 87.7, prev_q: 80.0, prev_y: 79.7, period: "FQ1 FY2027（2026-09-30）。棚卸資産US$1,781M", source: "https://finance.yahoo.com/quote/WDC/financials/", source_kind: yahoo, status: reported_unverified}
   - {company: "Seagate", item: inventory_days, value: 85.7, prev_q: 82.6, prev_y: 85.5, period: "FQ1 FY2027（2026-09-30）", source: "https://finance.yahoo.com/quote/STX/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "NVIDIA", item: inventory_days, value: 119.3, prev_q: 114.7, prev_y: 105.6, period: "FQ2 FY2027（2026-07-31、機械取得）。棚卸資産US$31,575M。FQ3（2026-10-25）は機械取得に未反映（2週目）：発表文の棚卸資産 US$39,724M（QoQ +25.8%）、在庫日数の推定 約124日（計算・推定、前回 EARNINGS）", source: "https://finance.yahoo.com/quote/NVDA/financials/ ； https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx", source_kind: "yahoo／ir", status: "reported_unverified（日数）／confirmed（FQ3 の棚卸資産金額、発表文）"}
+  - {company: "NVIDIA", item: inventory_days, value: 119.3, prev_q: 114.7, prev_y: 105.6, period: "FQ2 FY2027（2026-07-31、機械取得）。棚卸資産US$31,575M。FQ3（2026-10-25）は機械取得に未反映（3週目）：発表文の棚卸資産 US$39,724M（QoQ +25.8%）、在庫日数の推定 約124日（計算・推定、前回）。FQ3 の 10-Q は 12/4 時点で未提出の報道", source: "https://finance.yahoo.com/quote/NVDA/financials/ ； https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx", source_kind: "yahoo／ir", status: "reported_unverified（日数）／confirmed（FQ3 の棚卸資産金額、発表文）"}
   - {company: "AMD", item: inventory_days, value: 169.1, prev_q: 144.5, prev_y: 149.0, period: "3Q26（2026-09-30）。棚卸資産US$11,463M", source: "https://finance.yahoo.com/quote/AMD/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "Broadcom", item: inventory_days, value: 45.1, prev_q: 58.2, prev_y: 37.8, period: "FQ3 FY2026（2026-07-31）。FQ4は12月", source: "https://finance.yahoo.com/quote/AVGO/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "Applied Materials", item: inventory_days, value: 131.9, prev_q: 145.7, prev_y: 141.3, period: "FQ3 FY2026（2026-07-31）。FQ4（10月期、11/12発表）は機械取得に未反映（3週目）", source: "https://finance.yahoo.com/quote/AMAT/financials/", source_kind: yahoo, status: reported_unverified}
+  - {company: "Broadcom", item: inventory_days, value: 45.1, prev_q: 58.2, prev_y: 37.8, period: "FQ3 FY2026（2026-07-31）。FQ4 は 12/9 発表", source: "https://finance.yahoo.com/quote/AVGO/financials/", source_kind: yahoo, status: reported_unverified}
+  - {company: "Applied Materials", item: inventory_days, value: 131.9, prev_q: 145.7, prev_y: 141.3, period: "FQ3 FY2026（2026-07-31）。FQ4（10月期、11/12発表）は機械取得に未反映（4週目）", source: "https://finance.yahoo.com/quote/AMAT/financials/", source_kind: yahoo, status: reported_unverified}
   - {company: "Lam Research", item: inventory_days, value: 105.6, prev_q: 120.0, prev_y: 141.2, period: "FQ1 FY2027（2026-09-30）", source: "https://finance.yahoo.com/quote/LRCX/financials/", source_kind: yahoo, status: reported_unverified}
   - {company: "KLA", item: inventory_days, value: 235.9, prev_q: 235.0, prev_y: 241.4, period: "FQ1 FY2027（2026-09-30）", source: "https://finance.yahoo.com/quote/KLAC/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "Analog Devices（参考、監視の40社のうち）", item: inventory_days, value: 133.7, prev_q: 142.1, prev_y: 133.2, period: "FQ3 FY2026（2026-07-31、機械取得）。FQ4（11/24発表）は未反映：8-K の棚卸資産 US$2,084M（前年 US$1,656M、+25.8%。日次11/24 の転記）", source: "https://finance.yahoo.com/quote/ADI/financials/ ； https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm", source_kind: "yahoo／sec_8k", status: "reported_unverified（日数）／confirmed（FQ4 の棚卸資産金額、8-K。日次で取得）"}
-  - {company: "Qualcomm", item: inventory_days, value: 154.6, prev_q: 163.3, prev_y: 118.0, period: "FQ4 FY2026（2026-09-30）", source: "https://finance.yahoo.com/quote/QCOM/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "Microchip", item: inventory_days, value: 183.7, prev_q: 174.6, prev_y: 198.4, period: "2026-09-30", source: "https://finance.yahoo.com/quote/MCHP/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "Skyworks", item: inventory_days, value: 157.5, prev_q: 165.1, prev_y: 105.2, period: "2026-09-30", source: "https://finance.yahoo.com/quote/SWKS/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "Texas Instruments", item: inventory_days, value: 196.1, prev_q: 198.5, prev_y: 217.7, period: "3Q26（2026-09-30）", source: "https://finance.yahoo.com/quote/TXN/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "TSMC", item: inventory_days, value: 77.6, prev_q: 85.6, prev_y: 65.5, period: "3Q26（2026-09-30、TWD）", source: "https://finance.yahoo.com/quote/TSM/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "ASML", item: inventory_days, value: 218.4, prev_q: 249.0, prev_y: 294.4, period: "3Q26（2026-09-30、EUR）", source: "https://finance.yahoo.com/quote/ASML/financials/", source_kind: yahoo, status: reported_unverified}
-  - {company: "NAND 業界（TrendForce）", item: capex, value: "2027年の NAND 業界の設備投資 US$29.9B（+26.7% YoY）、ビット供給 +25〜30% YoY（2026-11-19 のリリース）", period: "2027年", source: "https://www.trendforce.com/presscenter/news/20261119-13314.html", source_kind: research, status: confirmed}
-  - {company: "DRAM 業界（TrendForce）", item: wafer, value: "DRAM のビット供給は 2026〜2028年に大きく伸びる見込み（能力の追加と先端ノードへの移行。数値なし、2026-11-27 のリリース）", period: "2026〜2028年", source: "https://www.trendforce.com/presscenter/news/20261127-13327.html", source_kind: research, status: "confirmed（方向のみ）"}
-  - {company: "中国 CSP・北米 CSP（TrendForce）", item: contract, value: "中国 CSP は 4Q26 の半ばから 2027年の enterprise SSD の調達計画を縮小（量は北米 CSP の追加発注を上回る）、一部の中国 CSP は 4Q26 の初めから長期契約の外の server DRAM のビット需要を減らし、北米 CSP が吸収（数値なし）", period: "4Q26〜2027年", source: "https://www.trendforce.com/presscenter/news/20261119-13314.html ； https://www.trendforce.com/presscenter/news/20261125-13321.html", source_kind: research, status: "confirmed（方向のみ）"}
-  - {company: "Kioxia／Nanya（前回まで）", item: contract, value: "Kioxia『2027年の計画生産分は完売』（10/30）、7〜9月の ASP は前期比 20%台半ばの上昇（実績、XenoSpectrum の記載）。Nanya『顧客は供給契約の期間延長を希望』（前回まで、報道）", period: "2026-10-30／11-03", source: "evidence/2026-11-06.yaml ； https://xenospectrum.com/en/nand-contract-price-forecast-cut/", source_kind: press, status: reported_unverified}
-  - {company: "Micron・Samsung・SK hynix", item: contract, value: "DRAM の反トラスト集団訴訟：カリフォルニアの連邦地裁が 11/14 に棄却の申し立てを退けた（前回、報道。主張であり認定ではない）。今週の新しい手続きは確認せず", period: "2026-11-14", source: "https://invezz.com/news/2026/11/16/why-micron-and-sandisk-stocks-are-falling-on-monday/（前回）", source_kind: press, status: reported_unverified}
-  - {company: "SK hynix", item: "capex／inventory_days", value: "unconfirmed（2027年CapEX額・在庫日数は今回も未取得）", period: "3Q26", source: "n/a", source_kind: "n/a", status: unconfirmed}
+  - {company: "Marvell（参考、監視の40社のうち）", item: inventory_days, value: 96.5, prev_q: 110.2, prev_y: 96.1, period: "FQ2 FY2027（2026-07-31、機械取得）。FQ3（12/1 発表）は未反映。FQ3 の棚卸資産は日次の転記の範囲で未確認", source: "https://finance.yahoo.com/quote/MRVL/financials/", source_kind: yahoo, status: reported_unverified}
+  - {company: "Analog Devices（参考）", item: inventory_days, value: 133.7, prev_q: 142.1, prev_y: 133.2, period: "FQ3 FY2026（2026-07-31、機械取得）。FQ4 の棚卸資産 US$2,084M（+25.8% YoY、8-K、前回）", source: "https://finance.yahoo.com/quote/ADI/financials/ ； https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm", source_kind: "yahoo／sec_8k", status: "reported_unverified（日数）／confirmed（FQ4 の金額、前回）"}
+  - {company: "Qualcomm・Microchip・Skyworks・Texas Instruments・TSMC・ASML（参考）", item: inventory_days, value: "QCOM 154.6／MCHP 183.7／SWKS 157.5／TXN 196.1／TSM 77.6／ASML 218.4", prev_q: "163.3／174.6／165.1／198.5／85.6／249.0", prev_y: "118.0／198.4／105.2／217.7／65.5／294.4", period: "2026-09-30（各社の直近四半期、前回と同じ）", source: "fundamentals_latest.json", source_kind: yahoo, status: reported_unverified}
+  - {company: "DRAM 業界（TrendForce 2026-12-01）", item: contract, value: "調達量の半分近くが LTA の価格上限の対象。北米 CSP は複数年の LTA の交渉を終えた後に RDIMM を追加発注（3Q26 の値上がりの主因）", period: "3Q26〜4Q26", source: "https://www.trendforce.com/presscenter/news/20261201-13333.html", source_kind: research, status: confirmed}
+  - {company: "Micron・SanDisk（UBS の会議、報道）", item: contract, value: "Micron『顧客の供給契約は2031年より先まで』『2027・28年は2026年より需給が締まる』『2027年の HBM 供給の大半で顧客と合意』。SanDisk：契約は今期の生産の約半分・来期の約3分の2（10/29 の決算説明）、複数年契約の価格の下限で粗利率は約80%", period: "2026-12-01〜12-02", source: "https://247wallst.com/investing/2026/12/02/sandisk-falls-5-micron-dips-2-as-dojs-nvidia-subpoena-in-china-smuggling-probes-hits-ai-chip-stocks-seagate-slides-3/ ； https://247wallst.com/investing/2026/12/03/jim-cramer-picks-micron-over-sk-hynix-as-both-rise-5-sandisk-surges-11/ ； https://www.fool.com/investing/2026/12/03/sandisk-s-ceo-says-investors-are-reading-too-much-into-falling-flash-memory-spot-prices-here-s-my-take-on-the-stock/（日次12/2・12/3）", source_kind: press, status: "reported_unverified（会社の一次・会議の記録は未取得）"}
+  - {company: "SK hynix", item: contract, value: "11/30 に1日あたりの自社株買いを倍にした（報道）。2027年CapEX額・在庫日数は今回も未取得", period: "2026-11-30", source: "https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/（日次11/30）", source_kind: press, status: "reported_unverified（自社株買い）／unconfirmed（CapEX・在庫）"}
+  - {company: "NAND・DRAM 業界（TrendForce、前回）", item: capex, value: "2027年の NAND 業界の設備投資 US$29.9B（+26.7% YoY）、ビット供給 +25〜30% YoY（11/19）。DRAM のビット供給は 2026〜2028年に大きく伸びる見込み（11/27、数値なし）", period: "2027年", source: "https://www.trendforce.com/presscenter/news/20261119-13314.html ； https://www.trendforce.com/presscenter/news/20261127-13327.html（前回）", source_kind: research, status: confirmed}
 EQUIPMENT:
   - company: "装置大手の見通しの変更（今週）"
     item: wfe_outlook
-    value: "11/21〜11/27 に装置大手（ASML・AMAT・LRCX・KLAC）の決算・見通しの変更の発表は日次の範囲で確認せず（今回は調べず）。TrendForce（11/19）は 2027年の NAND 業界の設備投資を US$29.9B（+26.7% YoY）と予測（SUPPLY_INVENTORY）"
-    period: "2026-11-21〜11-27"
-    source: "日次11/23〜11/27 ／ https://www.trendforce.com/presscenter/news/20261119-13314.html"
-    status: "confirmed（発表なし、日次の範囲）"
+    value: "11/28〜12/4 に装置大手（ASML・AMAT・LRCX・KLAC）の決算・見通しの変更の発表は、検索1回の範囲で見つからず（結果は 2025-12 の SEMI の予測、2026-06 の報道、AMAT の『2027年の装置需要 +30%超』〔Magica の見出し、11月の決算時とみられる〕など既出のもの）。SEMI の年末の装置市場予測は例年12月中旬（SEMICON Japan）"
+    period: "2026-11-28〜12-04"
+    source: "検索結果の見出し：https://magica.com/news/applied-materials-forecasts-chip-tool-demand-growth-2027 ； https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports（2025-12）"
+    status: "confirmed（今週の発表なし、検索の範囲）"
   - company: "ASML"
     item: "backlog／wfe_outlook／china_share"
     value: "3Q26：売上 EUR 11,662M（+55.2% YoY）、粗利率57.5%。4Q26 ガイダンス EUR 14.2B〜15.2B、2026年 EUR 44B〜45B。CEO『2027年・2028年に計画している供給は顧客の需要を完全には満たさない』。受注額・受注残・中国比率は未確認（前回まで）"
@@ -624,10 +641,10 @@ EQUIPMENT:
     status: "reported_unverified（tier4、一次未取得）"
   - company: "Applied Materials"
     item: "wfe_outlook／china_share"
-    value: "中国比率25%（FQ4 FY2026）、半導体装置売上のうち DRAM 向け33%、FQ1 FY2027 ガイダンス US$11.1B±0.5B（前回まで）"
+    value: "中国比率25%（FQ4 FY2026）、半導体装置売上のうち DRAM 向け33%、FQ1 FY2027 ガイダンス US$11.1B±0.5B（前回まで）。見出し『Applied Materials sees chip tool demand growing over 30% in 2027』（Magica、日付未確認、本文未取得）"
     period: "FQ4 FY2026（2026-11-12 発表）"
-    source: "https://www.stocktitan.net/news/AMAT/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-7z5nei8eafpd.html（前回まで）"
-    status: "confirmed（決算リリースの範囲、前回まで）"
+    source: "https://www.stocktitan.net/news/AMAT/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-7z5nei8eafpd.html（前回まで）； https://magica.com/news/applied-materials-forecasts-chip-tool-demand-growth-2027（見出し）"
+    status: "confirmed（決算リリースの範囲、前回まで）／unconfirmed（+30%超の見出し）"
   - company: "Onto Innovation"
     item: backlog
     value: "受注残US$13億超、4Q売上ガイダンスUS$430M〜450M（前回まで、8-K）"
@@ -636,58 +653,64 @@ EQUIPMENT:
     status: confirmed
 PACKAGING:
   - item: "TSMC CoWoS 月産能力・価格（報道・アナリスト推定、前回までの値）"
-    value: "2026年 10.6万〜13万枚超／2027年 20万〜22.75万枚、2028年に倍増の報道。最大20%の値上げ検討、ウエハー価格 2027年1月から3〜6%引き上げ（10/27 まで）。11/21〜11/27 の新しい報道は検索1回の範囲で見つからず（結果は 9/14・10/27 の既出記事）"
+    value: "2026年 10.6万〜13万枚超／2027年 20万〜22.75万枚、2028年に倍増の報道。最大20%の値上げ検討、ウエハー価格 2027年1月から3〜6%引き上げ（10/27 まで）。11/28〜12/4 の新しい報道は検索1回の範囲で見つからず（結果は 6/15・9/14・10/27 の既出記事）"
     period: "2026〜2028"
     source: "https://trendforce.com/news/2026/10/27/news-tsmc-reportedly-eyes-20-cowos-price-hike-skips-equipment-price-renegotiations-amid-ai-demand-surge ； https://trendforce.com/news/2026/09/14/news-tsmc-reportedly-targets-22-2nm-16-3nm-capacity-boost-by-mid-2027-cowos-to-double-by-2028（見出し）"
     status: "reported_unverified（TSMCの開示ではない）"
-  - item: "BIS 暫定最終規則のファウンドリー・OSAT への要件"
-    value: "設計者（または最終親会社）が D:1・D:4・D:5 か新たな5か国にある場合、トランジスタ数の証明で 3A090.a の推定を覆せない。承認・認定された設計者でない会社の 3A090.a の IC の一部の輸出に許可（新 §744.23(a)(3)(i)(C)）（Morgan Lewis 11/18、POLICY_GEO）"
+  - item: "BIS 暫定最終規則のファウンドリー・OSAT への要件（前回）"
+    value: "設計者（または最終親会社）が D:1・D:4・D:5 か新たな5か国にある場合、トランジスタ数の証明で 3A090.a の推定を覆せない（Morgan Lewis 11/18）"
     period: "2026-11-19（発効の予定）"
     source: "https://www.morganlewis.com/pubs/2026/11/commerce-targets-remote-access-to-advanced-semiconductors-in-new-interim-final-rule"
-    status: "confirmed（法律事務所の解説）"
+    status: "confirmed（法律事務所の解説、前回）"
   - item: "Amkor 3Q26・Onto の先端パッケージ（前回までの値）"
     value: "Amkor Computing比率26%、4Q売上ガイダンスUS$1.90B〜2.00B。ONTO 3Q26 の先端パッケージ向け売上は過去最高（金額なし）"
     period: "3Q26"
     source: "https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000049/amkr9302026erex-991.htm ； https://www.sec.gov/Archives/edgar/data/0000704532/000119312526453582/onto-ex99_1.htm"
     status: confirmed
 TIERING_TECH:
-  - topic: "Kioxia GP Series（XL-FLASH ストレージクラスメモリー、NVIDIA Storage-Next 向け）"
-    fact: "2026-03-17 の発表：GPU が高速フラッシュに直接アクセスし HBM の拡張として使う設計（『enabling the GPU to directly access high-speed flash memory as an expansion to High Bandwidth Memory (HBM)』）、512バイト単位のアクセス、IO あたりの電力が低い。評価サンプルは2026年末までに一部の顧客へ（『Evaluation samples ... will be available to select customers by the end of 2026』）。容量・IOPS・量産時期の記載なし。同時発表の CM9（TLC 25.6TB、PCIe 5.0 E3.S）は3Q26 にサンプル出荷。日次11/27 に見出し『Sandisk stocks jump 12.85% after Kioxia and NVIDIA stretch GPU memory with SSDs』（gurufocus、掲載日未確認）があるが、今週の新しい発表かは検索1回の範囲で確認できず（結果は3月の発表のみ）"
-    stage_0_5: "2（試作。評価サンプルは2026年末まで）"
+  - topic: "Kioxia × NVIDIA：SSD で GPU の実効メモリーを広げる概念実証（NVIDIA SCADA・Storage-Next ＋ Kioxia XD8）"
+    fact: "2026-11-26 の発表。NVIDIA SCADA（NVMe SSD で GPU の実効メモリーを広げるソフトのライブラリ、小さいブロック単位のアクセス）と Storage-Next を Kioxia XD8 Series（7.68TB E1.S NVMe）144台と組み合わせ、GB200 NVL72 で2兆個のベクトルのデータベースを処理できる可能性を示した（18ノード×8台、生容量 約1.1PB、1ノードあたり 約60TB のフラッシュの拡張メモリー、512バイトのアクセス）。帯域・IOPS・遅延の数値なし。対象は大規模なベクトルデータベースと GNN（推論・KV キャッシュの記載なし）。両社は SCADA の技術的な実現性と性能を評価中。サンプル・認定・量産の日付なし。GP Series は開発中として言及のみ。前回『日次11/27 の見出しが今週の新しい発表か未確認』の解消（新しい発表だった）"
+    stage_0_5: "2（試作・評価。概念実証で、顧客認定・量産の日付なし）"
     evidence_grade_A_D: A
-    source: "https://www.kioxia.com/en-jp/business/news/2026/20260317-1.html（Kioxia 発表、2026-03-17）； https://www.gurufocus.com/news/9228804/sandisk-stocks-jump-1285-after-kioxia-and-nvidia-stretch-gpu-memory-with-ssds（見出し、日次11/27）"
-    status: "confirmed（3月の発表）／unconfirmed（今週の新規の有無）"
+    source: "https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html（Kioxia 発表、2026-11-26）； https://www.morningstar.com/news/business-wire/20261125978025/kioxia-and-nvidia-collaborate-to-expand-effective-high-bandwidth-memory-capacity-with-ssds（Business Wire の見出し）； https://247wallst.com/investing/2026/11/27/kioxia-stock-has-soared-21-in-two-days-after-an-nvidia-ssd-test/（見出し）"
+    status: confirmed
+  - topic: "Kioxia GP Series（XL-FLASH ストレージクラスメモリー、HBM の拡張、前回）"
+    fact: "2026-03-17 の発表。評価サンプルは2026年末までに一部の顧客へ。11/26 の発表では開発中として言及のみ（新しい日付なし）"
+    stage_0_5: "2（試作）"
+    evidence_grade_A_D: A
+    source: "https://www.kioxia.com/en-jp/business/news/2026/20260317-1.html（前回）"
+    status: "confirmed（前回）"
   - topic: "HBF（High Bandwidth Flash、SanDisk・SK hynix）"
-    fact: "2026-08-03 に OCP の枠組みで最初の HBF 技術仕様を公開（HBM と共存する設計、AI 推論向け）。サンプル・顧客認定・量産の日付は発表なし（前回まで、今週の新規なし）"
+    fact: "2026-08-03 に OCP の枠組みで最初の HBF 技術仕様を公開（前回まで、今週の新規は調べず）"
     stage_0_5: "1（標準化）"
     evidence_grade_A_D: A
     source: "https://www.sandisk.com/company/newsroom/press-releases/2026/2026-08-03-Sandisk-and-sk-hynix-advance-global-standardization-of-hbf"
     status: "confirmed（8月時点の発表）"
-  - topic: "KV キャッシュのオフロード（HBM の外への退避）"
-    fact: "TrendForce の有料レポート『HBM Downgrade Drives KV Cache Offload Demand』（2026-09-21、題名のみ）ほか（前回まで）。中身は未取得、今週の新規なし"
-    stage_0_5: "n/a（中身未確認）"
-    evidence_grade_A_D: "n/a"
-    source: "https://www.trendforce.com/research/download/RP260921GI3（題名、前回）"
-    status: "unconfirmed（題名・見出しのみ）"
-  - topic: "QLC eSSD（Kioxia E1.L）・HBM4／HBM4E・4F² DRAM"
+  - topic: "HBM の DRAM ウェハーに占める割合（証券会社の推計、参考）"
+    fact: "KB証券：2027年に Samsung・SK hynix・Micron の DRAM ウェハーに占める HBM の割合が32%（2026年22%）（24/7 Wall St. 11/30）。HBM4 の出荷の増加が Samsung の ASP を押し上げ（TrendForce 12/1）"
+    stage_0_5: "n/a（HBM4 は前回どおり段階4）"
+    evidence_grade_A_D: "C（証券会社の推計の報道）／B（TrendForce）"
+    source: "https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/ ； https://www.trendforce.com/presscenter/news/20261201-13333.html"
+    status: "reported_unverified（KB証券）／confirmed（TrendForce の記述）"
+  - topic: "QLC eSSD（Kioxia E1.L）・HBM4／HBM4E・4F² DRAM・KV キャッシュのオフロード"
     fact: "前回 evidence から新しい一次発表なし（今回は調べず）"
     stage_0_5: "前回どおり（QLC eSSD 4、HBM4 4、HBM4E 3）"
     evidence_grade_A_D: "前回どおり"
     source: "evidence/2026-11-06.yaml"
     status: "confirmed（前回値）"
   - topic: "CXL／CPO・光I/O／SRAM中心設計"
-    fact: "unconfirmed（予算の範囲で未調査）"
+    fact: "unconfirmed（予算の範囲で未調査）。12/1 に NVIDIA と Cerebras の複数年の契約の報道（StockTitan、日次12/1。中身は未確認）"
     stage_0_5: "n/a"
     evidence_grade_A_D: "n/a"
-    source: "n/a"
+    source: "https://www.stocktitan.net/articles/stock-market-today-live-december-1-2026（日次12/1）"
     status: unconfirmed
 AI_EFFICIENCY:
-  - paper_or_product: "11/21〜11/27 の新しい発表"
-    claim: "今回は調べず（予算の優先順位）。日次11/23〜11/27 の報道に、総ビット需要を下方修正させる新しい効率化の発表の記述なし。TrendForce（11/25）は PC・スマホのブランドが 2027年に NAND の搭載容量を減らす計画と記載（理由はメモリー価格による端末価格の上昇圧力で、効率化技術ではない）"
+  - paper_or_product: "11/28〜12/4 の新しい発表"
+    claim: "今回は調べず（予算の優先順位）。日次11/30〜12/4 の報道に、総ビット需要を下方修正させる新しい効率化の発表の記述なし。Kioxia × NVIDIA SCADA（TIERING_TECH）は HBM の外にフラッシュの階層を足すもので、効率化ではない"
     scope: both
     independent_replication: unknown
     production_adoption: unknown
-    source: "https://www.trendforce.com/presscenter/news/20261125-13321.html ／ 日次11/23〜11/27"
+    source: "日次11/30〜12/4 ／ https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html"
   - paper_or_product: "Google TurboQuant（2026年3月の発表、今週の新規ではない）"
     claim: "大規模AIモデルのメモリー要件を減らすよう設計（削減量の数値は記事になし、前回まで）"
     scope: inference
@@ -700,60 +723,48 @@ TEARDOWN:
     evidence_grade_A_D: "n/a"
     source: "n/a"
 POLICY_GEO:
-  - event: "中国による米国向けガリウム・ゲルマニウム・アンチモン輸出禁止の停止措置（2025-11-09 の商務部の発表で 2026-11-27 まで停止）の期限：延長・失効の公式発表は、検索1回の範囲で見つからず（結果は2025年11月の停止の発表の記事だけ）。日次11/27 でも同じ（見つからず）"
-    date: 2026-11-27
-    affected: "重要鉱物（ガリウム・ゲルマニウム・アンチモン）の対米輸出、X3"
-    source: "検索結果の見出し（2025年の記事）：https://www.tomshardware.com/tech-industry/china-suspends-ban-on-rare-earth-exports-to-us-but-licensing-remains ； https://www.fastmarkets.com/insights/china-suspends-export-prohibition-on-superhard-materials-us/（いずれも 2025-11 の停止の発表、本文未取得）"
+  - event: "中国商務部がガリウム・ゲルマニウム・アンチモンの対米輸出禁止の停止措置を 2027-01-27 まで延長（11/24 の公式の通知。期限は 2026-11-27 だった）。5種のレアアース（ホルミウム・エルビウム・ツリウム・ユウロピウム・イッテルビウム）の新しい輸出規制の延期など、通商休戦の他の条項（1/10 以降）と時期を合わせた（S&P Global）。条件の記載なし。超硬材料の扱いは記事になし"
+    date: 2026-11-24
+    affected: "重要鉱物（ガリウム・ゲルマニウム・アンチモン）の対米輸出、X3。前回『期限後の扱いは不明』の解消"
+    source: "https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027（S&P Global、2026-11-24）； 見出し：https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/24/china-extends-pause-on-us-minerals-ban-to-maintain-truce ； https://www.ibtimes.com/china-extends-us-critical-mineral-export-suspension-3810139"
     tier: 3
-    status: "unconfirmed（期限後の扱いの公式発表は未確認）"
-  - event: "NVIDIA：取締役会がジェンスン・フアン氏を CEO・社長・取締役に即日で戻した（11/23 の寄り付き前）。取締役会は『米国政府の上層部から意見を受けた』とし、復帰は『国家安全保障上のリスクにならない』と説明。Megaspeed 社の幹部との関係の独立調査は続け、国家安全保障・輸出管理の委員会を新設。大統領が歓迎を表明（日次11/23 の転記。発表文・8-K は未確認）"
-    date: 2026-11-23
-    affected: "NVIDIA の経営体制・輸出管理の社内体制、X3 の点検材料（新しい規制ではない）"
-    source: "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-nvidia-reinstates-jensen-huang-141511975.html（2026-11-23、日次11/23）"
-    tier: 3
-    status: "reported_unverified（会社の発表の報道。一次未取得）"
-  - event: "中国への出荷が禁じられた NVIDIA の Blackwell が、NVIDIA チップの中国への横流しの疑いで調べられている Megaspeed の創業者に関係する上海のデータセンターに設置されていたと報道（CNBC が Bloomberg を引用）"
-    date: 2026-11-27
-    affected: "輸出規制の執行、NVIDIA の対中、X3"
-    source: "https://stocktitan.net/articles/stock-market-today-live-november-27-2026（StockTitan、CNBC・Bloomberg の要約、日次11/27）"
-    tier: 3
-    status: "reported_unverified（報道の要約。Bloomberg の原文は未取得）"
-  - event: "来週から議会で半導体の輸出規制についての証言が始まる（Motley Fool、委員会名・日付は記事になし）"
-    date: "2026-11-30以降（日付未確認）"
-    affected: "対中規制の強化・執行、X3"
-    source: "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-chip-stocks-rebound-sharply-on-broad-ai-enthusiasm/（2026-11-27、日次11/27）"
-    tier: 3
-    status: reported_unverified
-  - event: "通商法301条の新しい関税案：8か月の調査を受け、中国・EU など14の貿易相手に最大20%を提案（EU・日本・韓国15%、ベトナム20%、カンボジア・インドネシア・マレーシア18%）。半導体・自動車・鉄鋼・アルミは別の関税の枠組みのため対象外。発効は1月より前にならない見込み。米中の通商休戦は 1/10 が期限（報道。提案の主体と公式文書は未確認）"
-    date: 2026-11-25
-    affected: "韓国・日本・東南アジア（後工程の拠点）からの輸入品。半導体そのものは対象外"
-    source: "https://vistapglobal.com/stocks-close-mixed-on-wednesday-november-25-2026-as-hot-pce-inflation-new-tariff-plans-and-an-ai-sell-off-test-wall-street-amd-eprx-googl-modd-nvda-ser-spcx-vix/（Vista Partners、2026-11-25、日次11/25）"
+    status: "reported_unverified（S&P Global の本文と見出し2本で一致。商務部の通知の原文は未取得）"
+  - event: "米司法省（連邦検察）が NVIDIA に召喚状：輸出規制をくぐって中国に渡った可能性のある先端チップの追跡への協力を求めた（捜査の1つは米国のサーバー会社の製品の横流し、別件はシンガポールのクラウド会社 Megaspeed）。NVIDIA は『政府の要請にはすべて応じている』。下院の Meeks 議員は、Huang CEO が 12/1 の下院3委員会への非公開の説明で一部のチップが中国に流れたことを宣誓のうえで認めたと述べた（議員の説明）。中国の大手ネット企業が2027年の調達の一部を NVIDIA から中国製に移すとの報道も同じ記事にある"
+    date: 2026-12-02
+    affected: "NVIDIA の対中・輸出管理の執行、X3"
+    source: "https://247wallst.com/investing/2026/12/02/sandisk-falls-5-micron-dips-2-as-dojs-nvidia-subpoena-in-china-smuggling-probes-hits-ai-chip-stocks-seagate-slides-3/（24/7 Wall St.、Reuters が Bloomberg を引用、日次12/2）"
     tier: 4
-    status: "reported_unverified（1本。USTR の一次は未取得）"
-  - event: "中国の半導体株が1日の上げで過去最大（11/27）。政府の会議の内容を国営メディアが要約して伝え、株価の下げを止める対策が増えることを示したのを受けた動き（CNBC）"
-    date: 2026-11-27
-    affected: "中国の半導体株（SMIC 等）。メモリー価格・需給の発表ではない"
-    source: "https://stocktitan.net/articles/stock-market-today-live-november-27-2026（日次11/27）"
+    status: "reported_unverified（報道の孫引き1本。召喚状の一次は未取得）"
+  - event: "Huang CEO が上院銀行委員会（12/3、公開）で『自社のチップを積んだコンピューターが密輸されている』と初めて認め、関連会社の件は『メディアの報道で知った』、後半に『もっと注意すべきだった』と述べた。事前の声明では中国に横流しする顧客には売っていないとし、最高コンプライアンス責任者・輸出規制を監督する委員会などの社内体制を挙げた（11/30 に NVIDIA は CEO と取締役会に直接報告する最高コンプライアンス責任者の設置と、一部の米国外のクラウド事業者にチップの設置場所を確かめる仕組みの使用を求めると発表〔StockTitan〕）"
+    date: 2026-12-03
+    affected: "NVIDIA の対中・輸出管理、X3（新しい規制ではなく証言）"
+    source: "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html（日次12/3）； https://www.stocktitan.net/articles/stock-market-today-live-november-30-2026（日次11/30）"
     tier: 3
     status: reported_unverified
-  - event: "BIS 暫定最終規則（11/16 公表。遠隔利用 1,200万 TPP 超の対中提供の規制、東南アジア4か国・ブラジル向けの許可要件、AI Diffusion Rule の撤回、ファウンドリー・OSAT の顧客審査）：Morgan Lewis（11/18）は『expected to take effect November 19, upon official publication in the Federal Register』、意見募集は公示後60日、既存の DC は発効から90日以内に許可の『取得』（申請だけでは足りない）が必要と記載。ファウンドリー・OSAT：設計者（または最終親会社）が国グループ D:1・D:4・D:5 か新たな5か国にある場合、トランジスタ数の証明で 3A090.a の推定を覆せない。AI Diffusion Rule の撤回で LPP・AIA の許可例外、DC の VEU、4E091（非公開のモデルの重み）の規制が廃止。連邦官報の公示の実日付・文書番号は今回も未確認。TrendForce は 11/27 のリリースで DRAM 需要のリスクに『new BIS export rules affecting China-linked chip access』を挙げた"
+  - event: "NVIDIA の FQ3 の 10-Q（期限 12/4）の提出の遅れ：11/17 の決算発表と同時に出さず（理由は Huang 氏に関する社内調査、独立取締役の調査は継続）、12/4 に Semafor が期限に間に合わない見通しと報道（5日の延長の届け出が可能との解説）。延長の届け出（Form 12b-25）の有無・理由は未確認"
+    date: "2026-11-17〜12-04"
+    affected: "NVIDIA の開示・ガバナンス、E（決算の値の確定）"
+    source: "https://cryptobriefing.com/nvidia-delays-10-q-filing-huang-investigation/（2026-11-23）； https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-nvidia-stock-sinks-8-as-sec-filing-fears-spark-a-semiconductor-sell-off/（日次12/4）"
+    tier: "3〜4"
+    status: reported_unverified
+  - event: "韓国：政府が約束済みの株価安定基金の資金の払い込みを求め、SK hynix が 11/30 に1日あたりの自社株買いを倍にした（24/7 Wall St.、日次11/30。一次未確認）。SK hynix 原株 11/30 +11.44%、12/4 1,253,000ウォン（1週 +12.88%）、Samsung 188,800ウォン（1週 +5.42%）。台湾・韓国の政治・軍事・災害の重大事象の報道は日次の範囲でなし"
+    date: "2026-11-30〜12-04"
+    affected: "韓国のメモリー株、SKHY プレミアム"
+    source: "https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/（日次11/30）／data ブランチ semis_snapshot.csv"
+    tier: "4／1"
+    status: "reported_unverified（報道）／confirmed（終値）"
+  - event: "BIS 暫定最終規則（11/16 公表、前回）：連邦官報の公示の実日付・文書番号は今回も未確認（今回は調べず）。既存の DC は発効から90日以内に許可の取得が必要（Morgan Lewis、前回）"
     date: "2026-11-16（公表）／2026-11-19（公示・発効の予定）"
     affected: "AIアクセラレーターの東南アジア・ブラジル向け出荷、海外DCの中国系向け貸し出し、ファウンドリー・OSAT"
-    source: "https://www.morganlewis.com/pubs/2026/11/commerce-targets-remote-access-to-advanced-semiconductors-in-new-interim-final-rule（Morgan Lewis、2026-11-18）； https://www.steptoe.com/en/news-publications/international-compliance-blog/bis-targets-data-center-remote-access-and-imposes-steeper-requirements-on-foundries-and-osats.html（前回）； https://www.trendforce.com/presscenter/news/20261127-13327.html"
+    source: "https://www.morganlewis.com/pubs/2026/11/commerce-targets-remote-access-to-advanced-semiconductors-in-new-interim-final-rule（前回）"
     tier: 2
-    status: "confirmed（規則の存在と範囲、法律事務所の解説2本で一致）／unconfirmed（公示の実日付）"
-  - event: "韓国：11/25 に KOSPI が半導体株の急落で 5,000 を割り込み（前日に 5,000 超）、4,700台へ（見出し3本、本文未取得）。SK hynix 原株は 11/25 −11.05%、Samsung −9.87%、11/27 は SK hynix +5.41%・Samsung +4.55%（data ブランチ）。台湾・韓国の政治・軍事・災害の重大事象の報道は日次の範囲でなし"
-    date: "2026-11-24〜11-27"
-    affected: "韓国・台湾のメモリー株、SKHY プレミアム"
-    source: "https://en.sedaily.com/market/2026/11/25/kospi-falls-back-to-4700s-a-day-after-topping-5000 ； https://www.koreajoongangdaily.com/business/kospi-plunges-back-below-5000-as-chip-selloff-returns/12990750（見出し、日次11/25）／data ブランチ semis_snapshot.csv"
-    tier: 3
-    status: "reported_unverified（見出し）／confirmed（終値）"
-  - event: "米中首脳会談（深圳）の結果、通商休戦の条件（1/10 期限）の内容：今週も未取得"
-    date: "2026-11中旬（日付未確認）"
-    affected: "対中出荷・関税"
-    source: "n/a（前回は見出しのみ）"
-    tier: "n/a"
-    status: unconfirmed
+    status: "confirmed（規則の存在と範囲、前回）／unconfirmed（公示の実日付）"
+  - event: "通商法301条の新しい関税案（前回、11/25 報道）と米中の通商休戦の条件（1/10 期限）：今週の新しい公式発表は確認せず。レアアース5種の新しい規制は 1/10 以降に発効の予定（S&P Global 11/24）"
+    date: "2026-11-25〜"
+    affected: "後工程の拠点（韓国・日本・東南アジア）からの輸入品。半導体そのものは対象外（前回）"
+    source: "https://vistapglobal.com/stocks-close-mixed-on-wednesday-november-25-2026-as-hot-pce-inflation-new-tariff-plans-and-an-ai-sell-off-test-wall-street-amd-eprx-googl-modd-nvda-ser-spcx-vix/（前回）； https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027"
+    tier: "3〜4"
+    status: reported_unverified
   - event: "既存の対中措置（前回まで）：2026-01-13 に H200・MI325X 等の対中ライセンス審査を個別審査に変更、2026-07-10 に UAE を A:5 に再分類、301条の追加関税は2027年6月発効予定。NVIDIA の FQ4 見通しは中国のDC演算売上ゼロを仮定（11/17 発表文）"
     date: "既存"
     affected: "対中出荷"
@@ -762,120 +773,144 @@ POLICY_GEO:
     status: "confirmed（前回まで）"
 MACRO:
   - item: "DGS10（米10年国債利回り）"
-    value: "4.85%（5本 −0.22pt、21本 −0.15pt、63本 +0.21pt）。^TNX 終値 4.936%（11/27、+1.82%、1週 −2.30%）"
-    as_of: 2026-11-25
+    value: "5.08%（5本 +0.23pt、21本 +0.17pt、63本 +0.29pt）。^TNX 終値 5.022%（12/4、−1.06%、1週 +1.74%）"
+    as_of: 2026-12-03
     source: "semis_manifest.json（FRED）／semis_snapshot.csv"
     status: confirmed
   - item: "DFII10（米10年実質金利）"
-    value: "2.73%（5本 −0.15pt、21本 +0.07pt、63本 +0.41pt）"
-    as_of: 2026-11-25
+    value: "2.95%（5本 +0.22pt、21本 +0.33pt、63本 +0.51pt）"
+    as_of: 2026-12-03
     source: "semis_manifest.json（FRED）"
     status: confirmed
   - item: "DGS2（米2年国債利回り）"
-    value: "4.61%（5本 −0.19pt、21本 −0.07pt、63本 +0.44pt）"
-    as_of: 2026-11-25
+    value: "4.86%（5本 +0.25pt、21本 +0.27pt、63本 +0.47pt）"
+    as_of: 2026-12-03
     source: "semis_manifest.json（FRED）"
     status: confirmed
   - item: "DTWEXBGS（ドル指数・広義）"
-    value: "123.598（5本 +0.948、21本 +2.256、63本 +5.343）"
-    as_of: 2026-11-20
+    value: "123.988（5本 +0.463、21本 +2.326、63本 +5.542）"
+    as_of: 2026-11-27
     source: "semis_manifest.json（FRED、週次遅延）"
     status: confirmed
   - item: "HYスプレッド（BAMLH0A0HYM2）／CCC格（BAMLH0A3HYC）"
-    value: "3.77%（5本 +0.25、21本 +0.63、63本 +1.14）／14.17%（5本 +0.56、21本 +1.10、63本 +3.75）"
-    as_of: 2026-11-26
+    value: "3.48%（5本 −0.29、21本 +0.16、63本 +0.80）／13.50%（5本 −0.67、21本 +0.53、63本 +2.95）"
+    as_of: 2026-12-03
     source: "semis_manifest.json macro.latest（FRED、ICE BofA）。macro_manifest.json の optional_failed は空"
     status: confirmed
-  - item: "米10月PCE物価（BEA、2026-11-25 8:30 EST 公表）"
-    value: "総合 前月比 +0.3%・前年比 +3.8%、食品・エネルギー除く（コア）前月比 +0.3%・前年比 +3.3%。個人所得 +US$201.8B（+0.7%）、可処分所得 +0.8%、名目消費 +US$63.8B（+0.3%）、実質消費 −US$5.8B（0.0%）。4〜9月を改定（9月の改定後の値は本文に記載なし）。報道では総合は予想どおり、コアは予想を0.1pt上回った（Vista Partners、日次11/25）"
-    as_of: 2026-11-25
-    source: "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026（BEA）"
-    status: confirmed
-  - item: "米国の景気・雇用（報道、11/25）"
-    value: "7〜9月期 GDP 年率4.3%に上方改定、新規失業保険申請 18.9万件（予想20万件）（Vista Partners、日次11/25。BEA・労働省の一次は未取得）"
-    as_of: 2026-11-25
-    source: "https://vistapglobal.com/stocks-close-mixed-on-wednesday-november-25-2026-as-hot-pce-inflation-new-tariff-plans-and-an-ai-sell-off-test-wall-street-amd-eprx-googl-modd-nvda-ser-spcx-vix/（日次11/25）"
+  - item: "米11月雇用統計（BLS、12/4 8:30 ET 公表）"
+    value: "非農業部門の雇用者数 −6,000人（予想 +8.6万人）、失業率4.0%（予想4.1%）、平均時給 前月比 +0.2%（予想 +0.3%）。9・10月は計7.8万人の下方修正（StockTitan の要約、日次12/4）。BLS の原文は未取得（検索1回は2025年の記事のみ）"
+    as_of: 2026-12-04
+    source: "https://www.stocktitan.net/articles/stock-market-today-live-december-4-2026（日次12/4）"
+    status: reported_unverified
+  - item: "その他の景気指標（報道、11/30〜12/3）"
+    value: "10月の求人件数（JOLTS）770万件でほぼ横ばい（12/1）、ADP の11月の民間雇用 +7.6万人（10月は8.6万→6.7万人に下方修正、12/2）、11月の人員削減の発表 7.5万人超（前年比 +6%、Challenger、12/3）、中国の公式製造業PMI 49.4（2か月続けて50割れ、11/30）、ダラス連銀のテキサス製造業の生産指数 4.4（11ポイント低下、11/30）。ISM製造業・建設支出（12/1）の結果は日次では未確認"
+    as_of: "2026-11-30〜12-03"
+    source: "https://www.stocktitan.net/articles/stock-market-today-live-december-1-2026 ； https://www.stocktitan.net/articles/stock-market-today-live-december-2-2026 ； https://vistapglobal.com/stocks-rally-into-month-end-november-30-2026-nasdaq-jumps-1-45-as-ai-trade-rebounds-summit-therapeutics-soars-and-cybersecurity-climbs-on-way-to-jobs-data-ant-eprx-googl-modd-mu-nflx-n/ ； https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html（日次11/30〜12/3）"
     status: reported_unverified
   - item: "12月 FOMC の織り込み（市場予想、FRB の公式ではない）"
-    value: "11/23：Polymarket 約91%・債券市場 約92%（Yahoo Finance）。11/24：0.25pt 利上げ 95%・0.5pt 5%（トレーダーの織り込み）。11/25：0.25pt 利上げを完全に織り込み、2027年にさらに2回、3回目の確率は約5割→約3分の1（CME FedWatch、報道）。Evercore の Guha『ウォーシュ議長にとって重大な試練』"
-    as_of: 2026-11-25
-    source: "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-nvidia-reinstates-jensen-huang-141511975.html ； https://finance.yahoo.com/markets/live/stock-market-today-tuesday-november-24-dow-sp-500-nasdaq-chip-stocks-nvidia-140629923.html ； https://vistapglobal.com/stocks-close-mixed-on-wednesday-november-25-2026-as-hot-pce-inflation-new-tariff-plans-and-an-ai-sell-off-test-wall-street-amd-eprx-googl-modd-nvda-ser-spcx-vix/（日次11/23〜11/25）"
+    value: "11/30：0.25pt 利上げを織り込み（Vista Partners）。12/1：『トレーダーは12月に続き1月の利上げも見込む』（24/7 Wall St. の見出し）、米10年金利が5%超え（Yahoo Finance の見出し）。12/2：ADP を受けて投資家が通常より大きい利上げの確率を見直し（Reuters、確率の数字なし）。12/4 の雇用統計の後の織り込みは未確認"
+    as_of: "2026-11-30〜12-02"
+    source: "https://247wallst.com/investing/2026/12/01/traders-now-see-the-fed-hiking-rates-in-december-and-again-in-january/（見出し）； https://www.stocktitan.net/articles/stock-market-today-live-december-2-2026（日次12/1・12/2）"
     status: reported_unverified
   - item: "FRB の直近決定・次回 FOMC"
-    value: "直近の決定は 10/27〜28 の据え置き（3.75〜4.00%、10対2、議事要旨 11/18）。次回は 2026-12-08〜09（議事要旨に記載）。今週の新しい FRB の公式発表は確認せず"
+    value: "直近の決定は 10/27〜28 の据え置き（3.75〜4.00%、10対2、議事要旨 11/18）。次回は 2026-12-08〜09（12/9 に結果）。今週の新しい FRB の公式発表は確認せず"
     as_of: 2026-11-18
     source: "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm（前回）"
     status: confirmed
-  - item: "米10月CPI・PPI（前回確認）／次回"
-    value: "CPI 総合 前月比 +0.4%・コア +0.3%（11/10）、PPI 前年比 +6.5%・コア +5.0%（11/13、BLS）。11月 CPI は 2026-12-10、PPI は 2026-12-15"
-    as_of: 2026-11-13
-    source: "https://www.bls.gov/news.release/cpi.htm ； https://www.dol.gov/newsroom/economicdata/ppi_11132026.pdf（前回）"
+  - item: "米物価（前回確認）／次回"
+    value: "10月PCE 総合 前年比 +3.8%・コア +3.3%（BEA 11/25）、10月CPI 総合 前月比 +0.4%・コア +0.3%（11/10）、10月PPI 前年比 +6.5%・コア +5.0%（11/13）。11月CPI は 2026-12-10、PPI は 2026-12-15。今週の新しい物価指標なし"
+    as_of: 2026-11-25
+    source: "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026 ； https://www.bls.gov/news.release/cpi.htm ； https://www.dol.gov/newsroom/economicdata/ppi_11132026.pdf（前回）"
     status: confirmed
   - item: "VIX"
-    value: "23.81（11/27、−11.16%、1週 −33.66%）"
-    as_of: 2026-11-27
+    value: "21.67（12/4、+17.39%、1週 −8.99%）"
+    as_of: 2026-12-04
     source: "semis_snapshot.csv"
     status: confirmed
   - item: "USD/KRW"
-    value: "1,333.0（11/27、−0.74%、1週 −0.13%＝ウォン高。前回 1,346.13）"
-    as_of: 2026-11-27
+    value: "1,318.08（12/4、−0.57%、1週 −1.19%＝ウォン高。前回 1,333.0）"
+    as_of: 2026-12-04
     source: "semis_snapshot.csv"
     status: confirmed
   - item: "株式市場（参考）"
-    value: "SOX 9,186.71（11/27、+4.69%、1週 −2.47%。11/23 +14.03%、11/24 −7.88%、11/25 −0.65%〔日中 −8.0%〕）、S&P 500 7,297.49（+1.60%、1週 +1.70%）、QQQ 650.99（1週 +0.92%）。11/27 は短縮取引（13時 ET に引け）、債券は14時 ET に終了（SIFMA の推奨）。Yahoo Finance は 11/23 の QQQ の寄り付きの上げ幅を1999年の上場以来最大と報道"
-    as_of: 2026-11-27
-    source: "semis_snapshot.csv ／ 日次11/23〜11/27"
+    value: "SOX 9,362.48（12/4、−6.40%、1週 +1.91%）、SOXX 137.60（−6.59%）、SMH 440.79（−6.05%）、S&P 500 7,297.07（−1.47%、1週 −0.01%）、QQQ 654.41（−2.64%、1週 +0.53%）、SOXL 38.20（−19.78%）、DRAM 42.23（−5.25%、1週 +12.40%）。12/4 の下げの記事の説明は NVIDIA の 10-Q の遅れの報道と OpenAI の売上の横ばいの報道（日次12/4）"
+    as_of: 2026-12-04
+    source: "semis_snapshot.csv ／ 日次12/4"
     status: "confirmed（終値）／reported_unverified（報道の記述）"
 DRAM_ETF:
-  checked: false
-  holdings_as_of: "2026-09-30（11/9 の確認値。月1回の項目で、今週は月の最初の実行ではなく、flags の DRAM は short_history:166 のみで異常なしのため今回は対象外。次回は12月の最初の実行）"
-  nav_premium_pct: "unconfirmed（前回まで、公式ページの欄が空）"
-  spread_bps: "unconfirmed（前回まで）"
-  aum: "unconfirmed（前回まで）"
-  top5_pct: "unconfirmed（前回まで）"
-  policy_change: "前回確認でなし（次回確認は12月の最初の実行）"
-  source: "https://www.roundhillinvestments.com/etf/dram/（2026-11-09 取得、前回まで）"
+  checked: true
+  holdings_as_of: "2026-09-30（公式ページの『Top Exposures (as of 09/30/2026)』。Micron・Samsung・SK Hynix・CXMT・Seagate のロゴのみで、ウェイトの欄と保有の表は空。前回 11/9 の確認と同じ基準日で、10月末・11月末の保有は公式ページに未掲載）"
+  nav_premium_pct: "unconfirmed（公式ページの NAV・終値・プレミアム/ディスカウントの欄が空。Cboe の上場ページにも NAV の欄なし）"
+  spread_bps: "unconfirmed（公式ページの30日中央値スプレッドの欄が空、Cboe の板の表も空）"
+  aum: "unconfirmed（純資産・口数の欄が空）"
+  top5_pct: "unconfirmed（ウェイト非表示。上位5社は Micron・Samsung・SK Hynix・CXMT・Seagate〔ロゴの順〕）"
+  policy_change: "なし（公式ページに運用方針・目論見書の変更の告知なし。アクティブ運用、Cboe BZX 上場、設定日 2026-04-02、経費率 0.65%、トータル・リターン・スワップを使用〔RIC の分散要件のため〕、預託証券〔無議決権の優先株を原株とするものを含む〕に多く投資しうる、分配は年1回、入れ替えは原則四半期ごと。前回確認と同じ内容）"
+  source: "https://www.roundhillinvestments.com/etf/dram/（2026-12-05 取得。最初の取得は PROVENANCE_REQUIRED、検索で出たURLで2回目に取得）； https://www.cboe.com/us/equities/listings/listed_products/symbols/DRAM/（上場日 2026-04-02 のみ）"
 MARKET_FILL:
-  - {ticker: SOXL, close: unconfirmed, ret_1d_pct: unconfirmed, date: 2026-11-27, source: "https://finance.yahoo.com/quote/SOXL（取得したページは日付のない日中の値 46.92・前日終値 49.26 で、data ブランチの 11/25 終値 32.02 と合わないため使わない）。data ブランチの最後の値は 11/25 終値 32.02（−1.78%）、prices_failed: SOXL、flags stale:2d", note: "missing_tickers は空。SOXL は prices_failed で 11/27 の値がないため検索1回・取得1回で補おうとしたが確定できず"}
+  - {ticker: "n/a", close: "n/a", ret_1d_pct: "n/a", date: 2026-12-04, source: "missing_tickers は空、prices_failed も空（83銘柄すべて ok）、us_as_of 2026-12-04 は米国の直近取引日と一致。補いは不要。前回の SOXL の欠け（11/27）は data ブランチで解消（12/4 終値 38.20）"}
 FUNDAMENTAL_LEVELS:
   - item: "NAND Flash 契約価格QoQ（TrendForce予測、4Q26）"
-    value: "+8〜13%（2026-11-19 に引き下げ）"
-    prev: "+15〜20%（2026-09-30）"
-    change: "引き下げ（中央値 17.5%→10.5%、−7pt〔計算〕）"
+    value: "+8〜13%（2026-11-19 に引き下げ。今週の改定の発表なし）"
+    prev: "+8〜13%（2026-11-19）"
+    change: "0"
     as_of: 2026-11-19
     source: "https://www.trendforce.com/presscenter/news/20261119-13314.html"
   - item: "NAND Flash 契約価格QoQ（TrendForce予測、1Q27）"
-    value: "−0〜5%（初出）。2Q27 から全製品が下落の局面"
-    prev: "unconfirmed（未公表）"
-    change: "n/a（新規）"
+    value: "−0〜5%。2Q27 から全製品が下落の局面"
+    prev: "−0〜5%（11/19 初出）"
+    change: "0"
     as_of: 2026-11-19
     source: "https://www.trendforce.com/presscenter/news/20261119-13314.html"
   - item: "Conventional DRAM 契約価格QoQ（TrendForce予測）"
-    value: "4Q26 +10〜15%（9/30 の予測、今週の改定の記載なし）。1Q27 は数値の公開なし：2027年を通じて上げ幅は徐々に縮小、2H27 に横ばいの可能性、2028年に下落（基本）、4Q27 から下落（bear case）（11/27）"
-    prev: "4Q26 +10〜15%（9/30）。1Q27 は未公表"
-    change: "4Q26 は0（改定の記載なし）。1Q27 の数値は今回も未公表、2027〜2028年の方向を初めて公表"
-    as_of: 2026-11-27
-    source: "https://www.trendforce.com/presscenter/news/20261127-13327.html ； https://iconnect007.com/article/151792/ai-server-demand-drives-4q26-memory-price-increases-consumer-pressure-persists/151789/smt"
-  - item: "メモリー業界の2027年売上予測（TrendForce）"
-    value: "DRAM US$1.15兆（+69% YoY）／NAND US$4,193億（+29% YoY）（11/25、引き下げ。旧値の記載なし）"
+    value: "4Q26 +10〜15%（12/1 のリリースで再掲）。1Q27 の数値は今週も公開なし：2027年を通じて上げ幅縮小、2H27 横ばいの可能性、2028年下落（11/27）"
+    prev: "4Q26 +10〜15%（9/30、改定の有無は未確認だった）。1Q27 は未公表"
+    change: "0（12/1 に同じ幅を再掲し、改定なしを確認）"
+    as_of: 2026-12-01
+    source: "https://www.trendforce.com/presscenter/news/20261201-13333.html ； https://www.trendforce.com/presscenter/news/20261127-13327.html"
+  - item: "DRAM 契約価格QoQ（HBM を含む全体、TrendForce予測、4Q26）"
+    value: "+15〜20%（調達量の半分近くが LTA の価格上限の対象）"
     prev: unconfirmed
-    change: "n/a（新規、旧値は未記載）"
+    change: "n/a（初出）"
+    as_of: 2026-12-01
+    source: "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+  - item: "DRAM 業界の四半期売上（TrendForce、3Q26）"
+    value: "US$1,926億超（+24.5% QoQ）。シェア Samsung 37.8%／SK hynix 28.7%／Micron 20.6%"
+    prev: unconfirmed
+    change: "n/a（初出）"
+    as_of: 2026-12-01
+    source: "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+  - item: "PC DRAM DDR4 8Gb 契約価格（DRAMeXchange、月平均）"
+    value: "US$28（2026-11、+1.8% MoM、8か月連続の上昇）"
+    prev: "US$27.5（2026-10、Kyunghyang の記事の前月値）"
+    change: "+1.8%（上げ幅は以前の月4〜25%から鈍化）"
+    as_of: 2026-11-30
+    source: "https://www.khan.co.kr/en/article/202611302352007 ； https://247wallst.com/investing/2026/12/03/is-the-memory-chip-boom-over-nand-prices-just-cracked/"
+  - item: "NAND 128Gb MLC 契約価格（DRAMeXchange、月平均）"
+    value: "US$28.2（2026-11、−8.0% MoM、23か月ぶりの下落）"
+    prev: "約US$30.65（2026-10、−8.0% からの逆算。9月は US$30.6）"
+    change: "−8.0%"
+    as_of: 2026-11-30
+    source: "https://www.khan.co.kr/en/article/202611302352007 ； https://247wallst.com/investing/2026/12/03/is-the-memory-chip-boom-over-nand-prices-just-cracked/"
+  - item: "メモリー業界の2027年売上予測（TrendForce）"
+    value: "DRAM US$1.15兆（+69% YoY）／NAND US$4,193億（+29% YoY）"
+    prev: "同上（11/25）"
+    change: "0"
     as_of: 2026-11-25
     source: "https://www.trendforce.com/presscenter/news/20261125-13321.html"
   - item: "HBM価格前期比（TrendForce）"
-    value: "unconfirmed（今週のリリース3本に HBM の数値なし）"
+    value: "unconfirmed（12/1 のリリースは HBM を含む全体の +15〜20% のみ）"
     prev: unconfirmed
     change: "n/a"
     as_of: "n/a"
-    source: "https://www.trendforce.com/presscenter/news/20261127-13327.html"
+    source: "https://www.trendforce.com/presscenter/news/20261201-13333.html"
   - item: "NAND スポット（TrendForce）"
-    value: "2週間で −20%（11/17 の記事）。512Gb TLC wafer US$14.267（11/9、3週で −23.3%、二次記事の転載）"
-    prev: "unconfirmed（前回は記録なし）"
-    change: "n/a（新規）"
+    value: "2週間で −20%（11/17 の記事）。512Gb TLC wafer US$14.267（11/9、二次記事の転載）。11/10 以降の週次は今回調べず"
+    prev: "同上"
+    change: "0（新しい値なし）"
     as_of: 2026-11-17
     source: "https://www.trendforce.com/news/2026/11/17/news-nand-spot-prices-reverse-course-sliding-20-in-2-weeks-amid-weak-consumer-demand-ymtc-competition/ ； https://xenospectrum.com/en/nand-contract-price-forecast-cut/"
   - item: "NVIDIA 四半期売上／DC売上YoY"
-    value: "US$115.8B（FQ3 FY2027、+103% YoY）／DC US$107.6B（+110% YoY）"
+    value: "US$115.8B（FQ3 FY2027、+103% YoY）／DC US$107.6B（+110% YoY）。10-Q は 12/4 時点で未提出の報道"
     prev: "同上"
     change: "0（次は2月下旬）"
     as_of: 2026-11-17
@@ -892,10 +927,22 @@ FUNDAMENTAL_LEVELS:
     change: "0"
     as_of: 2026-11-17
     source: "同上"
+  - item: "Marvell 四半期売上／次四半期ガイダンス"
+    value: "US$3,155M（FQ3 FY2027、+52% YoY、+15.2% QoQ）／FQ4 US$3,900M±5%（+23.6%〔計算〕）、DC 売上 US$2,650.4M（+75%）"
+    prev: "US$2,739.3M（FQ2、機械取得）"
+    change: "売上 +15.2% QoQ、次四半期の中央値 +23.6%"
+    as_of: 2026-12-01
+    source: "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+  - item: "Credo 四半期売上／次四半期ガイダンス"
+    value: "US$540.2M（FQ2 FY2027、+101.5% YoY、+12.8% QoQ）／FQ3 US$645〜655M（+20.3%〔計算〕）、粗利率 67.6%→65.0〜67.0%"
+    prev: "US$479.0M（FQ1、機械取得）"
+    change: "売上 +12.8% QoQ、次四半期の中央値 +20.3%"
+    as_of: 2026-12-01
+    source: "https://www.stocktitan.net/articles/stock-market-today-live-december-2-2026（報道の要約）"
   - item: "Analog Devices 四半期売上／次四半期ガイダンス（監視の40社）"
-    value: "US$4,373M（FQ4 FY2026、+42% YoY、+8.7% QoQ）／FQ1 FY2027 US$4.4B±0.15B（+0.6%〔計算〕）、調整後EPS US$3.82±0.20（FQ4 US$4.06）"
-    prev: "US$4,021.9M（FQ3、機械取得）"
-    change: "売上 +8.7% QoQ。次四半期の中央値はほぼ横ばい"
+    value: "US$4,373M（FQ4 FY2026、+42% YoY）／FQ1 FY2027 US$4.4B±0.15B、調整後EPS US$3.82±0.20"
+    prev: "同上"
+    change: "0"
     as_of: 2026-11-24
     source: "https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm"
   - item: "TSMC 単月売上YoY"
@@ -943,7 +990,7 @@ FUNDAMENTAL_LEVELS:
   - item: "ハイパースケーラー4社 2026年CapExガイダンス合計"
     value: "US$720B〜740B（MSFT 約170B（tier4）＋GOOGL 195〜205B（tier4）＋AMZN 約220B＋META 135〜145B）"
     prev: "US$720B〜740B"
-    change: "0（今週の新しい発言なし）"
+    change: "0（今週の新しい会社の発言なし）"
     as_of: 2026-10-28
     source: "evidence/2026-11-06.yaml"
   - item: "AIアクセラレーター設備投資の第三者推計（SemiAnalysis、参考）"
@@ -952,6 +999,12 @@ FUNDAMENTAL_LEVELS:
     change: "0"
     as_of: 2026-11-16
     source: "https://invezz.com/news/2026/11/16/why-micron-and-sandisk-stocks-are-falling-on-monday/"
+  - item: "OpenAI の年換算の売上／計算能力の約束（報道、参考）"
+    value: "約US$500億（11月末、9月から横ばい、10〜12月期の自社見通しを2割近く下回る）／約US$7,500億（売上の約15倍）。NVIDIA はオハイオの拠点のリースを最大US$1,050億保証"
+    prev: unconfirmed
+    change: "n/a（初出）"
+    as_of: 2026-12-03
+    source: "https://finance.yahoo.com/markets/stocks/articles/nvidia-sinks-8-report-openai-162438770.html（WSJ を引用）"
   - item: "ASML 4Q26売上ガイダンス／2026年通期"
     value: "EUR 14.2B〜15.2B（粗利率 約57%）／EUR 44B〜45B"
     prev: "同上"
@@ -973,17 +1026,17 @@ FUNDAMENTAL_LEVELS:
   - item: "Applied Materials 四半期売上／次四半期ガイダンス"
     value: "US$10,409M（FQ4 FY2026、+53% YoY）／FQ1 FY2027 US$11.1B±0.5B（14週）"
     prev: "同上"
-    change: "0（機械取得に未反映、3週目）"
+    change: "0（機械取得に未反映、4週目）"
     as_of: 2026-11-12
     source: "https://www.stocktitan.net/news/AMAT/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-7z5nei8eafpd.html"
-  - item: "Nanya 10月売上YoY／MoM"
-    value: "+487.7%／+3.1%（NT$46,476M、報道3本一致）"
+  - item: "Nanya 月次売上YoY／MoM"
+    value: "+487.7%／+3.1%（2026-10、NT$46,476M、報道3本一致）。11月分は未確認"
     prev: "+487.7%／+3.1%"
-    change: "0（11月分は12月上旬）"
+    change: "0（11月分は検索の範囲で見つからず）"
     as_of: 2026-11-03
     source: "https://finance.technews.tw/2026/11/03/ntc-2408-202610-financial-report/ ； https://www.setn.com/ampnews/1936719"
-  - item: "Winbond 10月売上YoY／MoM"
-    value: "+257.0%／+3.9%（NT$29,361M、報道2本一致）"
+  - item: "Winbond 月次売上YoY／MoM"
+    value: "+257.0%／+3.9%（2026-10、NT$29,361M、報道2本一致）。11月分は未確認"
     prev: "+257.0%／+3.9%"
     change: "0"
     as_of: 2026-11-06
@@ -991,7 +1044,7 @@ FUNDAMENTAL_LEVELS:
   - item: "Micron 四半期売上／non-GAAP粗利率／EPS"
     value: "US$54.23B / 87.0% / US$33.42（FQ4 2026）。FQ1 2027ガイダンス US$61.5B±1.5B / 約86.25% / US$38.15±1.00"
     prev: "同上"
-    change: "0（次回は12月中旬）"
+    change: "0（FQ1 は 12/17 発表の報道、会社の発表は未確認）"
     as_of: 2026-09-30
     source: "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm"
   - item: "Micron 棚卸資産（US$）／在庫日数"
@@ -1031,45 +1084,63 @@ FUNDAMENTAL_LEVELS:
     as_of: 2026-11-10
     source: "https://aiweekly.co/alerts/coreweave-q3-revenue-jumps-168-yoy-to-366b-as-backlog-climbs-to-1325b-and-debt"
   - item: "米国内のDC停止・新規制の州の数"
-    value: "2（テキサス＝条件付き再開：TCEQ は審査再開、ERCOT は新しい Large Load の受電承認を停止中〔中規模 25〜75MW未満は除外〕。NY州＝2026-07-14 から50MW以上の新規の裁量的許可を1年停止）。他州の今週の新規は調べず"
-    prev: "2（テキサス＝条件付き再開〔ERCOT 接続は未確認〕、NY州）"
-    change: "0（テキサスの中身を更新：ERCOT の受電承認は停止中と判明）"
-    as_of: 2026-11-19
-    source: "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/ ； https://www.aljazeera.com/amp/economy/2026/7/14/new-york-imposes-landmark-one-year-ban-on-large-data-centres"
+    value: "2（テキサス＝条件付き再開：TCEQ は 11/16 に通常審査へ、ERCOT の新しい Large Load の受電承認の停止の解除は未確認。NY州＝50MW以上の新規の裁量的許可を1年停止）。他州の今週の新規は調べず"
+    prev: "2（テキサス＝条件付き再開、NY州）"
+    change: "0"
+    as_of: 2026-11-24
+    source: "https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html ； https://www.aljazeera.com/amp/economy/2026/7/14/new-york-imposes-landmark-one-year-ban-on-large-data-centres"
+  - item: "信用の市場の値：CRWV／ORCL／GOOGL の5年CDS"
+    value: "1,232.6bp／327.9bp／93.7bp（2026-11-20、Bloomberg を要約した AI Weekly。データの出どころの記載なし）。CRWV の社債利回り 16%近く"
+    prev: "CRWV 約1,155bp・ORCL 約298bp（11/6、coinpaper・24/7 Wall St.、出どころ不明）。GOOGL は前回記録なし"
+    change: "出どころが違うため前回比を作らない（同じ出どころ・同じ年限の値なし）"
+    as_of: 2026-11-20
+    source: "https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle"
+  - item: "中国のガリウム・ゲルマニウム・アンチモンの対米禁輸の停止措置の期限"
+    value: "2027-01-27（11/24 の商務部の通知で延長、S&P Global）"
+    prev: "2026-11-27（延長・失効は未確認だった）"
+    change: "2か月延長"
+    as_of: 2026-11-24
+    source: "https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027"
   - item: "E3基準: 株価 NVDA／TSM／MU／ASML"
-    value: "150.49／353.34／646.95／1,325.82"
-    prev: "125.53／318.71／594.51／1,266.22（2026-11-20）"
-    change: "+19.88%／+10.87%／+8.82%／+4.71%（11/20 終値比、計算）"
-    as_of: 2026-11-27
+    value: "138.81／358.41／727.08／1,323.35"
+    prev: "150.49／353.34／646.95／1,325.82（2026-11-27）"
+    change: "−7.76%／+1.43%／+12.39%／−0.19%（11/27 終値比、計算）"
+    as_of: 2026-12-04
     source: "semis_snapshot.csv（data ブランチ）"
   - item: "E3: 予想PER（コンセンサス）"
-    value: "NVDA：次の12か月 約11.7倍（FactSet、TradingKey 経由、2011年10月以来の低さ。株価 168.89〔11/10〕）／FY2028（2028年1月期）のコンセンサスEPS US$15.75（15人）・FY2027 US$9.30（17人、Nasdaq のコンセンサス、11/11 読み取り）。11/27 終値 150.49 で FY2028 ベース 約9.55倍（計算）。MU・TSM・ASML は今週も未取得"
-    prev: "MU 6.01倍／NVDA 19.93倍（10/7、TradingView）。TSM・ASML は未取得"
-    change: "NVDA は出どころが違う（10/7 は TradingView、今回は FactSet・Nasdaq）ため直接比較しない"
+    value: "NVDA：次の12か月 約11.7倍（FactSet、11/10、前回）／FY2028 のコンセンサスEPS US$15.75（Nasdaq、11/11、前回）で 12/4 終値 138.81 は約8.81倍（計算）。MU・TSM・ASML は今週も未取得（検索1回・取得1回、Yahoo の分析ページは古い表示で表なし）"
+    prev: "NVDA FY2028 ベース 約9.55倍（11/27 終値、計算）。MU・TSM・ASML は未取得"
+    change: "NVDA FY2028 ベース −0.74倍（株価の変化のみ、EPS 予想は 11/11 のまま）"
     as_of: 2026-11-11
-    source: "https://fourweekmba.com/ai-nvidia-at-10-7x-next-year-earnings-vs-broadcom-19x-amd-32x/（2026-11-11、FactSet〔TradingKey〕・Nasdaq のコンセンサスの転記）"
+    source: "https://fourweekmba.com/ai-nvidia-at-10-7x-next-year-earnings-vs-broadcom-19x-amd-32x/（前回）"
   - item: "E3参考: MU 単純年率化PER（推定）"
-    value: "約4.24倍（646.95 ÷ 152.60）"
-    prev: "約3.90倍（594.51 ÷ 152.60）"
-    change: "+0.34倍"
-    as_of: 2026-11-27
+    value: "約4.76倍（727.08 ÷ 152.60）"
+    prev: "約4.24倍（646.95 ÷ 152.60）"
+    change: "+0.52倍"
+    as_of: 2026-12-04
     source: "計算（推定。FQ1 2027ガイダンスEPS US$38.15×4）"
   - item: "X1基準: DFII10／DGS10／DTWEXBGS"
-    value: "2.73%（11/25、5本 −0.15pt・21本 +0.07pt・63本 +0.41pt）／4.85%（11/25、21本 −0.15pt）／123.598（11/20、21本 +2.256）"
-    prev: "2.88%（11/19）／5.04%（11/19）／122.65（11/13）"
-    change: "−0.15pt／−0.19pt／+0.948"
-    as_of: 2026-11-25
+    value: "2.95%（12/3、5本 +0.22pt・21本 +0.33pt・63本 +0.51pt）／5.08%（12/3、21本 +0.17pt）／123.988（11/27、21本 +2.326）"
+    prev: "2.73%（11/25）／4.85%（11/25）／123.598（11/20）"
+    change: "+0.22pt／+0.23pt／+0.390"
+    as_of: 2026-12-03
     source: "semis_manifest.json（FRED）"
   - item: "HYスプレッド／CCC格（ICE BofA）"
-    value: "3.77%／14.17%（11/26）"
-    prev: "3.52%／13.61%（11/19）"
-    change: "+0.25pt／+0.56pt"
-    as_of: 2026-11-26
+    value: "3.48%／13.50%（12/3）"
+    prev: "3.77%／14.17%（11/26）"
+    change: "−0.29pt／−0.67pt"
+    as_of: 2026-12-03
     source: "semis_manifest.json macro.latest（FRED）"
+  - item: "米11月雇用統計（非農業部門の雇用者数／失業率）"
+    value: "−6,000人（予想 +8.6万人）／4.0%。9・10月は計7.8万人の下方修正"
+    prev: unconfirmed
+    change: "n/a（新規）"
+    as_of: 2026-12-04
+    source: "https://www.stocktitan.net/articles/stock-market-today-live-december-4-2026（報道の要約）"
   - item: "米10月PCE物価／コア（BEA）"
     value: "前月比 +0.3%・前年比 +3.8%／コア 前月比 +0.3%・前年比 +3.3%"
-    prev: "unconfirmed（前回は記録なし）"
-    change: "n/a（新規）"
+    prev: "同上"
+    change: "0（11月分は12月下旬）"
     as_of: 2026-11-25
     source: "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
   - item: "米10月PPI（最終需要）／コア"
@@ -1079,26 +1150,28 @@ FUNDAMENTAL_LEVELS:
     as_of: 2026-11-13
     source: "https://www.dol.gov/newsroom/economicdata/ppi_11132026.pdf"
   - item: "SKHY プレミアム／20日平均／理論値"
-    value: "43.51% / 42.69% / US$83.27（原株1,110,000ウォン、USD/KRW 1,333.0）"
-    prev: "25.26% / 43.18% / US$82.68（11/20）"
-    change: "+18.25pt / −0.49pt / +0.71%"
-    as_of: 2026-11-27
+    value: "39.19% / 42.93% / US$95.06（原株1,253,000ウォン、USD/KRW 1,318.08）"
+    prev: "43.51% / 42.69% / US$83.27（11/27）"
+    change: "−4.32pt / +0.24pt / +14.16%"
+    as_of: 2026-12-04
     source: "semis_manifest.json ／ adr_premium.csv ／ 計算"
   - item: "テクニカル（参考）: SOX／SOXX／DRAM 終値、S・D スコア"
-    value: "9,186.71／134.07／37.57、S 7.5・D 15.0・TECHNICAL 9.8"
-    prev: "8,408.59／123.40／33.36、S 7.5・D 11.2・TECHNICAL 8.6（11/20）"
-    change: "SOX +9.25%／SOXX +8.65%／DRAM +12.62%（11/20 終値比、計算。snapshot の ret_1w は5営業日前の 11/19 比で SOX −2.47%）。S 0・D +3.8・TECHNICAL +1.2"
-    as_of: 2026-11-27
-    source: "levels.json ／ semis_manifest.json ／ semis_snapshot.csv ／ history_key.csv"
+    value: "9,362.48／137.60／42.23、S 16.2・D 22.5・TECHNICAL 18.1"
+    prev: "9,186.71／134.07／37.57、S 7.5・D 15.0・TECHNICAL 9.8（11/27、前回 evidence。history_levels.csv の 11/27 の行は D 12.5・TECHNICAL 9.0 と記録されている）"
+    change: "SOX +1.91%／SOXX +2.63%／DRAM +12.40%（11/27 終値比）。S +8.7・D +7.5・TECHNICAL +8.3（前回 evidence 比）。history_levels.csv では 12/3 と 12/4 の S・D・TECHNICAL が同じ値"
+    as_of: 2026-12-04
+    source: "levels.json ／ semis_manifest.json ／ semis_snapshot.csv ／ history_levels.csv"
 RECONCILED:
-  - {item: "revenue／DC売上／棚卸資産", company: "NVIDIA", period: "FQ3 FY2027（2026-10-25期）", prev_value: "US$115.8B／US$107.6B／US$39,724M（発表文、pending_xbrl）", new_value: "機械取得に未反映（latest は 2026-07-31 の US$96,221M のまま、2週目）。XBRL 未到達", diff_pct: null, result: pending, source: "fundamentals_latest.json（XBRL未到達）"}
-  - {item: "revenue", company: "Applied Materials", period: "FQ4 FY2026（2026-10期）", prev_value: "US$10,409M（決算リリース、pending_xbrl）", new_value: "機械取得に未反映（latest は 2026-07-31 の US$9,115M のまま、3週目）", diff_pct: null, result: pending, source: "fundamentals_latest.json（XBRL未到達）"}
+  - {item: "revenue／DC売上／棚卸資産", company: "NVIDIA", period: "FQ3 FY2027（2026-10-25期）", prev_value: "US$115.8B／US$107.6B／US$39,724M（発表文、pending_xbrl）", new_value: "機械取得に未反映（latest は 2026-07-31 の US$96,221M のまま、3週目）。XBRL 未到達。10-Q は 12/4 時点で未提出の報道", diff_pct: null, result: pending, source: "fundamentals_latest.json（XBRL未到達）"}
+  - {item: "revenue", company: "Applied Materials", period: "FQ4 FY2026（2026-10期）", prev_value: "US$10,409M（決算リリース、pending_xbrl）", new_value: "機械取得に未反映（latest は 2026-07-31 の US$9,115M のまま、4週目）", diff_pct: null, result: pending, source: "fundamentals_latest.json（XBRL未到達）"}
+  - {item: "revenue／棚卸資産", company: "Analog Devices", period: "FQ4 FY2026（2026-11-01期）", prev_value: "US$4,373M／US$2,084M（8-K、pending_xbrl）", new_value: "機械取得に未反映（latest は 2026-07-31 の US$4,021.9M のまま、2週目）", diff_pct: null, result: pending, source: "fundamentals_latest.json（XBRL未到達）"}
+  - {item: "4Q26 conventional DRAM 契約価格の予測", company: "TrendForce", period: "4Q26", prev_value: "+10〜15% QoQ（9/30 の予測、改定の有無は未確認）", new_value: "+10〜15% QoQ（12/1 のリリースで同じ幅を再掲）", diff_pct: 0.0, result: confirmed, source: "https://www.trendforce.com/presscenter/news/20261201-13333.html"}
   - {item: "revenue／受注残／通期ガイダンス", company: "CoreWeave", period: "3Q26", prev_value: "US$3.66B／US$132.5B／US$13.0〜13.3B（報道、pending_xbrl）", new_value: "機械取得の対象外。XBRL未到達で10-Qと照合できず", diff_pct: null, result: pending, source: "n/a"}
   - {item: "revenue", company: "Nebius", period: "3Q26", prev_value: "US$980.8M（見出しのみ）", new_value: "一次資料未取得", diff_pct: null, result: pending, source: "n/a"}
   - {item: "revenue", company: "Microchip", period: "2026-09期", prev_value: "US$1,621.5M（Yahoo）", new_value: "US$1,621.5M（Yahoo、今回も同じ）", diff_pct: 0.0, result: matches_machine, source: "https://finance.yahoo.com/quote/MCHP/financials/（同じ出どころ。一次は未取得）"}
   - {item: "revenue", company: "Skyworks", period: "2026-09期", prev_value: "US$1,045.7M（Yahoo）", new_value: "US$1,045.7M（Yahoo、今回も同じ）", diff_pct: 0.0, result: matches_machine, source: "https://finance.yahoo.com/quote/SWKS/financials/（同じ出どころ）"}
-  - {item: "capex", company: "Oracle", period: "FQ1 FY2027", prev_value: "US$28,499M（Yahoo、pending_xbrl）", new_value: "US$28,499M（Yahoo）", diff_pct: 0.0, result: pending, source: "XBRL未到達（SEC 照合できず）。次回決算は12月"}
-  - {item: "inventory／revenue", company: "Micron", period: "FQ4 2026", prev_value: "US$10,372M／US$54,229M（Yahoo＝8-Kと一致）", new_value: "同じ（Yahoo）", diff_pct: 0.0, result: pending, source: "XBRL未到達（curl CONNECT 403・WebFetch PROVENANCE）"}
+  - {item: "capex", company: "Oracle", period: "FQ1 FY2027", prev_value: "US$28,499M（Yahoo、pending_xbrl）", new_value: "US$28,499M（Yahoo）", diff_pct: 0.0, result: pending, source: "XBRL未到達（SEC 照合できず）。FQ2 決算は12月中旬"}
+  - {item: "inventory／revenue", company: "Micron", period: "FQ4 2026", prev_value: "US$10,372M／US$54,229M（Yahoo＝8-Kと一致）", new_value: "同じ（Yahoo）", diff_pct: 0.0, result: pending, source: "XBRL未到達（curl CONNECT 403・WebFetch PROVENANCE_REQUIRED）"}
   - {item: "inventory／revenue", company: "SanDisk", period: "FQ1 FY2027", prev_value: "US$3,016M／US$11,031M（Yahoo＝IRと一致）", new_value: "同じ（Yahoo）", diff_pct: 0.0, result: pending, source: "XBRL未到達"}
   - {item: "inventory／revenue", company: "Western Digital", period: "FQ1 FY2027", prev_value: "US$1,781M／US$4,381M（Yahoo）", new_value: "同じ（Yahoo）", diff_pct: 0.0, result: pending, source: "XBRL未到達"}
   - {item: "revenue", company: "NVIDIA", period: "FQ2 FY2027", prev_value: "US$96,221M（Yahoo）", new_value: "US$96,221M（Yahoo、今回も同じ。FQ3 発表文の前四半期の比較値 US$96.2B と一致）", diff_pct: 0.0, result: matches_machine, source: "fundamentals_latest.json ／ 前回の investor.nvidia.com 発表文"}
@@ -1111,145 +1184,139 @@ RECONCILED:
   - {item: "10月売上", company: "Nanya Technology", period: "2026-10", prev_value: "NT$46,476M（報道3本）", new_value: "MOPS一次は未取得", diff_pct: null, result: pending, source: "n/a"}
   - {item: "10月売上", company: "Winbond", period: "2026-10", prev_value: "NT$29,361M（報道2本）", new_value: "MOPS一次は未取得", diff_pct: null, result: pending, source: "n/a"}
 EVENTS_NEXT_14D:
-  - date: 2026-12-01
-    event: "Marvell（MRVL）・Credo（CRDO）決算（market-data signals.json の earnings_within_5d。時刻は未確認）"
-    why_it_matters: "AI 向けのカスタム半導体・通信チップの受注と見通し（A2・E1）、説明会での設置場所・電力の発言（DC_TIMING.semis_passthrough）"
-  - date: 2026-12-01
-    event: "米10月の求人件数（JOLTS、10:00 ET。日次11/27 の StockTitan の日程）"
-    why_it_matters: "X2（12月利上げの織り込み）"
-  - date: "2026-12-01ごろ"
-    event: "米国勢調査局 建設支出（C30）10月分"
-    why_it_matters: "DC_TIMING.construction_actuals（月1回、12月の最初の実行で取得）"
-  - date: "2026-11-30〜12-04（日付未確認）"
-    event: "議会で半導体の輸出規制についての証言が始まる（Motley Fool 11/27、委員会名・日付は未確認）"
-    why_it_matters: "X3（規制の強化・執行）、NVIDIA の Megaspeed の件"
+  - date: 2026-12-08
+    event: "Synopsys（SNPS）決算（market-data signals.json の earnings_within_5d）"
+    why_it_matters: "設計ソフトの需要と中国向け（監視の40社）"
+  - date: "2026-12-08〜09"
+    event: "FOMC（12/9 に結果と見通し）。11月雇用統計は −6,000人・失業率4.0%（12/4）"
+    why_it_matters: "X1・X2、予測 F2026-11-13-2"
+  - date: "2026-12-09（引け後）"
+    event: "Broadcom（AVGO）FQ4 決算（ADBE も同日）。前回『12月中旬・日付未確認』から確定（signals.json）"
+    why_it_matters: "AI 向けのカスタム半導体・ネットワークの受注と次四半期の見通し（A2・E1）、説明会の設置場所・電力の発言（DC_TIMING.semis_passthrough）"
+  - date: "2026-12-09ごろ（12/4 の期限＋5日、推定）"
+    event: "NVIDIA の FQ3 10-Q の延長期限（Form 12b-25 を出した場合。届け出の有無は未確認）"
+    why_it_matters: "決算の値の確定（RECONCILED の NVIDIA）、ガバナンス"
+  - date: 2026-12-10
+    event: "米11月CPI、TSMC 11月月次売上、Ciena（CIEN）決算"
+    why_it_matters: "X2・F1（予測 F2026-11-27-1）、光・通信の需要"
   - date: "2026-12上旬（日付未確認）"
     event: "Nanya・Winbond の11月売上（MOPS）"
-    why_it_matters: "M1・M5（台湾メモリーの月次）"
-  - date: "2026-12-08〜09"
-    event: "FOMC（12/9 に結果。0.25pt 利上げは完全に織り込み、報道 11/25）"
-    why_it_matters: "X1・X2、予測 F2026-11-13-2"
-  - date: 2026-12-10
-    event: "米11月CPI、TSMC 11月月次売上"
-    why_it_matters: "X2・F1"
+    why_it_matters: "M1・M5（台湾メモリーの月次、予測 F2026-11-27-3）"
+  - date: 2026-12-15
+    event: "米11月PPI"
+    why_it_matters: "X2"
+  - date: "2026-12-17（報道、会社の発表は未確認）"
+    event: "Micron FQ1 2027 決算（24/7 Wall St. 12/3）"
+    why_it_matters: "M1・M3・E1、予測 F2026-10-23-4・F2026-11-20-2"
   - date: "2026-12中旬（日付未確認）"
-    event: "Broadcom FQ4・Micron FQ1 2027・Oracle FQ2"
-    why_it_matters: "A2・M1・CAPEX（ORCL）・DC_TIMING（ORCL の案件）"
+    event: "Oracle FQ2 決算"
+    why_it_matters: "CAPEX（ORCL）・DC_TIMING（Abilene の残り2棟の稼働）"
   - date: "固定日程の確認"
-    event: "ERCOT の Batch Zero 検証報告・地域影響の審査報告の提出目標 12/10、PUCT 12/17 の公開会合で議論（ERCOT は good cause exception の申請をそこで出す見込み）、州議会 1/12 正午開会、新知事就任 1/19 は Gibson Dunn（11/16〜11/19）で変更なし。変更の可能性：新議会の招集 2027-01-03 は日曜のため日程が変わる可能性（Gibson Dunn）。14日より先の新しい日程：テキサス州議会の法案提出の最終日 2027-03-12、Batch Zero の検討期限 2027-04-09（PGRR 145、ERCOT は間に合わないと表明、延長の見込み）、会期末 2027-05-31、BIS 暫定最終規則の意見募集は公示後60日・既存 DC の許可取得は発効後90日（公示の実日付は未確認）"
-    why_it_matters: "judge.md 12節の表の日程は据え置き（1/3 は変更の可能性の注記のみ）。A4・X3"
+    event: "ERCOT の検証・監査報告の提出目標 12/10、PUCT 12/17 の会合は OilPrice（11/24、Gibson Dunn を引用）でも同じで変更なし。14日より先の新しい日程：中国のガリウム・ゲルマニウム・アンチモンの対米禁輸の停止措置の新しい期限 2027-01-27（11/24 の延長）、5種のレアアースの新しい輸出規制は 1/10 以降の予定（S&P Global）、テキサス州議会で可決された法律は原則 2027-09-01 施行（OilPrice）"
+    why_it_matters: "judge.md 12節の表の日程は据え置き。X3・A4"
 IMPLICATIONS:
-  - "TrendForce は 11/19 に 4Q26 の NAND 契約価格の予測を +15〜20% から +8〜13% に下げ、1Q27 を −0〜5%、2Q27 から全製品で下落と予測した。M1 と製品別価格の反転リスクに関係"
-  - "TrendForce の 11/27 のリリースは conventional DRAM の上げ幅が2027年を通じて縮小し 2H27 に横ばい、2028年に下落（bear case では 4Q27 から下落）とし、1Q27 の DRAM の数値予測は公開されていない。前提が崩れる条件(2)（1Q27 DRAM 予測がマイナス）は数値が未公表のまま"
-  - "TrendForce は中国 CSP の 2027年の enterprise SSD・server DRAM の調達削減と北米 CSP の吸収・見通しの引き上げを同時に記載しており、M2・A1 と反転リスク『AI CapEx鈍化』の両方に関係"
-  - "TrendForce の 2027年売上予測（DRAM +69%、NAND +29%）は引き下げ後の値で、旧値は発表文にない"
-  - "NAND スポットは 11/17 の TrendForce News で2週間 −20%、512Gb TLC wafer は3週で −23.3%（二次記事の転載）で、契約価格予測の引き下げより先に動いた"
-  - "テキサスは TCEQ の審査再開と ERCOT の新しい大口負荷の受電承認の停止が同時に続いており、texas_pause.state は条件付き再開のまま。A4・A5 と予測 F2026-11-06-2 に関係"
-  - "ERCOT の Batch Zero は 9月初めに 204案件・66.4GW を base load、158案件・127.9GW を studied load に条件付きで分類し、2027-04-09 の期限は延長の見込みで、A5 の受電待ちの案件数に関係"
-  - "IREN の Q1 FY27 決算は見出しで年率売上の目標時期が1月にずれ、設備投資を資金面から削ったとされるが、案件別のずれの月数は本文未取得で、projects の shift_months は unconfirmed のまま"
-  - "ADI の FQ1 ガイダンス中央値は FQ4 比 +0.6%、棚卸資産は前年比 +25.8% で、E1 と反転リスク『在庫増』に関係"
-  - "BIS 暫定最終規則は 11/19 の公示で発効の予定（法律事務所の解説2本）で、既存の DC は90日以内に許可の取得が必要。X3 と、TrendForce が DRAM 需要のリスクに挙げた項目の両方に関係"
-  - "中国のガリウム・ゲルマニウム・アンチモンの対米禁輸の停止措置は 11/27 が期限で、延長・失効の公式発表は見つかっておらず、X3 に関係"
-  - "米10月PCE はコア前年比 +3.3%（BEA）、12月 FOMC の0.25pt 利上げは完全に織り込み（報道）で、X1・X2 と予測 F2026-11-13-2 に関係。DFII10 は 11/25 に 2.73%（5本 −0.15pt）"
-  - "HY スプレッドは 3.77%（21本 +0.63pt）、CCC は 14.17%（+1.10pt）へ広がり、CRWV・ORCL・NVDA の CDS は3週続けて今週の値が取れていない。反転リスク『AI投資の資金調達・信用』に関係"
-  - "SKHY のプレミアムは 43.51% で20日平均 42.69% とほぼ同じ水準に戻り、11/26 の米国休場で ADS と原株の日数がずれている"
+  - "TrendForce は 12/1 に 4Q26 の conventional DRAM 契約価格の予測 +10〜15% を再掲し、HBM を含む全体を +15〜20% とした。1Q27 の DRAM の数値予測は今週も公開されず、前提が崩れる条件(2) は数値が未公表のまま"
+  - "DRAMeXchange の11月の契約価格は NAND 128Gb MLC が −8.0%（23か月ぶりの下落）、DDR4 8Gb が +1.8%（8か月連続の上昇、上げ幅は鈍化）で、M1 と反転リスク『製品別価格の悪化』に関係"
+  - "TrendForce は調達量の半分近くが LTA の価格上限の対象と記載し、Micron・SanDisk は会議で長期契約・価格の下限を説明した（報道）。M5 と、スポット・契約の値段の差に関係"
+  - "Marvell の FQ4 ガイダンスの中央値は FQ3 実績比 +23.6% で、予測 F2026-11-27-2 の条件と E1・A2 に関係"
+  - "Credo の FQ3 ガイダンスの中央値は FQ2 実績比 +20.3%、粗利率の見通しの中央値は 67.6%→66.0% で、E1 に関係"
+  - "NVIDIA は FQ3 の 10-Q を期限 12/4 までに出せない見通しと報道され、司法省の召喚状と CEO の上院での証言が同じ週に重なった。X3 と NVIDIA の決算の値の確定（RECONCILED）に関係"
+  - "OpenAI の年換算の売上が9月から横ばいで計算能力の約束の約15分の1という報道は、反転リスク『AI収益化失望』『AI投資の資金調達・信用』と A6 に関係"
+  - "中国はガリウム・ゲルマニウム・アンチモンの対米禁輸の停止を 2027-01-27 まで延長し、前回の『期限後の扱いは不明』が解消した。X3 に関係"
+  - "テキサスは TCEQ の通常審査への復帰（11/16）のあと今週の新しい公式措置が見つからず、texas_pause.state は条件付き再開のまま。A4 と予測 F2026-11-06-2（12/10）に関係"
+  - "Galaxy の Helios 133MW は7月上旬までに CoreWeave へ引き渡し済、Oracle の Abilene は8棟のうち6棟が9月時点で引き渡し済（報道）で、A5 の追跡案件の段階に関係"
+  - "IREN の年換算売上の目標の1月へのずれは、見出しでは顧客（Microsoft）の設計変更が理由とされ、電力・許認可の後ろ倒しとは別の扱いになりうる（本文未取得）。A5 と semis_passthrough に関係"
+  - "Kioxia と NVIDIA の SSD による GPU の実効メモリーの拡張は概念実証・評価の段階（段階2）で、HBM の搭載量の下方修正の記述はない。M6 と反転リスク『光・CXL・HBF・SRAM採用と同時のHBM搭載量下方修正』に関係"
+  - "10年実質金利は 2.95%（21本 +0.33pt）に上がり、HY は 3.48%（5本 −0.29pt）・CCC は 13.50% に縮んだ。X1 と反転リスク『AI投資の資金調達・信用』に関係"
+  - "SKHY のプレミアムは 39.19% で20日平均 42.93% を下回り、ADS と原株は同じ方向に動いた"
 UNCONFIRMED:
   - item: "SEC XBRL による照合（4社CapEx の再照合、MU・SNDK・WDC の在庫・売上、NVDA の売上）"
-    tried: "シェル curl 1回（プロキシ CONNECT 403）、WebFetch 1回（PROVENANCE：許可要求に応答なし）"
-    reason: "data.sec.gov に届かない（4週連続）"
+    tried: "シェル curl 1回（プロキシ CONNECT 403）、WebFetch 1回（PROVENANCE_REQUIRED）"
+    reason: "data.sec.gov に届かない（5週連続）"
     seen_value: "n/a"
-  - item: "TrendForce の 1Q27 conventional DRAM・server DDR5・mobile LPDDR・DDR4・HBM の契約価格の数値予測、4Q26 DRAM 予測の改定の有無"
-    tried: "WebSearch 2回、WebFetch 3回（TrendForce のリリース 11/19・11/25・11/27）"
-    reason: "公開のリリースは方向だけで数値なし。数値は有料の 4Q26 Server DRAM Datasheet・『DRAM Market Bulletin - Nov. 18, 2026』"
-    seen_value: "日次11/27 の見出し『Micron and SK Hynix rise 6% despite TrendForce DRAM warning』（24/7 Wall St.、本文は PROVENANCE で送信されず）"
-  - item: "IREN の Q1 FY27 決算の本文（Childress Horizon 2〜4 の受電・引き渡し・課金開始の時期、年率売上の目標時期のずれの月数、設備投資の削減額、資金調達の条件）"
-    tried: "WebSearch 1回、WebFetch 1回（streetinsider の転載＝client_error）"
-    reason: "P1-7 の予算6回に到達"
-    seen_value: "finviz『a slipped ARR target and a financing-driven capex cut』、cryptobriefing『iren delays 4 billion annualized revenue january』（見出し）"
-  - item: "テキサス州の公式ページ（gov.texas.gov・TCEQ・ERCOT・PUCT）の 11月の発表、PUCT 11/19 会合の結果、ERCOT の Large Load の受電承認の停止の開始日と公式文書"
-    tried: "WebSearch 2回、WebFetch 2回（TechTarget＝2026-09-24 の旧記事、Gibson Dunn）"
-    reason: "公式ページは未取得。検索結果に『Governor Abbott Announces PUC And ERCOT Actions Protecting Residential Ratepayers From Data Center Costs』（gov.texas.gov、日付未確認）があるが予算の範囲で未取得"
-    seen_value: "fourweekmba『Hinojosa Wants Data Centers to Pay Costs; Queue Is 2.1x Peak』（見出し）"
-  - item: "他州の 11/21〜11/27 の新しい DC 停止・新規制、NY州のモラトリアムの法的形式"
-    tried: "未着手"
-    reason: "P1-7 の予算6回をテキサスと案件に使用"
-    seen_value: "n/a"
-  - item: "CoreWeave・Nebius・Galaxy・Oracle の案件別の受電・引き渡し・課金開始の日付"
-    tried: "未着手"
-    reason: "P1-7 の予算6回に到達"
-    seen_value: "n/a"
-  - item: "信用の市場の値（11/21〜11/27 の CRWV・ORCL・NVDA の5年CDS、CRWV 2032年債の利回り）"
-    tried: "WebSearch 1回、WebFetch 1回（investing.com＝2025-11-20 の記事）"
-    reason: "今週の値を含む主要報道が検索結果に出ず（3週連続）"
-    seen_value: "IFR『CDS market flashes warning on AI ratings downgrades』（見出し、日付不明）"
-  - item: "SOXL の 11/27 終値・前日比"
-    tried: "WebSearch 1回、WebFetch 1回（Yahoo の quote ページ）"
-    reason: "ページの値（46.92、前日終値 49.26）に日付がなく、data ブランチの 11/25 終値 32.02 と合わない"
-    seen_value: "46.92（−4.76%、日付なし、採用しない）"
-  - item: "中国のガリウム・ゲルマニウム・アンチモンの対米禁輸の停止措置（11/27 期限）の延長・失効の公式発表"
-    tried: "WebSearch 1回"
-    reason: "結果は2025年11月の停止の発表の記事だけ"
-    seen_value: "n/a"
-  - item: "BIS 暫定最終規則の連邦官報の公示の実日付・文書番号"
-    tried: "WebSearch 1回、WebFetch 1回（Morgan Lewis 11/18）"
-    reason: "解説は『11/19 の公示で発効の予定』まで"
-    seen_value: "K&L Gates『BIS Targets Remote Access to Advanced Computing ... 11-18-2026』（見出し）"
-  - item: "E3：MU・TSM・ASML の今週時点の予想PER・EPS予想、NVDA の 11/21 以降の値"
-    tried: "WebSearch 1回、WebFetch 1回（fourweekmba 11/11、NVDA・AVGO・AMD のみ）"
-    reason: "取得記事に MU・TSM・ASML の数値なし"
-    seen_value: "tradingnews『Micron Sinks to $719.02 Below 200-Day; 4.4x Forward P/E』（見出し、日付不明）、thewealthadvisor『micron and sandisk are trading five times earnings』（見出し）"
-  - item: "Kioxia と NVIDIA の SSD による GPU メモリーの拡張（日次11/27 の見出し）が今週の新しい発表か"
-    tried: "WebSearch 1回、WebFetch 1回（Kioxia 2026-03-17 の発表）"
-    reason: "検索結果は3月の発表だけ"
-    seen_value: "gurufocus『Sandisk stocks jump 12.85% after Kioxia and NVIDIA stretch GPU memory with SSDs』（掲載日未確認）"
-  - item: "NVIDIA の CEO 復帰の発表文・8-K、Megaspeed の件の Bloomberg 原文、米中首脳会談の結果、通商休戦の条件（1/10 期限）、301条の関税案の USTR の一次"
+  - item: "NVIDIA の 10-Q の延長の届け出（Form 12b-25）の有無・理由、司法省の召喚状の一次"
+    tried: "WebSearch 1回、WebFetch 1回（Crypto Briefing 11/23）"
+    reason: "記事は 11/23 時点で期限 12/4 まで。12/4 の Semafor の報道の原文と SEC の届け出は未取得"
+    seen_value: "見出し『Nvidia Holds Its 10-Q After 9 Same-Day Filings; Due Dec. 4』（fourweekmba）"
+  - item: "Credo の FQ2 決算のリリース原文、Microchip の12月期の見通しの引き上げの金額と PMC Solutions の分離の原文、Marvell の2028年度の見通しの金額と『未達』の中身"
     tried: "未着手（日次の転記のみ）"
     reason: "予算の優先順位"
     seen_value: "n/a"
-  - item: "NVIDIA の説明会の書き起こし・FQ3 ガイダンスの前回値・コンセンサス比、ADI のコンセンサス比、DELL・HPQ の決算の中身"
-    tried: "未着手"
-    reason: "予算の優先順位"
+  - item: "Nanya・Winbond の11月売上"
+    tried: "WebSearch 1回"
+    reason: "結果は2025年の記事と 11/30 の株価の記事で、11月の売上の発表は見つからず（未公表の可能性）"
     seen_value: "n/a"
-  - item: "Microsoft 暦年2026年CapEx 約US$170B・Alphabet 2026年 US$195B〜205B の一次確認、SemiAnalysis の推計の原文、Kioxia・Lam・KLA の一次"
-    tried: "未着手（今週は新しい発言なし）"
+  - item: "TrendForce の 1Q27 conventional DRAM・server DDR5・mobile LPDDR・DDR4・HBM の契約価格の数値予測、DRAMeXchange の11月の契約価格の一次（RP261130EV）、11/10 以降の NAND スポットの週次"
+    tried: "WebSearch 1回、WebFetch 2回（TrendForce 12/1、Kyunghyang）"
+    reason: "公開のリリースは 4Q26 の全体の数値のみ。月次の契約価格は有料資料（報道2本で数値は一致）"
+    seen_value: "n/a"
+  - item: "米11月雇用統計の BLS の原文、雇用統計の後の12月 FOMC の織り込み"
+    tried: "WebSearch 1回"
+    reason: "検索結果は2025年の記事のみ"
+    seen_value: "−6,000人・失業率4.0%（StockTitan、日次12/4）"
+  - item: "テキサス州の公式ページ（gov.texas.gov・TCEQ・ERCOT・PUCT）の 11/28〜12/4 の発表、ERCOT の Large Load の受電承認の停止の開始日・公式文書、PUCT 11/19 会合の結果"
+    tried: "WebSearch 2回、WebFetch 2回（Utility Dive＝2026-08-21 の旧記事、OilPrice 11/24）"
+    reason: "公式ページは検索結果に出ず。今週の新しい措置は見つからず"
+    seen_value: "n/a"
+  - item: "他州の 11/28〜12/4 の新しい DC 停止・新規制、NY州のモラトリアムの法的形式"
+    tried: "未着手"
+    reason: "P1-7 の予算6回をテキサス4回と IREN 2回に使用"
+    seen_value: "n/a"
+  - item: "IREN の Q1 FY27 決算の本文（Childress Horizon 2〜4 の受電・引き渡し・課金開始の時期、年率売上の目標のずれの月数、Microsoft の設計変更の中身、設備投資の削減額、資金調達の条件）"
+    tried: "WebSearch 1回、WebFetch 1回（streetinsider＝client_error。前回と合わせて2回で、この情報源はあきらめる）"
+    reason: "P1-7 の予算6回に到達"
+    seen_value: "見出し『CEO Addresses Microsoft Delivery Delay, Over $4 Billion ARR Target Pushed to January』（itiger）、『IREN Says Microsoft's Design Change Moved Its $4B Target』（fourweekmba）、『IREN AI Cloud revenue hits $200 million as $4 billion ARR target moves to January』（Blockspace）"
+  - item: "CoreWeave・Nebius の案件別の受電・引き渡し・課金開始の日付、Oracle Abilene の残り2棟の稼働の会社の確認"
+    tried: "未着手（Oracle・Galaxy は OilPrice の記事の範囲）"
+    reason: "P1-7 の予算6回に到達"
+    seen_value: "Abilene の残り2棟は11/1ごろ稼働（Epoch AI の推定）"
+  - item: "DC建設の実績（C30）9月分・10月分"
+    tried: "WebFetch 1回（census.gov privsa.pdf＝PROVENANCE_REQUIRED）、シェル curl 1回（CONNECT 403）"
+    reason: "census.gov に届かない（2回で終了）"
+    seen_value: "2026年8月 年率849.5億ドル、前年比+73%（docs/sources.md の確認済みの例）"
+  - item: "信用の市場の値（11/28〜12/4 の CRWV・ORCL・NVDA の5年CDS、CRWV 2032年債の利回り）"
+    tried: "WebSearch 1回、WebFetch 1回（AI Weekly＝11/20 の値）"
+    reason: "今週の日付の値を含む記事は取得できず"
+    seen_value: "fourweekmba『Oracle Default Insurance Jumps 7% to 356 Basis Points』、『Insuring CoreWeave Debt Now Costs 13% a Year; SoftBank 5%』（見出し、日付不明、1本ずつ）"
+  - item: "DRAM ETF（Roundhill）の NAV乖離・スプレッド・AUM・口数・保有ウェイト、10月末・11月末の保有"
+    tried: "WebSearch 1回、WebFetch 3回（Roundhill 1回目＝PROVENANCE_REQUIRED、2回目＝取得、Cboe）"
+    reason: "公式ページの数値欄が空、Cboe の上場ページにも数値なし"
+    seen_value: "上位5社のロゴ（Micron・Samsung・SK Hynix・CXMT・Seagate、9/30 基準）"
+  - item: "E3：MU・TSM・ASML の予想PER・EPS予想、NVDA の 11/12 以降のコンセンサス"
+    tried: "WebSearch 1回、WebFetch 1回（Yahoo UK の MU の分析ページ＝古い表示で表なし）"
+    reason: "数値の取れるページなし（7回目）"
+    seen_value: "n/a"
+  - item: "装置大手の今週の見通しの変更、CoWoS の今週の報道"
+    tried: "WebSearch 2回"
+    reason: "結果は既出の記事のみ（今週の新規なし）"
+    seen_value: "『Applied Materials sees chip tool demand growing over 30% in 2027』（Magica の見出し、日付未確認）"
+  - item: "BIS 暫定最終規則の連邦官報の公示の実日付・文書番号、301条の関税案の USTR の一次、米中の通商休戦の条件の原文"
+    tried: "未着手"
     reason: "予算の優先順位"
     seen_value: "n/a"
   - item: "GPU レンタル価格、新規の社債・借入の条件（P1-7 c・d）"
     tried: "未着手"
-    reason: "変化があったときだけの項目で、今週の発表は日次の範囲で確認されず（IREN の見出しのみ）"
+    reason: "変化があったときだけの項目で、今週の新しい調達の発表は日次の範囲で確認されず（NVIDIA の OpenAI 向けのリース保証は報道として financing に記録）"
     seen_value: "n/a"
-  - item: "DC建設の実績（C30）9月分・10月分"
-    tried: "未着手"
-    reason: "月1回の項目で今週は対象外（10月分は 12/1 ごろ公表）"
-    seen_value: "2026年8月 年率849.5億ドル、前年比+73%（docs/sources.md の確認済みの例）"
-  - item: "CXL／CPO・光I/O／SRAM中心設計の段階、AI 効率化の新しい発表、分解・BOM、装置大手の受注・中国比率の一次、SK hynix の ASP・bit 出荷・HBM 比率・2027年 CapEX"
+  - item: "CXL／CPO・光I/O／SRAM中心設計の段階、AI 効率化の新しい発表、分解・BOM、SK hynix の ASP・bit 出荷・HBM 比率・2027年 CapEX・自社株買いの一次、Micron・SanDisk の UBS の会議の記録"
     tried: "未着手"
     reason: "予算の優先順位（P2）"
     seen_value: "n/a"
-  - item: "DRAM ETF（Roundhill）の NAV乖離・スプレッド・AUM・保有ウェイト、fuel_latest.yaml の値（半導体側では集めない）"
-    tried: "未着手"
-    reason: "月1回の項目で12月の最初の実行で確認"
-    seen_value: "n/a"
 SOURCES:
-  - "https://www.trendforce.com/presscenter/news/20261119-13314.html（TrendForce、NAND 4Q26 改定・1Q27、2026-11-19）"
-  - "https://www.trendforce.com/presscenter/news/20261125-13321.html（TrendForce、2027年のメモリー売上、2026-11-25）"
-  - "https://www.trendforce.com/presscenter/news/20261127-13327.html（TrendForce、DRAM 2027〜2028年、2026-11-27）"
-  - "https://www.trendforce.com/news/2026/11/17/news-nand-spot-prices-reverse-course-sliding-20-in-2-weeks-amid-weak-consumer-demand-ymtc-competition/（TrendForce News、2026-11-17）"
-  - "https://xenospectrum.com/en/nand-contract-price-forecast-cut/（2026-11-20、TrendForce の値の転載）"
-  - "https://www.trendforce.com/research/download/RP261118PS ／ RP261116WI ／ RP261120IT（有料レポートの題名のみ）"
-  - "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026（BEA、2026-11-25）"
-  - "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/（Gibson Dunn、2026-11-16〜11-19）"
-  - "https://www.techtarget.com/it-infrastructure/news/366651196/TCEQs-data-center-permit-freeze-may-reach-beyond-ERCOT-review（2026-09-24、旧記事）"
-  - "https://www.morganlewis.com/pubs/2026/11/commerce-targets-remote-access-to-advanced-semiconductors-in-new-interim-final-rule（Morgan Lewis、2026-11-18）"
-  - "https://www.kioxia.com/en-jp/business/news/2026/20260317-1.html（Kioxia GP Series、2026-03-17）"
-  - "https://fourweekmba.com/ai-nvidia-at-10-7x-next-year-earnings-vs-broadcom-19x-amd-32x/（2026-11-11、E3）"
-  - "https://www.investing.com/analysis/oracle-and-coreweave-credit-default-swap-spreads-widening-omen-or-jitters-200670506（2025-11-20、旧記事で不使用）"
-  - "https://finance.yahoo.com/quote/SOXL（日付なしの値で不使用）"
-  - "https://www.streetinsider.com/Press+Releases/IREN+Reports+Q1+FY27+Results/27299448.html（client_error）"
-  - "https://247wallst.com/investing/2026/11/27/sandisk-jumps-10-as-investors-return-to-beaten-down-memory-stocks-micron-and-sk-hynix-rise-6-despite-trendforce-dram-warning/（PROVENANCE で送信されず）"
-  - "見出しのみ: https://finviz.com/news/418178/irens-ai-cloud-revenue-nearly-triples-but-a-wider-than-expected-loss-a-slipped-arr-target-and-a-financing-driven-capex-cut-set-the-tone ； https://cryptobriefing.com/iren-delays-4-billion-annualized-revenue-january/ ； https://fourweekmba.com/ai-hinojosa-wants-data-centers-to-pay-costs-queue-is-2-1x-peak/ ； https://gov.texas.gov/news/post/governor-abbott-announces-puc-and-ercot-actions-protecting-residential-ratepayers-from-data-center-costs"
-  - "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json（SEC確認、到達できず）"
-  - "日次から転記: https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm（日次11/24）； https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-nvidia-reinstates-jensen-huang-141511975.html（日次11/23）； https://finance.yahoo.com/markets/live/stock-market-today-tuesday-november-24-dow-sp-500-nasdaq-chip-stocks-nvidia-140629923.html（日次11/24）； https://vistapglobal.com/stocks-close-mixed-on-wednesday-november-25-2026-as-hot-pce-inflation-new-tariff-plans-and-an-ai-sell-off-test-wall-street-amd-eprx-googl-modd-nvda-ser-spcx-vix/（日次11/25）； https://en.sedaily.com/market/2026/11/25/kospi-falls-back-to-4700s-a-day-after-topping-5000（日次11/25）； https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-chip-stocks-rebound-sharply-on-broad-ai-enthusiasm/（日次11/27）； https://stocktitan.net/articles/stock-market-today-live-november-27-2026（日次11/27）； https://www.gurufocus.com/news/9228804/sandisk-stocks-jump-1285-after-kioxia-and-nvidia-stretch-gpu-memory-with-ssds（見出し、日次11/27）"
-  - "data ブランチ: /home/claude/sd-data/semis_manifest.json ／ run_status.json ／ macro_manifest.json ／ fundamentals_latest.json ／ semis_snapshot.csv ／ history_key.csv（us_as_of 2026-11-27、生成 2026-11-28 07:23 JST）"
-  - "米国株側: /home/claude/mkt_signals.json（key_events_today の earnings_within_5d、読むだけ）"
-  - "前回: /home/claude/semis-data/evidence/2026-11-20.yaml（= 上書き前の evidence/latest.yaml）／ handoff/latest.yaml ／ reports/daily/2026-11-23.md〜11-27.md"
+  - "https://www.trendforce.com/presscenter/news/20261201-13333.html（TrendForce、3Q26 DRAM 売上・4Q26 契約価格予測、2026-12-01）"
+  - "https://www.khan.co.kr/en/article/202611302352007（Kyunghyang Shinmun、DRAMeXchange の11月の契約価格、2026-11-30）"
+  - "https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027（S&P Global、2026-11-24）"
+  - "https://cryptobriefing.com/nvidia-delays-10-q-filing-huang-investigation/（Crypto Briefing、2026-11-23）"
+  - "https://oilprice.com/Energy/Energy-General/Where-Does-Texas-Data-Center-Boom-Go-From-Here.html（OilPrice、2026-11-24）"
+  - "https://utilitydive.com/news/ercot-texas-puc-data-center-audit/828472（Utility Dive、2026-08-21、旧記事）"
+  - "https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle（AI Weekly、Bloomberg の要約、2026-11-20）"
+  - "https://www.kioxia.com/en-jp/business/news/2026/20261126-1.html（Kioxia、2026-11-26）"
+  - "https://www.roundhillinvestments.com/etf/dram/（Roundhill、2026-12-05 取得）"
+  - "https://www.cboe.com/us/equities/listings/listed_products/symbols/DRAM/（Cboe、上場日のみ）"
+  - "取得失敗・不使用：https://www.streetinsider.com/Press+Releases/IREN+Reports+Q1+FY27+Results/27299461.html（client_error）； https://www.census.gov/construction/c30/pdf/privsa.pdf（PROVENANCE_REQUIRED・CONNECT 403）； https://uk.finance.yahoo.com/quote/MU/analysis（古い表示）； https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json（SEC確認、到達できず）"
+  - "見出しのみ：https://www.itiger.com/news/1107534645 ； https://fourweekmba.com/ai-iren-says-microsofts-design-change-moved-its-4b-target/ ； https://blockspace.media/insight/iren-ai-cloud-revenue-growth/ ； https://fourweekmba.com/ai-nvidia-holds-its-10-q-after-9-same-day-filings-due-dec-4/ ； https://fourweekmba.com/ai-oracle-default-insurance-jumps-7-to-356-basis-points/ ； https://fourweekmba.com/?p=324409 ； https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/24/china-extends-pause-on-us-minerals-ban-to-maintain-truce ； https://www.ibtimes.com/china-extends-us-critical-mineral-export-suspension-3810139 ； https://www.morningstar.com/news/business-wire/20261125978025/kioxia-and-nvidia-collaborate-to-expand-effective-high-bandwidth-memory-capacity-with-ssds ； https://magica.com/news/applied-materials-forecasts-chip-tool-demand-growth-2027"
+  - "日次から転記（予算に数えない）：https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm（Marvell 8-K Ex.99.1、日次12/1）； https://www.stocktitan.net/articles/stock-market-today-live-november-30-2026 ； https://www.stocktitan.net/articles/stock-market-today-live-december-1-2026 ； https://www.stocktitan.net/articles/stock-market-today-live-december-2-2026 ； https://www.stocktitan.net/articles/stock-market-today-live-december-4-2026 ； https://vistapglobal.com/stocks-rally-into-month-end-november-30-2026-nasdaq-jumps-1-45-as-ai-trade-rebounds-summit-therapeutics-soars-and-cybersecurity-climbs-on-way-to-jobs-data-ant-eprx-googl-modd-mu-nflx-n/ ； https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/ ； https://247wallst.com/investing/2026/12/02/sandisk-falls-5-micron-dips-2-as-dojs-nvidia-subpoena-in-china-smuggling-probes-hits-ai-chip-stocks-seagate-slides-3/ ； https://247wallst.com/investing/2026/12/03/is-the-memory-chip-boom-over-nand-prices-just-cracked/ ； https://247wallst.com/investing/2026/12/03/jim-cramer-picks-micron-over-sk-hynix-as-both-rise-5-sandisk-surges-11/ ； https://www.fool.com/investing/2026/12/03/sandisk-s-ceo-says-investors-are-reading-too-much-into-falling-flash-memory-spot-prices-here-s-my-take-on-the-stock/ ； https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html ； https://finance.yahoo.com/markets/stocks/articles/nvidia-sinks-8-report-openai-162438770.html ； https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-nvidia-stock-sinks-8-as-sec-filing-fears-spark-a-semiconductor-sell-off/ ； https://www.gurufocus.com/news/9233427/marvell-technology-mrvl-q3-fy2027-gaap-eps-of-075-beats-054-estimate-revenue-of-3155b-slightly-misses（見出し）； https://247wallst.com/investing/2026/12/01/traders-now-see-the-fed-hiking-rates-in-december-and-again-in-january/（見出し）"
+  - "前回から継続：TrendForce 11/19・11/25・11/27 のリリース、Gibson Dunn（テキサス）、Morgan Lewis（BIS）、NVIDIA FQ3 FY2027 決算リリース、ADI 8-K Ex.99.1、4社の10-Q（3Q26）、TSMC Form 6-K（10月売上）、ASML 3Q26 リリース、Micron FQ4 8-K、BEA 10月PCE、IREN 8-K（2026-08-13）"
+  - "data ブランチ: /home/claude/sd-data/semis_manifest.json ／ run_status.json ／ macro_manifest.json ／ prices_manifest.json ／ fundamentals_latest.json ／ fundamentals.csv ／ semis_snapshot.csv ／ levels.json ／ adr_premium.csv ／ history_levels.csv（us_as_of 2026-12-04、生成 2026-12-05 07:23 JST）"
+  - "米国株側（読むだけ）: /home/claude/mkt_signals.json（earnings_within_5d・key_events_today）、/home/claude/market-data/reports/events/corporate_actions.yaml（MRVL-LITE）、/home/claude/market-data/reports/flows/fuel_latest.yaml（11/13 週、更新 2026-11-22。半導体側では集めない）"
+  - "前回: /home/claude/semis-data/evidence/2026-11-27.yaml（= 上書き前の evidence/latest.yaml）／ handoff/latest.yaml ／ reports/daily/2026-11-30.md〜12-04.md"
