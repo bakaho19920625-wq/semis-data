@@ -36,7 +36,7 @@ import pandas as pd
 
 import build_snapshot as bs
 
-HEALTH_VERSION = "1.2"   # 1.2（2026-12-08）：リバウンド狙いの決めごと（washout.plan）を追加。1.1（2026-11-10）：底の局面（washout.phase）と、3条件がそろった後の経過の参考値
+HEALTH_VERSION = "1.3"   # 1.3（2026-12-08）：決めごとを plan_walk（検証と同じ順で1日ずつ）で数える。保有中に次の起点が出たら付け替え。1.2（2026-12-08）：リバウンド狙いの決めごと（washout.plan）を追加。1.1（2026-11-10）：底の局面（washout.phase）と、3条件がそろった後の経過の参考値
 JST = timezone(timedelta(hours=9))
 DEFAULT = {
     "index": "SOXX",
@@ -219,52 +219,78 @@ def washout_phase(all3, a50, S, w):
     }
 
 
+def plan_walk(c, ma, starts, i, stop_pct, window, deadline):
+    """決めごとを、検証（docs/sector_health.md 2.4c）と同じ順で1日ずつたどり、いちばん新しい局面の状態を返す（起点が無ければ None）。
+    c＝終値、ma＝半分売る線（移動平均）、starts＝起点の位置、i＝きょうの位置。
+    同じ日に条件が重なったときは、付け替え → 損切り → 期限 → 半分売る → 2回目の買い の順に見て、先に当たった1つだけを数える。
+    保有中（損切り・期限の前）に次の起点が出たら「付け替え」：線と日数だけを新しい起点に合わせ、買い足さない。
+    2回目の買いと半分売りの「済み／取り消し」は引き継ぐ。損切り・期限のあとの起点は、新しい局面として最初から数える。"""
+    c, ma = np.asarray(c, dtype=float), np.asarray(ma, dtype=float)
+    sset = {int(x) for x in starts if 0 <= int(x) <= i and not np.isnan(c[int(x)])}
+    if not sset:
+        return None
+    ep = None
+    for t in range(min(sset), i + 1):
+        if t in sset:
+            if ep is None or ep["exit"] is not None:                              # 新しい局面
+                ep = {"first": t, "anchor": t, "ref": c[t], "second": "waiting", "dip": None, "half": None,
+                      "stop": None, "deadline": None, "exit": None, "reanchors": []}
+                continue
+            ep["anchor"], ep["ref"] = t, c[t]                                      # 付け替え（保有中に次の起点）
+            ep["reanchors"].append(t)
+        if ep is None or ep["exit"] is not None or np.isnan(c[t]):
+            continue
+        bars = t - ep["anchor"]
+        if c[t] <= ep["ref"] * (1 + stop_pct / 100):
+            ep["stop"] = ep["exit"] = t
+        elif bars >= deadline:
+            ep["deadline"] = ep["exit"] = t
+        elif ep["half"] is None and not np.isnan(ma[t]) and c[t] > ma[t]:
+            ep["half"] = t
+        elif ep["second"] == "waiting" and c[t] <= ep["ref"] and bars <= window:
+            ep["dip"], ep["second"] = t, "met"
+        if ep["second"] == "waiting" and (ep["exit"] is not None or ep["half"] is not None or bars >= window):
+            ep["second"] = "cancelled"                                             # 損切り・期限・半分売りが先、または期間の最後の日まで条件がそろわなかった
+    return ep
+
+
 def rebound_plan(all3, S, w, rp):
-    """リバウンド狙いの決めごと（末尾の日について）。all3＝3条件そろいの日、S＝指数の終値。売買の指示ではなく、本人が決めた線と日付の現在位置を出す。
-    起点＝底の局面と同じ（3条件そろいの間隔が episode_gap 営業日未満なら同じ局面）。いちばん新しい起点に付け替える。
+    """リバウンド狙いの決めごと（末尾の日について）。all3＝3条件そろいの日、S＝指数の終値。売買の指示ではなく、本人が決めた線と日付の現在位置を出すだけ。
+    起点＝底の局面と同じ（3条件そろいの間隔が episode_gap 営業日未満なら同じ局面）。
     ①半分は起点の翌営業日 ②残り半分は終値が起点の終値以下になった日の翌営業日（second_buy_window 営業日以内。半分売る線を先に上回ったら買わない）
-    ③終値が起点の終値の stop_pct% 以下で全部売る ④終値が half_sell_ma 日線を上回ったら半分売る ⑤起点から deadline_bars 営業日で残りを売る。"""
+    ③終値が起点の終値の stop_pct% 以下で全部売る ④終値が half_sell_ma 日線を上回ったら半分売る ⑤起点から deadline_bars 営業日で残りを売る
+    ⑥保有中に次の起点が出たら、線と日数だけを新しい起点に付け替える（買い足さない）。日ごとのたどり方と、条件が重なった日の順は plan_walk。"""
     a3 = all3.fillna(False).values.astype(bool)
     i = len(S) - 1
     idx3 = np.flatnonzero(a3)
     base = {"status": "none", "status_ja": PLAN_JA["none"], "anchor_date": None, "rule": rp}
     starts = [int(j) for n, j in enumerate(idx3) if n == 0 or j - idx3[n - 1] >= w["episode_gap"]]
-    if not starts or i - starts[-1] > rp["deadline_bars"]:
-        return base
-    a = starts[-1]
-    ac, c = float(S.iloc[a]), float(S.iloc[i])
     ma = S.rolling(rp["half_sell_ma"], min_periods=rp["half_sell_ma"]).mean()
+    ep = plan_walk(S.values, ma.values, starts, i, rp["stop_pct"], rp["second_buy_window"], rp["deadline_bars"])
+    if ep is None or i - ep["anchor"] > rp["deadline_bars"] or pd.isna(S.iloc[i]):
+        return base
+    a, ac, c = ep["anchor"], float(ep["ref"]), float(S.iloc[i])
+    stop, half, dip, sb = ep["stop"], ep["half"], ep["dip"], ep["second"]
     line = ac * (1 + rp["stop_pct"] / 100)
     d = lambda j: S.index[j].strftime("%Y-%m-%d")
-    stop = next((j for j in range(a + 1, i + 1) if S.iloc[j] <= line), None)
-    end = i if stop is None else stop                                          # 損切りのあとは、買い・半分売りを数えない
-    half = next((j for j in range(a + 1, end + 1) if pd.notna(ma.iloc[j]) and S.iloc[j] > ma.iloc[j]), None)
-    lim = min(end, a + rp["second_buy_window"], half if half is not None else end)
-    dip = next((j for j in range(a + 1, lim + 1) if S.iloc[j] <= ac), None)
     bars = i - a
     if stop is not None:
         status = "stopped"
-    elif bars >= rp["deadline_bars"]:
+    elif ep["deadline"] is not None:
         status = "deadline"
     else:
         status = "active_half_sold" if half is not None else "active"
     nxt = lambda j: None if j is None else (d(j + 1) if j + 1 <= i else "翌営業日")
-    events = [k for k, j in (("second_buy_condition", dip), ("half_sell_condition", half), ("stop_condition", stop)) if j == i]
-    if a == i:
+    events = [k for k, j in (("second_buy_condition", dip), ("half_sell_condition", half), ("stop_condition", stop), ("deadline", ep["deadline"])) if j == i]
+    if ep["first"] == i:
         events.append("anchor")
-    if status == "deadline" and bars == rp["deadline_bars"]:
-        events.append("deadline")
-    if dip is not None:
-        sb = "met"
-    elif stop is not None or half is not None or bars > rp["second_buy_window"]:
-        sb = "cancelled"
-    else:
-        sb = "waiting"
+    if ep["reanchors"] and ep["reanchors"][-1] == i:
+        events.append("reanchor")
     ma_now = None if pd.isna(ma.iloc[i]) else float(ma.iloc[i])
     return {
         "status": status, "status_ja": PLAN_JA[status], "etf": rp["etf"],
-        "anchor_date": d(a), "anchor_close": round(ac, 2), "bars_since_anchor": bars, "close": round(c, 2), "close_vs_anchor_pct": round((c / ac - 1) * 100, 2),
-        "first_buy": {"date": nxt(a), "ja": "予定額の半分。起点の翌営業日"},
+        "anchor_date": d(a), "first_anchor_date": d(ep["first"]), "reanchor_dates": [d(x) for x in ep["reanchors"]], "anchor_close": round(ac, 2), "bars_since_anchor": bars, "close": round(c, 2), "close_vs_anchor_pct": round((c / ac - 1) * 100, 2),
+        "first_buy": {"date": nxt(ep["first"]), "ja": "予定額の半分。最初の起点の翌営業日（付け替えでは買い足さない）"},
         "second_buy": {"state": sb, "condition_ja": f"終値が起点の終値（{ac:.2f}）以下。起点から{rp['second_buy_window']}営業日以内",
                        "condition_met_date": None if dip is None else d(dip), "date": nxt(dip), "ja": "残りの半分。条件がそろった日の翌営業日"},
         "stop": {"line": round(line, 2), "close_vs_line_pct": round((c / line - 1) * 100, 2), "hit_date": None if stop is None else d(stop),
@@ -276,7 +302,7 @@ def rebound_plan(all3, S, w, rp):
         "events_today": events,
         "rule": rp, "reference": REBOUND_PLAN_REF,
         "note": "本人が決めた売買の決めごと（P）の線と日付を、きょうの終値に当てはめた現在位置。予測でも売買の指示でもない。"
-                "件数は9回で、利益は2011年以降の急回復に集中している（reference）。保有中に次の起点が出たら、線と日数は新しい起点に付け替わる。"
+                "件数は9回で、利益は2011年以降の急回復に集中している（reference）。保有中に次の起点が出たら、線と日数だけが新しい起点に付け替わる（買い足さない。2回目の買いと半分売りの済み・取り消しは引き継ぐ）。"
                 "買う・売るは翌営業日の始値を想定しており、始値が大きく飛ぶと結果は変わる",
     }
 
