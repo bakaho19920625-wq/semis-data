@@ -1,4 +1,4 @@
-# 半導体・メモリー定点観測｜日次レポートの書き方 daily.md v2.4
+# 半導体・メモリー定点観測｜日次レポートの書き方 daily.md v2.5
 # 書き手（定期実行の Agent。チャットで頼まれたときは Claude 自身）が読む。定期実行の流れは prompts/schedule_daily.md、変更の履歴は prompts/CHANGELOG.md。
 
 ## 役割
