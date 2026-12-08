@@ -11,6 +11,7 @@
               signals.json の stages.breadth["監視：半導体"] を転記する（日次プロンプト 0節）
   risk        大きく下げる危険の目安：3条件（判定が悪化中か弱い／SOXXが30週線の下／市場と比べた13週がマイナス）のそろい数 0〜3
   washout     底の目安（売られ尽くし）：3条件（50日線上<5%／30週線上<15%／SOXXが30週線から−20%以下）のそろい数 0〜3
+              plan＝リバウンド狙いの決めごと（v1.2）。3条件がそろった起点から、買う日・損切りの線・半分売る線・期限を数字で出す（定義と検証は docs/sector_health.md 2.4c）
               phase＝底の局面（v1.1）。そろい数は「いま売られ尽くしているか」だけを見るので、反発すると数が減る。直近60営業日に3条件がそろった日（起点）が
               あれば、その日の終値と比べて 売られ尽くし中／反発中・二番底待ち／二番底を試し中（3条件の再点灯を区別）／底割れ／回復を確認 を出す
   strip       相対力の帯：SOXX÷比較相手（市場 SPY・テック全体 XLK・ソフト IGV・ハード均等加重）が、短期（21日EMA）・中期（50日EMA）の上なら緑
@@ -35,7 +36,7 @@ import pandas as pd
 
 import build_snapshot as bs
 
-HEALTH_VERSION = "1.1"   # 1.1（2026-11-10）：底の局面（washout.phase）と、3条件がそろった後の経過の参考値を追加
+HEALTH_VERSION = "1.2"   # 1.2（2026-12-08）：リバウンド狙いの決めごと（washout.plan）を追加。1.1（2026-11-10）：底の局面（washout.phase）と、3条件がそろった後の経過の参考値
 JST = timezone(timedelta(hours=9))
 DEFAULT = {
     "index": "SOXX",
@@ -45,6 +46,7 @@ DEFAULT = {
     "risk": {"rs_bench": "SPY", "rs_bars": 65},
     "washout": {"above50_lt": 5, "above150_lt": 15, "index_vs_ma150_le": -20,
                 "phase_window": 60, "episode_gap": 40, "breakdown_pct": -10, "recovery_above50": 50},
+    "rebound_plan": {"etf": "SOXL", "stop_pct": -10, "half_sell_ma": 50, "second_buy_window": 30, "deadline_bars": 126},
     "strip": {"benches": {"市場": "SPY", "テック全体": "XLK", "ソフト": "IGV", "ハード": "hardware_basket"}, "ema_spans": [21, 50], "confirm_days": 3},
     "subsectors": {
         "AI計算・製造": ["NVDA", "AMD", "AVGO", "MRVL", "TSM", "ARM", "ALAB", "CRDO"],
@@ -62,6 +64,16 @@ WASHOUT_REF = {0: "", 1: "過去15回：26週後 平均+18%、だまし（60営�
                3: "過去5回（2011/8、2020/3、2022/6・9、2025/4）：26週後 平均+40%。ただし5回とも反発の後にそろった日の終値を一度割った（二番底。−0.5〜−9.1%）。2022/6は約4か月後に−18%の安値"}
 PHASE_JA = {"none": "該当なし（直近60営業日に3条件そろいなし）", "washout": "売られ尽くし中", "rebound": "反発中・二番底待ち", "retest": "二番底を試し中",
             "retest_relit": "二番底を試し中（3条件が再点灯）", "breakdown": "底割れ（過去の型より深い）", "recovered": "回復を確認"}
+PLAN_JA = {"none": "該当なし（起点から126営業日以内の決めごとなし）", "active": "決めごとの期間中", "active_half_sold": "決めごとの期間中（半分売る線を上回った）",
+           "stopped": "損切りの線を割った（次の起点まで買わない）", "deadline": "期限の日（残りを売る日）"}
+# リバウンド狙いの決めごとを過去の起点に当てはめた結果（2026-12-08 の検証。docs/sector_health.md 2.4c）。読み方の目安として JSON に添える（再計算しない）
+REBOUND_PLAN_REF = {
+    "as_of": "2026-12-08", "basis": "SOXL相当＝SOXXの日々の騰落率を3倍にして保有コストを引いた計算値。売買は翌営業日の始値。損益は予定額に対する割合",
+    "episodes": 9, "period": "2002-06〜2025-04", "win_rate_pct": 56, "avg_pct": 47, "median_pct": 8, "worst_pct": -43, "best_pct": 217,
+    "avg_ex_top2_pct": 5, "to_2010": {"n": 4, "avg_pct": -19}, "from_2011": {"n": 5, "avg_pct": 100},
+    "each_pct": {"2002-06-11": -23, "2004-08-06": 8, "2008-01-11": -19, "2008-09-29": -43, "2011-08-08": 55, "2020-03-16": 170, "2022-06-13": -9, "2022-09-30": 67, "2025-04-03": 217},
+    "summary_ja": "過去9回に当てはめると勝率56%、平均+47%、中央値+8%、最悪−43%。上位2回（2020/3、2025/4）を除く平均は+5%、2010年までの4回は平均−19%",
+}
 # 3条件がそろった後の経過（15年の検証、過去5回。docs/sector_health.md 2.4b）。営業日数は起点（最初にそろった日）から
 AFTER_ALL3_REF = {
     "n": 5,
@@ -207,9 +219,71 @@ def washout_phase(all3, a50, S, w):
     }
 
 
+def rebound_plan(all3, S, w, rp):
+    """リバウンド狙いの決めごと（末尾の日について）。all3＝3条件そろいの日、S＝指数の終値。売買の指示ではなく、本人が決めた線と日付の現在位置を出す。
+    起点＝底の局面と同じ（3条件そろいの間隔が episode_gap 営業日未満なら同じ局面）。いちばん新しい起点に付け替える。
+    ①半分は起点の翌営業日 ②残り半分は終値が起点の終値以下になった日の翌営業日（second_buy_window 営業日以内。半分売る線を先に上回ったら買わない）
+    ③終値が起点の終値の stop_pct% 以下で全部売る ④終値が half_sell_ma 日線を上回ったら半分売る ⑤起点から deadline_bars 営業日で残りを売る。"""
+    a3 = all3.fillna(False).values.astype(bool)
+    i = len(S) - 1
+    idx3 = np.flatnonzero(a3)
+    base = {"status": "none", "status_ja": PLAN_JA["none"], "anchor_date": None, "rule": rp}
+    starts = [int(j) for n, j in enumerate(idx3) if n == 0 or j - idx3[n - 1] >= w["episode_gap"]]
+    if not starts or i - starts[-1] > rp["deadline_bars"]:
+        return base
+    a = starts[-1]
+    ac, c = float(S.iloc[a]), float(S.iloc[i])
+    ma = S.rolling(rp["half_sell_ma"], min_periods=rp["half_sell_ma"]).mean()
+    line = ac * (1 + rp["stop_pct"] / 100)
+    d = lambda j: S.index[j].strftime("%Y-%m-%d")
+    stop = next((j for j in range(a + 1, i + 1) if S.iloc[j] <= line), None)
+    end = i if stop is None else stop                                          # 損切りのあとは、買い・半分売りを数えない
+    half = next((j for j in range(a + 1, end + 1) if pd.notna(ma.iloc[j]) and S.iloc[j] > ma.iloc[j]), None)
+    lim = min(end, a + rp["second_buy_window"], half if half is not None else end)
+    dip = next((j for j in range(a + 1, lim + 1) if S.iloc[j] <= ac), None)
+    bars = i - a
+    if stop is not None:
+        status = "stopped"
+    elif bars >= rp["deadline_bars"]:
+        status = "deadline"
+    else:
+        status = "active_half_sold" if half is not None else "active"
+    nxt = lambda j: None if j is None else (d(j + 1) if j + 1 <= i else "翌営業日")
+    events = [k for k, j in (("second_buy_condition", dip), ("half_sell_condition", half), ("stop_condition", stop)) if j == i]
+    if a == i:
+        events.append("anchor")
+    if status == "deadline" and bars == rp["deadline_bars"]:
+        events.append("deadline")
+    if dip is not None:
+        sb = "met"
+    elif stop is not None or half is not None or bars > rp["second_buy_window"]:
+        sb = "cancelled"
+    else:
+        sb = "waiting"
+    ma_now = None if pd.isna(ma.iloc[i]) else float(ma.iloc[i])
+    return {
+        "status": status, "status_ja": PLAN_JA[status], "etf": rp["etf"],
+        "anchor_date": d(a), "anchor_close": round(ac, 2), "bars_since_anchor": bars, "close": round(c, 2), "close_vs_anchor_pct": round((c / ac - 1) * 100, 2),
+        "first_buy": {"date": nxt(a), "ja": "予定額の半分。起点の翌営業日"},
+        "second_buy": {"state": sb, "condition_ja": f"終値が起点の終値（{ac:.2f}）以下。起点から{rp['second_buy_window']}営業日以内",
+                       "condition_met_date": None if dip is None else d(dip), "date": nxt(dip), "ja": "残りの半分。条件がそろった日の翌営業日"},
+        "stop": {"line": round(line, 2), "close_vs_line_pct": round((c / line - 1) * 100, 2), "hit_date": None if stop is None else d(stop),
+                 "ja": f"終値が起点の終値の{rp['stop_pct']}%以下で、翌営業日にすべて売る。次の起点まで買わない"},
+        "half_sell": {"line_ma": rp["half_sell_ma"], "line": None if ma_now is None else round(ma_now, 2),
+                      "close_vs_line_pct": None if ma_now is None else round((c / ma_now - 1) * 100, 2), "condition_met_date": None if half is None else d(half),
+                      "date": nxt(half), "ja": f"終値が{rp['half_sell_ma']}日線を上回ったら、翌営業日に持ち高の半分を売る（1回だけ）"},
+        "deadline": {"bars": rp["deadline_bars"], "bars_left": max(0, rp["deadline_bars"] - bars), "ja": f"起点から{rp['deadline_bars']}営業日で、翌営業日に残りを売る"},
+        "events_today": events,
+        "rule": rp, "reference": REBOUND_PLAN_REF,
+        "note": "本人が決めた売買の決めごと（P）の線と日付を、きょうの終値に当てはめた現在位置。予測でも売買の指示でもない。"
+                "件数は9回で、利益は2011年以降の急回復に集中している（reference）。保有中に次の起点が出たら、線と日数は新しい起点に付け替わる。"
+                "買う・売るは翌営業日の始値を想定しており、始値が大きく飛ぶと結果は変わる",
+    }
+
+
 def compute_health(px, cfg, us_asof):
     p = {**DEFAULT, **cfg.get("sector_health", {})}
-    for k in ("label", "risk", "washout", "strip"):
+    for k in ("label", "risk", "washout", "rebound_plan", "strip"):
         p[k] = {**DEFAULT[k], **(cfg.get("sector_health", {}).get(k, {}))}
     C = closes_matrix(px, us_asof)
     idx = p["index"]
@@ -268,6 +342,7 @@ def compute_health(px, cfg, us_asof):
     # 履歴内で3条件そろった日（読み込んだ約3年分だけ）
     hist3 = []
     phase = {"code": None, "ja": None, "anchor_date": None}
+    plan = {"status": None, "status_ja": None, "anchor_date": None}
     if len(C) > p["ma_bars"] + 1:
         X = C[universe]
         s50 = X.rolling(50, min_periods=50).mean(); s150 = X.rolling(p["ma_bars"], min_periods=p["ma_bars"]).mean()
@@ -282,10 +357,11 @@ def compute_health(px, cfg, us_asof):
                 hist3.append(d.strftime("%Y-%m-%d"))
             last_i = j
         phase = washout_phase(all3, a50, S, w)
+        plan = rebound_plan(all3, S, w, p["rebound_plan"])
     washout = {"count": wash_count, "of": 3, "conditions": wash_conds,
                "reading": None if wash_count is None else WASHOUT_REF[wash_count],
                "dates_all3_in_history": hist3,
-               "phase": phase, "after_all3_reference": AFTER_ALL3_REF,
+               "phase": phase, "plan": plan, "after_all3_reference": AFTER_ALL3_REF,
                "note": "『売られ尽くし』の目安。そろい数は『いま売られ尽くしているか』だけを見るので、反発すると減る。数が減った理由（まだ売られ尽くしていない／売られ尽くした後に反発した）は phase で区別する。"
                        "1〜2条件は底探しの入口（だまし約4割）。3条件は過去5回とも26週後に上昇したが、5回とも二番底を試し（3〜13営業日後、−0.5〜−9.1%）、うち1回は約4か月後に−18%。"
                        "底の確定ではなく、買い下がる局面の目印。確認の工夫（20日線上の急増・21日EMA回復など）はだましを減らさなかった（docs/sector_health.md）"}
