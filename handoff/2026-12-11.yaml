@@ -1,0 +1,321 @@
+# SEMI_HANDOFF
+PROMPT_VERSION: v6.9
+AS_OF: {market: 2026-12-11, report_check: "2026-12-12 11:00 JST"}
+PREVIOUS_REPORT: 2026-12-04
+DATA:
+  github_us_as_of: 2026-12-11
+  run_status: "prices/macro/fundamentals/snapshot/health/rebound/signals すべて success（run_utc 2026-12-11T22:23:13Z、82行、missing_tickers なし、prices_failed なし、prices 83/83 ok）"
+  missing:
+    - "DRAM: SMA200・52週（short_history:176、設定日2026-04-02）"
+    - "SKHY: SMA200・52週・調整耐性（short_history:109）。adr_ratio_or_data_suspect は比率確認済み。12/11 は ADS 上昇・原株下落（約14.5時間の時差）"
+    - "DFII10・DGS10・DGS2・HY・CCC は 2026-12-10、DTWEXBGS は 2026-12-04 時点"
+    - "改訂: 12/4 の USD/KRW 1,318.08→1,316.39（SKHY プレミアム 39.19%→39.01%、D5 0 は同じ）、12/10 の USD/KRW 1,329.81→1,317.10（プレミアム 29.45%）。USD/KRW の1週は土曜（12/5）の行が基準"
+    - "証拠: TrendForce の1Q27 契約価格の数値（未公表）、DRAMeXchange の12月の月次、Nanya・Winbond の11月売上（報道1本ずつで未採用）、NVIDIA の 10-Q の EDGAR 本文、テキサスの州機関の一次（ERCOT の12/10 の報告本文）、他州の新規（3週続けて未調査）、今週の CDS、GPU レンタル価格、MU・TSM・ASML の予想PER、DC建設支出の9・10月分、SEC XBRL の照合（6週連続で到達できず）、FOMC の SEP の原表、BLS の CPI 原文"
+  web_fallback: []
+  notes: "PROMPT_VERSION v6.9（前回と同じ）。証拠 v7.3 は検索13・取得17＝30（上限到達）、SEC確認2回は到達できず。機械取得は Yahoo 40/40社（sec_probe HTTP 403）、NVDA FQ3・AMAT FQ4・ADI FQ4・MRVL FQ3・CRDO FQ2・AVGO FQ4・SNPS FQ4 は未反映、値の変化なし。sec_checks は4社CapEx confirmed（継承）・MU/SNDK/WDC/NVDA no_data、RECONCILED の mismatch 0件（matches_machine 4・pending 18）。証拠の中の食い違い：NVIDIA の 10-Q の提出日 12/9（unite.ai）／12/10（Yahoo）→ 判定で検索1回（fourweekmba の見出し『期限の48分前に提出』が 12/9 と整合）、SEC EDGAR へのシェル取得1回は接続拒否。ERCOT の資格あり 234件／344件（234件を使用）。Lumentum 買収の完了時期は未解決。DC_TIMING あり（v7.3）。market-data signals.json は基準日 2026-12-11（同じ）、ST-1.5b／engine 1.4b。fuel_latest.yaml は 12/4 週（更新 2026-12-11 07:18 JST、14日以内の入力2つ）。sector_health は health_version 1.1→1.3（分野別が6区分）。判定時のWeb確認2回（検索1・取得1〔接続拒否〕）。据え置き（材料なし）の回数付き小項目なし。除外 E3（8回目）。coverage：A 100／M 100／F 100／E 70／X 100／S・D 100"
+VIEW: {semiconductor: 中立, memory: 中立}
+SCORES:
+  total: {score: 53.3, band: "48.3-58.3", change_vs_prev: "−1.4（54.7→53.3。段階変更あり。M4 0→−1 で −0.94、テクニカル −0.54。半導体・メモリーの見方は中立のまま）"}
+  category: {ai: "13.3/20", memory: "13.1/25", foundry_equipment: "17.0/20", earnings_valuation: "7.5/10", technical: "1.3/10", macro: "1.1/15"}
+  sub: {ai_infra: 66.3, memory_cycle: 52.5, foundry_equipment: 85.0, earnings_valuation: 75.0, macro: 7.5, sox_momentum: 11.2, memory_equity_momentum: 16.2, technical: 12.7}
+  coverage_pct: {A: 100, M: 100, F: 100, E: 70, X: 100, S: 100, D: 100}
+  drivers:
+    - "M4 0→−1: 流通の過剰在庫の投げ売り（モジュール会社・販売店、NAND）とトレーダーの現金化の売り、DRAM の買い手の年末の在庫削減（TrendForce 2026-12-09、confirmed）。Micron の在庫日数 131.4日（前期121.8、Yahoo、要確認）。減産・稼働低下の報告はなく −2 ではない"
+    - "S3 0→+1: SOXX の上昇/下落出来高比 0.978（levels.json）"
+    - "S4 −1→−2: SOXX 対SPY 20本 −6.86%・60本 −15.19%、対QQQ 60本 −12.05%（levels.json）"
+    - "S5 −1→−2: VIX 23.25（VIX の部分 −1）、rv20/rv60 1.263（−1）（levels.json）"
+    - "D2 0→−1: DRAM 対SOXX 20本 +6.12%・60本 −7.46%、対SPY 20本 −0.74%・60本 −22.65%（levels.json）"
+    - "D4 0→+1: 上昇/下落出来高比 DRAM 1.043・MU 1.201（levels.json）"
+    - "D5 0→−2: SKHY プレミアム 46.54% と20日平均 39.44% の差 7.1pt、方向一致（levels.json）"
+    - "X1 −2 のまま（理由の変更）: DFII10 2.80%、21本 +14bp（−1）、DTWEXBGS 21本 +2.28%（121.81→124.59）で2%超のため1段階下げて −2"
+LEVELS:
+  A: {A1: 2, A2: 1, A3: 0, A4: -1, A5: 0, A6: 1}
+  M: {M1: 0, M2: 0, M3: 0, M4: -1, M5: 1, M6: 1}
+  F: {F1: 2, F2: 1, F3: 1}
+  E: {E1: 1, E2: 1, E3: "未確認(除外)"}
+  X: {X1: -2, X2: -2, X3: -2, X4: 0}
+  S: {S1: -2, S2: -2, S3: 1, S4: -2, S5: -2}
+  D: {D1: -2, D2: -1, D3: -2, D4: 1, D5: -2, D6: -2}
+LEVEL_NOTES:
+  A1: "+2（維持、直近開示の状態）: 3Q26 4社合計 US$201,923M（+107.6% YoY、4社の10-Qで確認済み）。2026年ガイダンス合計 US$720〜740B（MSFT・GOOGL は tier4 要確認）。会社の変更なし"
+  A2: "+1（維持）: Broadcom AI 向け半導体 FQ4 US$22.3B（+245% YoY）・FQ1 見通し US$26.0B（+16.6% QoQ〔計算〕）、NVIDIA DC +110%（前回）。コンセンサス比と供給制約の継続は未確認で +2 に届かない（要確認）"
+  A3: "0（維持）: クラウド各社の AI 売上の新しい開示なし。OpenAI の売上の横ばいの報道（前回）に更新なし。Broadcom は売る側で A2 に入れる"
+  A4: "−1（維持）: テキサスは条件付き再開（TCEQ は 11/16 に通常審査、ERCOT の75MW以上の受電承認の停止は継続。12/3 に9件・約5GW の再開を要請、12/10 に監査結果〔234/252件が資格あり、報道〕）、NY州は50MW以上の新規許可の1年停止。追跡5社の決算での後ろ倒し確認 0件。追跡外の Rowan Digital 300MW は接続の遅れで一時停止（報道1本）。補足『停止1州で主要案件のずれが未確認』に該当"
+  A5: "0（維持）: Broadcom（12/9）・Synopsys（12/8）のリリースに設置場所・電力による後ろ倒しの記述なし。売る側の後ろ倒し発言 0社。受電待ちの追跡案件の数は増えていない（確認できる範囲）。Rowan の接続の遅れは A4 側（R11）"
+  A6: "+1（維持）: Synopsys の受注残 約US$140億（前四半期比 +US$30億超）、Broadcom の AI の見通し。LTA・前払いは M5 で数える（R11）"
+  M1: "0（維持、−1 に近い）: 契約は DRAM 4Q26 +10〜15%・HBM を含む全体 +15〜20%（12/1）、DDR4 8Gb 11月 +1.8%（要確認）で主力はまだ上昇。スポットは NAND 512Gb TLC ウェハー 12/7週 −20.46%（US$10.069）、DDR4 1Gx8 −1.85%（US$40.80）、DDR5 小幅調整（TrendForce 12/9）。NAND 1Q27 −0〜5%、MLC 11月 −8.0%。製品間でまちまちの範囲"
+  M2: "0（維持）: DRAM は北米 CSP の追加発注（前回）、NAND は消費者向けの弱さ。Bernstein の『輸出規制の強化で顧客が発注を減らす』は証券会社の見方（要確認）。GPU レンタル価格は使わない（R15）"
+  M3: "0（維持）: SEMI の DRAM 向け WFE 2026年 +65.0%・2027年 +43.2%、NAND 向け 2027年 +20.2% は将来の供給増の懸念だが実効 bit 供給には換算しない（R3）。NAND 2027年ビット供給 +25〜30%（前回）"
+  M4: "−1（0→−1）: 流通の過剰在庫の投げ売りと買い手の在庫削減（TrendForce 12/9）、MU 131.4日（前期121.8）、SNDK 166.0日（Yahoo、要確認）。減産の報告なし"
+  M5: "+1（維持）: SK hynix LTA（2027・28年能力の半分超）、Micron の長期契約（報道、要確認）。LTA の価格の上限は天井にもなる。+2 は一次確認待ち"
+  M6: "+1（維持）: QLC 企業向け SSD（段階4）・企業向け SSD（段階5）。Kioxia × NVIDIA は段階2、HBF は段階1"
+  F1: "+2（維持）: TSMC 11月 NT$561.91B（+63.5% YoY）、10〜11月 約+61.5%〔計算〕で 3Q26 +50.9% から加速、1〜11月 +45.3%。7nm以下 79%（3Q26）"
+  F2: "+1（維持）: SEMI（12/9）WFE 2026年 US$156.7B（年央の予測 US$143.9B から上方修正）・2027年 +32.0%。主要4社の受注残の増加は決算で未確認で +2 に届かない。引き下げ 0社"
+  F3: "+1（維持）: SEMI の組立・パッケージング装置 2026年 +25.8%・2027年 +25.0%。CoWoS の新しい報道なし"
+  E1: "+1（維持）: AVGO FQ1 見通し +9.2%〔計算〕・AI +16.6%、SNPS FY2027 +14.1%（輸出規制が変わらない前提）、MRVL・CRDO（前回）は上向き。前回ガイダンスとの比較が取れず『大半が引き上げ』は未確認"
+  E2: "+1（維持）: AVGO の AI 向けは会社の見通しを約US$6億上回ったとの見出し（要確認）。コンセンサスは未取得、未達が複数とは確認できない"
+  E3: "未確認（除外、8回目）: NVDA FY2028 EPS US$15.75 で 12/11 終値 127.53 は約8.10倍（計算）。MU・TSM・ASML は未取得。基準株価 NVDA 127.53／TSM 330.97／MU 756.75／ASML 1,313.11（前回比 −8.13%／−7.66%／+4.08%／−0.77%）"
+  X1: "−2（維持、理由の変更）: DFII10 2.80%（12/10）、21本 +14bp（基準 11/9 の2.66%）で −1。DTWEXBGS 124.589（12/4）、21本 +2.28%（基準 11/3 の121.81）で2%超のため1段階下げ"
+  X2: "−2（維持）: FOMC が 12/9 に 4.00〜4.25% へ利上げ、SEP の中央値は2027年にあと2回（報道）。11月CPI 総合 前月比 −0.1%・前年比 +3.7%、コア +0.2%・+2.9%（報道1本、要確認）は鈍化の材料だが1か月。11月雇用統計 −6,000人（前回）"
+  X3: "−2（維持）: NVIDIA の 10-Q で SEC・司法省・商務省・州当局の輸出管理などの調査、罰金は『可能性があり重要になりうる』（報道、要確認）。Synopsys の見通しは輸出規制が変わらない前提。BIS 暫定最終規則（11/16）。新しい公式の措置は検索の範囲でなし"
+  X4: "0（維持）: 台湾・韓国の政治・軍事の重大事象なし。韓国の 12/11 の急落は市場の動き"
+EVIDENCE_CONFIDENCE: "総合C（A: C（A1 の実績は A、A4・A5 は C〜D）／M: C（TrendForce の公開記事と報道）／F: B（F1 はA、SEMI は業界団体の予測）／E: C（コンセンサス未取得）／X: B（X1 は FRED で A、X3 は報道で C）／S・D: A）"
+REGIME: "ファンダは AI 計算・受託製造が強い（Broadcom の AI 向け +245%、TSMC 11月 +63.5%、SEMI の WFE 上方修正）が、メモリーは値上がりの山を越える局面（スポットの下げが NAND から DRAM に広がり、流通在庫の投げ売り）× 株価は売られ尽くし後の反発・二番底待ち（SOXX 起点比 +1.40%、週内に二番底の線を3日下回り再点灯、S 11.2・D 16.2、公式ステージは半導体の76.3%が下落）× マクロは引き締め側（12/9 利上げ、ドル21本 +2.3%）× 資金・規制・韓国が重し（CoreWeave の増資、川下の工事停止、テキサスの受電承認停止、KOSPI の急落）"
+KEY_CHANGE: "メモリーのスポットの下げが NAND（512Gb TLC ウェハー1週 −20.46%）から DRAM（DDR4 −1.85%、DDR5 調整）に広がり、流通在庫の投げ売りで M4 0→−1。総合 54.7→53.3（中立のまま）。S 16.2→11.2（S4・S5 −1→−2）、D 22.5→16.2（D5 0→−2）。反転リスクは韓国市場の急変が警戒→発動（発動4）。予測の判定4本（F2026-12-04-1・F2026-11-13-2・F2026-11-27-1・F2026-12-04-2 すべて hit、累積11勝2敗）、新規5本。3〜12か月のシナリオを 15/45/40→15/40/45"
+SIGNALS:
+  AI_CAPEX: "強気（3Q26 US$201.9B +107.6% SEC確認、2026年ガイダンス US$720〜740B、会社の変更なし。Broadcom の AI 向け FQ1 見通し US$26.0B）"
+  TSMC_FOUNDRY: "強気（11月 +63.5% YoY、1〜11月 +45.3%。4Q26 ガイダンス US$52.3〜54.3B）"
+  EQUIPMENT: "やや強気〜強気（SEMI：WFE 2026年 US$156.7B〔年央の予測から上方修正〕、2027年 +32.0%、DRAM 向け 2027年 +43.2%。見通し引き下げ 0社）"
+  ADVANCED_PACKAGING: "やや強気（SEMI の組立・パッケージング装置 2026年 +25.8%・2027年 +25.0%。CoWoS の新しい報道なし）"
+  HBM: "強気（HBM を含む DRAM 全体 4Q26 +15〜20%。Broadcom の AI 向け半導体の伸び）"
+  COMMODITY_DRAM: "やや強気・減速、スポットは下落に転じた（契約 4Q26 +10〜15%。DDR4 スポット 12/8 US$40.80 −1.85% WoW、DDR5 も小幅の調整）"
+  LEGACY_DRAM: "普通（契約 DDR4 8Gb 11月 +1.8%〔要確認〕、スポットは下落。Nanya・Winbond の11月売上は報道1本ずつで未採用）"
+  NAND_TLC: "弱い（512Gb TLC ウェハーのスポット 12/7週 US$10.069、−20.46% WoW、前の週 −8.18%。1Q27 −0〜5%、2Q27 から全製品下落）"
+  NAND_QLC: "やや強気・注意（Kioxia E1.L QLC 段階4、価格は未確認。NAND 全体は下落の局面へ）"
+  NAND_ESSD: "やや強気・注意（4Q26 +15〜20%〔10月末時点〕、改定未確認）"
+  HBF_SCM: "標準化（HBF 段階1）・試作（Kioxia GP Series 段階2）。今週の新規なし"
+  MEMORY_CAPEX_QUALITY: "中立〜やや良い（HBM 比率の上昇、LTA・前払い〔報道〕。SEMI の DRAM 向け装置 2027年 +43.2%、NAND 2027年ビット +25〜30% は汎用の供給増の懸念）"
+  INVENTORY: "注意・強まる（流通の過剰在庫の投げ売り〔TrendForce 12/9〕、MU 131.4日、Broadcom 棚卸資産 +26.8% QoQ〔計算〕、NVIDIA US$39.7B。減産なし）"
+  OPTICAL_MEMORY_TIERING: "未確認（Kioxia × NVIDIA の SSD による GPU メモリー拡張は段階2。HBM 搭載量の下方修正なし、R4）"
+  SRAM_ARCHITECTURE: "未確認（未調査、R6）"
+  AI_EFFICIENCY: "未確認（今週の新規なし、R7）"
+  KOREA_MARKET_STRUCTURE: "急変（12/11 に KOSPI 約−5%・サイドカー・外国人の売り越し約2.5兆ウォン〔見出し〕、SK hynix 原株 −8.12%・1週 −7.02%、Samsung −5.89%、USD/KRW 1,324.97、SKHY プレミアム 46.54%〔12/10 は29.45%〕）"
+DRAM_ETF:
+  signal: "弱気（D1 −2。終値40.35＞SMA20 39.67 だが SMA20＜SMA50 45.62、傾き −2.5%・−8.01%。高値比 −50.0%、前回終値比 −4.45%）"
+  holdings_as_of: "2026-09-30（公式ファクトシート、2026-12-12 取得。上位10 計98.79%、上位5 83.57%、国別 韓国47.30%・米国39.56%・中国6.00%・台湾3.63%・日本3.24%。10月末・11月末は未掲載）"
+  nav_premium: "未確認（ファクトシートに NAV・プレミアムの欄なし）"
+  limitation: "設定176営業日で SMA200・52週 N/A。アクティブ運用・スワップ、経費率0.65%。AUM US$25,942.4M は基準日の記載なし（四半期末の値とみられる、推定）。NAV乖離・スプレッド未確認でテクニカル確信度B。CXMT（R10）・Seagate・WDC（HDD）を含み純DRAMではない。SOXX・SMH と保有が重なる（R11）"
+SKHY_ADR:
+  premium_pct: 46.54
+  avg20: 39.44
+  ratio_verified: "確認済み（SEC 424B4 2026-07-09: 1 ADS＝普通株0.1株）。manifest の local_shares_per_ads 0.1 と一致"
+  signal: "割高度は20日平均を7.1pt 上回る（D5 −2、方向一致）。R13 で業績に結び付けない。20日レンジ 24.21〜53.98%、12/10 は 29.45%（改訂後）。理論値 US$87.93（原株1,165,000ウォン、USD/KRW 1,324.97）まで縮めば約−32%"
+SECTOR_RS:
+  bench: SOXX
+  leaders: ["LSCC（rs_soxx_60 +60.0）", "MPWR（+39.1）", "SNPS（+36.8）", "NXPI（+33.3）", "CDNS（+29.7）"]
+  laggards: ["SNDK（−34.9）", "CRDO（−24.8）", "NVDA（−19.2）", "CAMT（−18.4）", "ARM（−18.1）"]
+  flips: ["前回の上位5・下位5の中で leader⇄laggard の入れ替わりなし。AMD はリーダー→中立、ENTG はリーダーのまま7位。MU は中立→リーダー。新たにラガード：LRCX・TER・ONTO・FORM・CAMT・AMKR・ALAB。区分はリーダー7→12、中立30→18、ラガード5→12"]
+CORRECTION:
+  bench: SOXX
+  state: 調整中
+  high: 2026-06-22
+  low: 2026-11-20
+  dd_low: -43.5
+  dd_now: -38.7
+  next_candidates: ["TXN（B、同調×先行、R_held 0.55、R_now 0.44、高値比−17.0%）", "SWKS（B、同調×先行、0.88、0.37、−14.5%）", "LSCC（B、同調×先行、0.92、0.10、−4.0%）", "SNPS（B、同調×先行、0.99、0.48、−18.6%）"]
+  late_breaks: []
+MARKET_CONTEXT:
+  source_as_of: 2026-12-11
+  definition_version: "ST-1.5b / engine 1.4b"
+  tape_regime: "C（confirmed）"
+  ix3_guard: true
+  megacap_led: false
+  tech_pct_down20: 64.3
+  tech_label: broad_decline
+  ex_tech_pct_down20: 37.6
+  sp500_pct_down20: 42.8
+  sp500_label: watch
+  fb1_d5_hold: 70.0
+  fb1_d5_ret: -0.64
+  fb1_d10_ret: -1.56
+  fb1_stalling: true
+  reversal_status: 発動
+  top_sectors: [ヘルスケア, 情報技術, 資本財]
+  leaders_market: 65
+  leaders_market_4w: 71
+  leaders_tech: 9
+  leaders_tech_4w: 6
+  leaders_semi: "0（4週前3、前回1＝ENTG。semis_broad の新規なし、脱落 AMD・ADI・SWKS〔新規28件・脱落34件のうち各上位15件〕）"
+  hedge_allowed: true
+  hedge_status: allowed
+  spy_model_pct: 40
+  spy_model_signal: buy
+  spy_model_since: 2026-04-10
+FUNDAMENTAL_LEVELS:
+  - {item: "NAND スポット：512Gb TLC wafer（TrendForce）", value: "US$10.069（12/7 の週、−20.46% WoW。前の週 −8.18%。11/9 の US$14.267〔二次〕比 −29.4%〔計算〕）", as_of: 2026-12-09, source: "TrendForce News（2026-12-09）"}
+  - {item: "DRAM スポット：DDR4 1Gx8 3200MT/s（TrendForce）", value: "US$40.80（12/8、−1.85% WoW）。DDR5 も小幅の調整（数値なし）", as_of: 2026-12-09, source: "TrendForce News（2026-12-09）"}
+  - {item: "Conventional DRAM 契約価格QoQ（TrendForce予測、4Q26）", value: "+10〜15%（2026-12-01、今週の新しい予測なし。1Q27 は未公表）", as_of: 2026-12-01, source: "TrendForce プレスリリース（20261201-13333）"}
+  - {item: "DRAM 契約価格QoQ（HBM を含む全体、TrendForce予測、4Q26）", value: "+15〜20%（調達量の半分近くが LTA の価格上限の対象）", as_of: 2026-12-01, source: "TrendForce プレスリリース（20261201-13333）"}
+  - {item: "DRAM 業界の四半期売上（TrendForce、3Q26）", value: "US$1,926億超（+24.5% QoQ）。Samsung 37.8%／SK hynix 28.7%／Micron 20.6%", as_of: 2026-12-01, source: "TrendForce プレスリリース（20261201-13333）"}
+  - {item: "Conventional DRAM 2027〜2028年の見通し（TrendForce）", value: "2027年を通じて上げ幅縮小、2H27 横ばいの可能性、2028年下落（基本）、4Q27 から下落（弱気の想定）", as_of: 2026-11-27, source: "TrendForce プレスリリース（20261127-13327）"}
+  - {item: "PC DRAM DDR4 8Gb 契約価格（DRAMeXchange、月平均）", value: "US$28（2026-11、+1.8% MoM、8か月連続の上昇、上げ幅は鈍化）（報道2本、要確認）。12月分は月末", as_of: 2026-11-30, source: "Kyunghyang Shinmun／24/7 Wall St."}
+  - {item: "NAND 128Gb MLC 契約価格（DRAMeXchange、月平均）", value: "US$28.2（2026-11、−8.0% MoM、23か月ぶりの下落）（報道2本、要確認）", as_of: 2026-11-30, source: "Kyunghyang Shinmun／24/7 Wall St."}
+  - {item: "NAND Flash 契約価格QoQ（TrendForce予測）", value: "4Q26 +8〜13%、1Q27 −0〜5%、2Q27 から全製品が下落の局面。今週の改定なし", as_of: 2026-11-19, source: "TrendForce プレスリリース（20261119-13314）"}
+  - {item: "NAND 2027年 ビット供給／業界設備投資（TrendForce）", value: "+25〜30% YoY／US$29.9B（+26.7% YoY）", as_of: 2026-11-19, source: "TrendForce プレスリリース（20261119-13314）"}
+  - {item: "メモリー業界の2027年売上予測（TrendForce）", value: "DRAM US$1.15兆（+69% YoY）／NAND US$4,193億（+29% YoY）", as_of: 2026-11-25, source: "TrendForce プレスリリース（20261125-13321）"}
+  - {item: "enterprise SSD 契約価格QoQ（TrendForce予測、4Q26）", value: "+15〜20%（10月末時点。改定の有無は不明）", as_of: 2026-11-17, source: "TrendForce News"}
+  - {item: "Broadcom 四半期売上／AI 向け半導体／次四半期ガイダンス", value: "US$35,442M（FQ4 FY2026、+97% YoY、+19.8% QoQ〔計算〕）／AI US$22.3B（+245%）／FQ1 FY2027 売上 約US$38.7B（+9.2%〔計算〕）・AI US$26.0B（+16.6%〔計算〕）・non-GAAP 営業利益率 約66%（要確認、pending_xbrl）。棚卸資産 US$5,733M（+26.8% QoQ〔計算〕）", as_of: 2026-12-09, source: "Broadcom IR（2026-12-09）"}
+  - {item: "Synopsys 四半期売上／受注残／FY2027 ガイダンス", value: "US$2,612M（FQ4 FY2026、+15.8%〔計算〕）／約US$140億（+US$30億超 QoQ）／US$11.1〜11.2B（+14.1%〔中央値、計算〕、輸出規制が変わらない前提）（要確認、pending_xbrl）", as_of: 2026-12-08, source: "Synopsys Form 8-K Ex.99.1（日次12/8）"}
+  - {item: "NVIDIA 四半期売上／DC売上YoY", value: "US$115.8B（FQ3 FY2027、+103% YoY）／DC US$107.6B（+110% YoY）。10-Q は 12/9 受理（報道3本、EDGAR 未確認）、修正再表示なし、開示統制は有効でない（重要な弱点）、複数当局の調査（要確認）", as_of: 2026-12-09, source: "NVIDIA 決算リリース／unite.ai／fourweekmba（見出し）"}
+  - {item: "NVIDIA 次四半期売上ガイダンス／粗利率ガイダンス／棚卸資産", value: "FQ4 US$130.0B±3%（14週）／71.0〜72.0%（中国DC演算ゼロの前提）／US$39,724M（QoQ +25.8%）", as_of: 2026-11-17, source: "NVIDIA 決算リリース"}
+  - {item: "Marvell／Credo／ADI／AMAT 四半期売上・次四半期ガイダンス", value: "MRVL US$3,155M・FQ4 US$3,900M±5%／CRDO US$540.2M・FQ3 US$645〜655M／ADI US$4,373M・FQ1 US$4.4B±0.15B／AMAT US$10,409M・FQ1 US$11.1B±0.5B（要確認、pending_xbrl）", as_of: 2026-12-01, source: "evidence/2026-12-04.yaml"}
+  - {item: "TSMC 単月売上YoY／年初来累計YoY", value: "+63.5%（2026-11、NT$561.91B、MoM −4.3%）／+45.3%（1〜11月、NT$5,047.52B）", as_of: 2026-12-10, source: "TSMC Form 6-K（2026-12-10）"}
+  - {item: "TSMC 3か月累計売上YoY（NT$）／先端ノード比率", value: "+50.9%（3Q26）。4Q26 の10・11月は 約+61.5%〔計算〕／7nm以下 79%・3nm 33%・2nm 8%（3Q26）", as_of: 2026-12-10, source: "TSMC 6-K と計算"}
+  - {item: "TSMC 4Q26売上ガイダンス／2026年設備投資", value: "US$52.3〜54.3B、粗利率65〜67%／US$60〜64B", as_of: 2026-10-15, source: "TSMC 6-K"}
+  - {item: "ハイパースケーラー4社 四半期CapEx合計（現金ベース）", value: "US$201.923B（3Q26）、前年比 +107.6%。1Q26 は US$129.75B（Yahoo）", as_of: 2026-09-30, source: "4社の10-Q（照合済み）／fundamentals_latest.json"}
+  - {item: "ハイパースケーラー4社 2026年CapExガイダンス合計", value: "US$720〜740B（MSFT 約170B・GOOGL 195〜205B は tier4 要確認）", as_of: 2026-10-28, source: "evidence/2026-11-06.yaml"}
+  - {item: "OpenAI の年換算の売上／計算能力の約束（報道、参考）", value: "約US$500億（11月末、9月から横ばい）／約US$7,500億。今週の更新なし（要確認）", as_of: 2026-12-03, source: "Yahoo Finance（TIKR、WSJ を引用）"}
+  - {item: "WFE見通し（SEMI、2026-12-09）", value: "2026年 US$156.7B（+34.1%、年央の予測 US$143.9B）／2027年 +32.0%（約US$206.8B、計算）／2028年 US$239.6B。DRAM 向け 2026年 US$46.1B（+65.0%）・2027年 +43.2%、NAND 向け 2027年 US$20.0B（+20.2%）。装置全体 2026年 US$182B・2028年 US$279B", as_of: 2026-12-09, source: "SEMI プレスリリース（2026-12-09）"}
+  - {item: "組立・パッケージング装置（SEMI）", value: "2026年 US$7.7B（+25.8%）、2027年 +25.0%、2028年 US$11.2B", as_of: 2026-12-09, source: "SEMI プレスリリース"}
+  - {item: "ASML 3Q26売上／4Q26ガイダンス／2026年", value: "EUR 11,662M（+55.2% YoY）／EUR 14.2〜15.2B／EUR 44〜45B", as_of: 2026-10-14, source: "ASML プレスリリース"}
+  - {item: "TSMC CoWoS 月産能力（推定）", value: "2026年 10.6万〜13万枚超／2027年 20万〜22.75万枚（報道、更新なし）", as_of: 2026-10-27, source: "TrendForce News"}
+  - {item: "Nanya／Winbond 月次売上", value: "10月 NT$46,476M（+487.7%）／NT$29,361M（+257.0%）。11月は Nanya NT$473億（+365%、見出し1本）・Winbond NT$305.20億（+253.7%、MoM +4.0%、報道1本）で未採用（要確認）", as_of: 2026-12-04, source: "technews／経済日報"}
+  - {item: "Micron 四半期売上／non-GAAP粗利率／EPS", value: "US$54.23B / 87.0% / US$33.42（FQ4 2026）。FQ1 2027ガイダンス US$61.5B±1.5B / 約86.25% / US$38.15±1.00。FQ1 決算は 12/17（米国株側の日程で確認）", as_of: 2026-09-30, source: "Micron 8-K ex99.1"}
+  - {item: "Micron 棚卸資産／在庫日数", value: "US$10.372B／131.4日（前期121.8、要確認）", as_of: 2026-08-31, source: "Micron 8-K／fundamentals_latest.json"}
+  - {item: "SK hynix 3Q26営業利益／LTA比率", value: "83.3兆ウォン／2027・2028年能力の半分超（報道）", as_of: 2026-10-28, source: "SK hynix 6-K"}
+  - {item: "Samsung 3Q26営業利益／DS部門", value: "107.4兆ウォン／DS 営業利益106.5兆ウォン", as_of: 2026-10-29, source: "news.samsung.com"}
+  - {item: "SanDisk 売上／Datacenter売上／在庫日数", value: "US$11.031B / US$4.802B / 166.0日", as_of: 2026-10-29, source: "investor.sandisk.com／fundamentals_latest.json"}
+  - {item: "米国内のDC停止・新規制の州の数", value: "2（テキサス＝条件付き再開：TCEQ は 11/16 に解除、ERCOT の75MW以上の受電承認の停止は継続中で9件・約5GW の再開を 12/3 に要請。NY州＝50MW以上の新規の裁量的許可を1年停止）。他州の今週の新規は調べず。参考：Cleanview は停止のある州を9州と集計（定義が違う可能性）", as_of: 2026-12-10, source: "Foley & Lardner（12/3）／Blockspace（12/8）"}
+  - {item: "ERCOT Batch Zero（検証・監査の結果）", value: "252件のうち234件（計155,555MW）が手続きを進める資格あり（12/10 公表、報道。344件とする別の見出しあり）。事業者への通知 12/14、PUCT 12/17", as_of: 2026-12-10, source: "Dallas Morning News（Yahoo 経由、日次12/11）"}
+  - {item: "CoreWeave 受注残／2026年売上ガイダンス／資金調達", value: "US$132.5B（3Q26末）／US$13.0〜13.3B（報道）／12/7 に US$30億の増資（1株 US$60、報道1本、要確認）", as_of: 2026-12-07, source: "AI Weekly／StockTitan（日次12/7）"}
+  - {item: "中国のガリウム・ゲルマニウム・アンチモンの対米禁輸の停止措置の期限", value: "2027-01-27（報道、要確認）", as_of: 2026-11-24, source: "S&P Global"}
+  - {item: "E3: 予想PER（コンセンサス）", value: "NVDA FY2028 EPS US$15.75（11/11）で 12/11 終値 127.53 は約8.10倍（計算）。MU・TSM・ASML は未取得（8回目）", as_of: 2026-11-11, source: "fourweekmba（FactSet・Nasdaq の転記）"}
+  - {item: "E3基準: 株価 NVDA／TSM／MU／ASML", value: "127.53／330.97／756.75／1,313.11（前回比 −8.13%／−7.66%／+4.08%／−0.77%）", as_of: 2026-12-11, source: "semis_snapshot.csv"}
+  - {item: "E3参考: MU 単純年率化PER（推定）", value: "約4.96倍（756.75 ÷ 152.60。前回4.76倍）", as_of: 2026-12-11, source: "計算（推定）"}
+  - {item: "X1基準: DFII10／DGS10／DGS2／DTWEXBGS", value: "2.80%（21本 +14bp〔基準 11/9 の2.66%〕・5本 −15bp・63本 +34bp）／4.93%／4.78%（12/10）／124.589（12/4、21本 +2.28%〔基準 11/3 の121.81〕）", as_of: 2026-12-10, source: "FRED（semis_manifest.json／macro_daily.csv）"}
+  - {item: "FRB の政策金利（誘導目標）", value: "4.00〜4.25%（12/9 に +0.25pt、12対0）。SEP の中央値は2027年にあと2回の利上げ（報道、要確認）", as_of: 2026-12-09, source: "FRB 声明（federalreserve.gov）"}
+  - {item: "米11月CPI（総合・コア）", value: "前月比 −0.1%・前年比 +3.7%／コア 前月比 +0.2%・前年比 +2.9%（報道1本、要確認）", as_of: 2026-12-10, source: "Yahoo Finance（日次12/10）"}
+  - {item: "米10月PCE物価／米10月PPI", value: "PCE 前年比 +3.8%・コア +3.3%／PPI 前年比 +6.5%・コア +5.0%。11月PPI は 12/15", as_of: 2026-11-25, source: "BEA／BLS"}
+  - {item: "HY／CCC スプレッド", value: "3.76%／13.81%（12/10。5本 +0.28／+0.31、21本 +0.46／+0.51）", as_of: 2026-12-10, source: "FRED（semis_manifest.json macro.latest）"}
+  - {item: "SKHY プレミアム／20日平均／理論値", value: "46.54% / 39.44% / US$87.93（原株1,165,000ウォン、USD/KRW 1,324.97）", as_of: 2026-12-11, source: "adr_premium.csv／semis_manifest.json"}
+  - {item: "DRAM ETF の AUM／上位5社の比率", value: "US$25,942.4M（基準日の記載なし、四半期末の値とみられる）／83.57%（9/30）", as_of: 2026-09-30, source: "Roundhill 公式ファクトシート"}
+DC_TIMING:
+  regulation_state: 条件付き再開
+  states_with_pause: "2（テキサス＝条件付き再開〔TCEQ は 11/16 に通常審査、ERCOT の75MW以上の受電承認は 8/3 から停止中。12/3 に9件・約5GW の再開を要請、12/10 に監査結果を公表〕、NY州＝50MW以上の新規の裁量的許可を1年停止〔2026-07-14から〕）。他州は3週連続で未調査。Cleanview の『9州』は定義が違い置き換えない"
+  governor_action_scope: "未就任（次期知事の『議会が新しい保護策を通すまで停止』は公約で、形式・範囲・期間は未定）。現知事の措置：8/3 は接続手続き中の案件の監査と受電承認の停止（既存の許可は対象外、建設中は unclear）、9/21 の TCEQ の新規許可の停止は 11/16 に解除"
+  projects:
+    - {company: CoreWeave, project: "全社", stage: "課金中（一部）／建設中（一部）", energization_eta: 未確認, delivery_eta: 未確認, billing_eta: 未確認, shift_vs_prev: "比較不能", status_change: "none（12/7 に US$30億の増資、資金面）"}
+    - {company: Nebius, project: "全社", stage: "課金中（一部）", energization_eta: 未確認, delivery_eta: 未確認, billing_eta: 未確認, shift_vs_prev: "比較不能", status_change: none}
+    - {company: IREN, project: "Childress（TX）Horizon 1〜4（Microsoft 5年US$97億）", stage: "Horizon 1 引き渡し済／2〜4 建設中（8/13時点）", energization_eta: 非開示, delivery_eta: "未確認（前回の見出し：年率売上の目標が1月へ、理由は顧客の設計変更。本文未取得）", billing_eta: 非開示, shift_vs_prev: "新しい情報なし", status_change: "none（縮小・中止・解約の発表なし）"}
+    - {company: Galaxy Digital, project: "Helios（TX）第1フェーズ133MW（CoreWeave向け）", stage: "引き渡し済（報道）", energization_eta: 非開示, delivery_eta: "2026-07-07 までに133MW 引き渡し（報道）", billing_eta: 非開示, shift_vs_prev: "ずれなし", status_change: none}
+    - {company: Oracle, project: "Stargate Abilene（TX）ほか OCI", stage: "8棟のうち6棟を引き渡し済（9/10、報道）", energization_eta: 未確認, delivery_eta: "残り2棟は11/1ごろ（Epoch AI の推定）", billing_eta: 未確認, shift_vs_prev: "0（新しい情報なし）", status_change: "none（FQ2 決算は12/14）"}
+  projects_delayed: "0（決算で確認したもの。前回も0。追跡外の Rowan Digital 300MW〔接続の遅れ〕・Nscale WV〔資金〕の一時停止は報道で、数えない）"
+  financing_signal: "厳しい（CoreWeave が US$30億を増資〔報道〕、Anthropic 関連のテキサスの DC の US$150億の融資の社債化を銀行が延期〔見出し〕、Nscale が資金調達のため工事停止〔報道〕。新規借入の利率の比較はできず、減損なし。HY・CCC は1週で拡大）"
+  gpu_rental_signal: 未確認
+  passthrough_signal: "後ろ倒しの発言 0社（Broadcom 12/9・Synopsys 12/8 のリリース、NVIDIA の 10-Q の報道）。川下の停止の理由は電力・接続がテキサスの1地域（資金を含めると2州）"
+  scenario_lean: 基本
+FLOWS_CREDIT:
+  fuel: {week_ending: 2026-12-04, remaining_pct: 80, level: "多い", hf_net_pctile: null, discretionary_pctile: 32, systematic_pctile: 18, cta_next_week_usd_bn: 8, buyback_open_pct: 93, source_updated: "2026-12-11 07:18 JST"}
+  market_credit:
+    - {issuer: CoreWeave, instrument: 5y_cds, value: "1232.6", unit: bp, as_of: 2026-11-20, status: "reported_unverified（今週の値なし）"}
+    - {issuer: CoreWeave, instrument: "bond_yield（銘柄の特定なし）", value: "16近く", unit: "%", as_of: 2026-11-20, status: "reported_unverified（今週の値なし）"}
+    - {issuer: Oracle, instrument: 5y_cds, value: "327.9", unit: bp, as_of: 2026-11-20, status: "reported_unverified（今週の値なし）"}
+    - {issuer: Alphabet, instrument: 5y_cds, value: "93.7", unit: bp, as_of: 2026-11-20, status: "reported_unverified（今週の値なし）"}
+    - {issuer: NVIDIA, instrument: 5y_cds, value: "約139", unit: bp, as_of: 2026-11-06, status: "reported_unverified（10-Q の開示後の値は未確認）"}
+  hy_oas: {value_pct: 3.76, date: 2026-12-10, chg_21obs: 0.46}
+  ccc_oas: {value_pct: 13.81, date: 2026-12-10, chg_21obs: 0.51}
+  construction: {month: "2026-08", saar_usd_bn: 84.95, yoy_pct: 73}
+DOWNSTREAM_RS:
+  - {ticker: CRWV, close: 40.75, ret_1w: -15.00, rs_soxx_20: -14.30, rs_soxx_60: -26.28, dd_from_high: -70.47}
+  - {ticker: NBIS, close: 84.29, ret_1w: -17.08, rs_soxx_20: -20.77, rs_soxx_60: -38.63, dd_from_high: -70.60}
+  - {ticker: IREN, close: 12.06, ret_1w: -16.71, rs_soxx_20: -24.39, rs_soxx_60: -49.56, dd_from_high: -82.22}
+  - {ticker: GLXY, close: 9.15, ret_1w: -11.68, rs_soxx_20: -26.02, rs_soxx_60: -36.23, dd_from_high: -73.33}
+  - {ticker: VRT, close: 172.29, ret_1w: -10.05, rs_soxx_20: -4.11, rs_soxx_60: -5.95, dd_from_high: -54.21}
+SECTOR_HEALTH:
+  as_of: 2026-12-11
+  health_version: "1.3"
+  label: weak
+  label_prev: weak
+  official_label: weak
+  official_pct_stage: {"1": 15.8, "2": 0.0, "3": 7.9, "4": 76.3}
+  soxx_stage: "4A(-)"
+  smh_stage: "4A(-)"
+  breadth: {stage2: 4.9, stage4: 78.0, above20: 31.0, above50: 11.9, above150: 4.9, net: -73.1}
+  risk_count: 3
+  risk_conditions_met: [label_weak_or_deteriorating, index_below_ma150, rs_vs_market_13w_negative]
+  washout_count: 2
+  washout_conditions_met: [above150_lt, index_vs_ma150_le]
+  washout_last_all3: 2026-11-05
+  washout_phase: {code: rebound, ja: "反発中・二番底待ち", anchor_date: 2026-11-05, anchor_close: 131.9, close_vs_anchor_pct: 1.4, retest_line: 131.9, breakdown_line: 118.71, low_since_anchor_pct: -6.44, relit_dates: [2026-11-20, 2026-11-24, 2026-11-25, 2026-12-08, 2026-12-10], recovery_confirmed_date: null}
+  strip: {ema21: {green: 2, of: 4, state: "主役ではない", since: 2026-10-12}, ema50: {green: 0, of: 4, state: "主役ではない", since: 2026-07-17, all_red_days: 44, all_green_days: 0}}
+  benches_missing: []
+  subsectors_strongest: "アナログ・汎用 −46.1（50日線上23.1%）"
+  subsectors_weakest: "製造装置 −100.0（50日線上0%）・設計ソフト −100.0（0%、2銘柄）"
+FORECASTS:
+  open: [F2026-10-23-4, F2026-10-23-6, F2026-10-30-3, F2026-10-30-4, F2026-10-30-5, F2026-10-30-6, F2026-11-06-1, F2026-11-06-2, F2026-11-06-4, F2026-11-06-5, F2026-11-13-3, F2026-11-13-4, F2026-11-13-5, F2026-11-20-1, F2026-11-20-2, F2026-11-20-3, F2026-11-20-4, F2026-11-27-3, F2026-11-27-4, F2026-12-04-3, F2026-12-04-4, F2026-12-11-1, F2026-12-11-2, F2026-12-11-3, F2026-12-11-4, F2026-12-11-5]
+  new: [F2026-12-11-1, F2026-12-11-2, F2026-12-11-3, F2026-12-11-4, F2026-12-11-5]
+  resolved:
+    - "F2026-12-04-1 hit（Broadcom FQ1 FY2027 売上見通し 約US$38.7B ≥ FQ4 実績 US$35,442M、会社IR 12/9。Brier 0.04）"
+    - "F2026-11-13-2 hit（FOMC 12/9 に誘導目標 4.00〜4.25%、上限 4.25% > 4.00%。早期判定。Brier 0.09）"
+    - "F2026-11-27-1 hit（TSMC 11月 +63.5% YoY ≥ +40%、6-K 12/10。早期判定。Brier 0.04）"
+    - "F2026-12-04-2 hit（NVIDIA FQ3 FY2027 の 10-Q を 12/9 に提出〔報道3本、EDGAR 未確認＝要確認〕。早期判定。Brier 0.16）"
+  notes: "F2026-11-27-3（Nanya 11月 ≥ NT$46,476M、期限12/15）は見出し1本で NT$473億と条件を上回るが未採用、来週判定。F2026-11-06-2 は TCEQ の通常審査への復帰（11/16、法律事務所の解説）の公式発表の原文が未取得で open。F2026-11-13-3 は残り13営業日で SOX が +14.0% 上の10,447 を5日連続で要る"
+TRACK_RECORD: {hit: 11, miss: 2, void: 0, brier_avg: 0.103}
+REVERSAL_RISKS:
+  triggered:
+    - "テック内部の崩れ・ブレイクが伸びない地合い（機械判定で発動: テック内部ラベル broad_decline（−20%以上 64.3%、前回62.2%）かつ IX3 成立。FB1_stalling も真。前回も発動）"
+    - "製品別価格の悪化（発動のまま、強まる: NAND 512Gb TLC ウェハーのスポット 1週 −20.46%、1Q27 −0〜5%、11月の MLC 契約 −8.0%〔要確認〕。DRAM のスポットも DDR4 −1.85%・DDR5 調整。DRAM の契約はまだ上昇）"
+    - "金利・VIX急騰、対中規制、台湾・地政学（発動のまま: 12/9 利上げと2027年あと2回の見通し〔報道〕、ドル21本 +2.28%、VIX 12/10 26.23 で VIX÷VIX3M が逆転、NVIDIA の 10-Q で輸出管理の複数当局の調査〔報道〕。和らいだ点は10年実質金利 21本 +33→+14bp、5本 −15bp）"
+    - "SKHYプレミアム急縮小、韓国市場・ウォン急変（警戒→発動: 12/11 に KOSPI 約−5%・サイドカー・外国人の売り越し約2.5兆ウォン〔見出し、要確認〕、SK hynix 原株 −8.12%・1週 −7.02%、プレミアムは 29.45%〔12/10〕〜46.54%〔12/11〕と振れた）"
+  warning:
+    - "DRAM ETFの相対強度低下・下落日出来高増（警戒: D2 0→−1、対SPY 20本 −0.74%・60本 −22.65%、高値比 −50.0%。上昇/下落出来高比は 1.04 に改善。流動性は未確認）"
+    - "AI CapEx鈍化・AI収益化失望（警戒: 会社の CapEx は不変、Broadcom の AI の見通しは強い。OpenAI の売上の横ばいの報道に更新なし）"
+    - "在庫増・稼働率低下・commodity bit供給増（警戒・強まる: 流通在庫の投げ売り〔TrendForce 12/9〕、SEMI の DRAM 向け装置 2027年 +43.2%、Broadcom 棚卸資産 +26.8% QoQ〔計算〕。メーカーの減産・稼働低下の報告なし）"
+    - "電力・冷却・パッケージ・ネットワーク制約（警戒: 売る側の後ろ倒し発言 0社。Rowan Digital の接続の遅れは規制の項目で数える）"
+    - "AI投資の資金調達・信用（警戒・強まる: CoreWeave の US$30億の増資〔報道〕が目安『増資で資金を手当てした会社が1社以上』に当たる。Nscale の工事停止〔資金〕、Anthropic 関連の社債の売り出し延期〔見出し〕。悲観サイン4つの決算での確認 0 で発動ではない。HY 3.76%・CCC 13.81% は1週で拡大〔裏付け〕）"
+    - "米国内のDC規制・許認可（警戒: 停止・新規制の州 2〔テキサス＝条件付き再開・受電承認は停止中、NY州〕。決算での後ろ倒し確認 0件。ERCOT の監査の公表〔234/252件が資格あり〕と9件の再開の要請は前進。12/14・12/17 が次の節目）"
+  not_triggered:
+    - "TSMC月次・先端ノード・装置受注の悪化（未発動: TSMC 11月 +63.5%、SEMI の上方修正、見通し引き下げ 0社）"
+    - "AI効率化による総ビット需要の下方修正（未発動: 新規なし、R7）"
+    - "光・CXL・HBF・SRAM採用と同時のHBM搭載量・発注下方修正（未発動: 新規なし、HBM の下方修正なし、R4）"
+SCENARIOS:
+  "0-3M": {bull: 15, base: 45, bear: 40, base_case: "AI の計算と受託製造の一次データ（Broadcom の AI +245%、TSMC 11月 +63.5%、SEMI の WFE 上方修正）は強いまま、メモリーのスポット安と AI データセンターの資金の不安、利上げ後の高い実質金利で二番底の過程の振れが続く。SOX 8,100〜10,500（下値は SOXX 118.71≒SOX 約8,140 を試しうる）。4Q26 の DRAM 契約は上昇、スポットは下落。DRAM ETF 31〜46、MU 600〜850"}
+  "3-12M": {bull: 15, base: 40, bear: 45, base_case: "DRAM の上げ幅は2027年を通じて縮み 2H27 に横ばい、NAND は2Q27 から全製品で下落。HBM と北米の大手クラウド向けの需要は続き、装置は WFE の増加が支える。DC の稼働は案件ごとに明暗。SOX 8,000〜11,500。弱気を +5pt（スポットの下げが DRAM に広がった、SEMI の DRAM 向け装置 2027年 +43.2%）"}
+  "1-3Y": {bull: 30, base: 40, bear: 30, base_case: "2027年後半〜2028年に価格の調整（TrendForce の基本は2028年に DRAM も下落）を挟み、その後に次のサイクル。AI の構造需要で振れ幅は従来より小さいが消えない。DC 規制は立地の分散を進め、長期の需要総量は変えない"}
+TOP_UPSIDE_TRIGGER: "ファンダ: 10年実質金利の21本変化が +10bp 以内（いま +14bp）かつドル21本 +2%以下（いま +2.28%）、Micron の FQ1 粗利率 86.25%以上・FQ2 ガイダンス中央値が FQ1 実績以上（12/17）、TrendForce 1Q27 DRAM 予測 +5%以上・2Q27 NAND 予測 0%以上、ERCOT・PUCT（12/14・12/17）で受電承認の再開 → 価格: 第一段階＝SOX が 9,011.14 の上を5営業日（12/7 に途切れ、12/11 で1日目）・VIX 25未満（23.25）・VIX÷VIX3M 1未満（0.96、12/10 は逆転）、第二段階＝SOX が10,447（7月安値、いま+14.0%）を回復し S 45以上（いま11.2）、半導体 SMA50 上比率30%超（いま11.9%）"
+TOP_DOWNSIDE_TRIGGER: "第1段は11/20に成立（ファンダ『米国内のDC規制・許認可が警戒以上』＋価格『SOX が終値で9,011.14を割る』）。次の段: ファンダ条件のうち『製品別価格の悪化が発動』（NAND、DRAM のスポットも下落）が成立中。ほかのファンダ条件＝KLA・ASML・AMAT のうち2社以上が WFE・2027年見通しを引き下げ（いま0社、SEMI は上方修正）、TrendForce の1Q27 conventional DRAM 予測が0%以下、MSFT 以外の1社以上が2026/2027年CapExを引き下げ、反転リスク『米国内のDC規制・許認可』か『AI投資の資金調達・信用』が発動（いずれも警戒、資金調達は強まる）。価格条件＝SOXX が終値で底割れの線118.71を5営業日下回る（いま12.7%上、12/10 の安値でも8.4%上）は未成立"
+THESIS_INVALIDATION: "未発動。条件（いずれか1つで発動しラベルを1段階下げる）: (1) 4社のうち2社以上が2026年CapExを引き下げ（現状は MSFT 1社・tier4）、(2) TrendForce の1Q27 conventional DRAM 契約価格予測がマイナス（数値は未公表。スポットは DDR4 −1.85%）、(3) TSMC が4Q26または2026年通年ガイダンスを引き下げ（なし。11月 +63.5%）"
+NEXT_CHECKPOINTS:
+  - "2026-12-14: Oracle FQ2 FY2027（A1・DC_TIMING）、ERCOT の監査結果の事業者への通知、PUCT の標準の接続契約への意見の期限"
+  - "2026-12-15: 米11月PPI（X2）、予測 F2026-11-27-3（Nanya 11月）の期限"
+  - "2026-12-17: Micron FQ1 2027（予測 F2026-10-23-4・F2026-11-20-2・F2026-12-11-1、M1〜M5）、PUCT 会合（受電承認の再開の有無、予測 F2026-11-06-2、A4）"
+  - "2026-12-24: 予測 F2026-12-11-1 の期限"
+  - "2026-12下旬: 米11月PCE、ERCOT の9件の受電承認・年末の補足報告"
+  - "2026-12-31: 予測 F2026-10-23-4・F2026-10-30-4・F2026-11-06-1・F2026-11-06-2・F2026-11-13-3・F2026-11-20-1・F2026-11-20-2・F2026-11-20-3 の期限"
+  - "2026-12下旬〜2027-01上旬: TrendForce 1Q27 契約価格予測（M1、前提が崩れる条件(2)、予測 F2026-10-30-3・F2026-11-06-5）、DRAMeXchange 12月の月次契約（予測 F2026-12-11-2、期限 2027-01-10）"
+  - "2027-01-03（日曜で変更の可能性）: 新議会、01-10: 米中の通商休戦の条件の期限・レアアース5種の規制・TSMC 12月月次（ごろ）、01-12: テキサス州議会開会、01-14: PUCT 会合、01-15: HY の値（予測 F2026-12-11-3、期限 01-20）、01-18ごろ: BIS 規則の意見募集の期限、01-19: 新知事就任、01-27: 中国のガリウム等の禁輸停止の期限"
+  - "2027-01中旬: TSMC 4Q26 決算（予測 F2026-11-13-4・F2026-12-04-3）、ASML 4Q26。2027-01-29: 予測 F2026-12-11-4（SOXX 118.71）の期限"
+  - "2027-02-17ごろ: BIS 規則の既存DCの許可取得の期限。2月上旬: Alphabet 4Q26（予測 F2026-10-30-5）。2月下旬: NVIDIA FQ4 FY2027（予測 F2026-11-20-4）"
+  - "2027-03-12: テキサス州議会の法案提出の最終日。2027-03-20: 予測 F2026-12-11-5（Broadcom FQ1）。3〜4月: PUCT の標準の接続契約。2027-04-09: Batch Zero の検討期限（延長の見込み）。2027-04-15: 予測 F2026-10-23-6・F2026-10-30-6・F2026-11-27-4 の期限"
+  - "2027-05-07: 予測 F2026-11-13-5（SOXX 26週、起点 2026-11-05 の終値131.90）。2027-05-15: 予測 F2026-12-04-4（4社 1Q27 CapEx）。2027-05-31: テキサス州議会の会期末。2027-07-14ごろ: NY州の停止の期限"
+  - "市場: SOX 8,129（20日安値）／約8,140（SOXX 底割れの線の換算）／8,795（12/10終値）／9,011.14（11/5終値）／9,335（SMA20）／10,002.29（12/3終値）／10,447（7月安値）／10,522（SMA50）／10,996（SMA200）、SOXX 118.71（底割れの線）／128.74（12/10終値）／131.90（二番底の線）／136.79（SMA20）／155.06（SMA50）、半導体 SMA50 上比率 11.9%→30%・50%、VIX 25・VIX÷VIX3M 1.0、DRAM 31.92／39.67（SMA20）／45.62（SMA50）、MU 600／850、SKHY プレミアム30%・20日平均 39.44%、10年実質の21本変化 +10bp／+25bp、ドル21本 +2%、HY 3.76%→4.00%・CCC 13.81%"
+UNCONFIRMED_ITEMS:
+  - "要確認：Broadcom FQ4 FY2026（売上 US$35,442M、AI 向け US$22.3B、FQ1 見通し 約US$38.7B・AI US$26.0B、棚卸資産 US$5,733M。会社IR、pending_xbrl。8-K の直接取得は失敗）、AI 向けが会社の見通しを約US$6億上回ったとの見出し、コンセンサス比、説明会の記録"
+  - "要確認：Synopsys FQ4 FY2026（売上 US$2,612M、受注残 約US$140億、FY2027 US$11.1〜11.2B。8-K の値、pending_xbrl）"
+  - "要確認：NVIDIA の 10-Q の提出日（12/9〔unite.ai・fourweekmba の見出し〕／12/10〔Yahoo〕）と EDGAR の本文、重要な弱点・複数当局の調査・罰金の記述、CEO の交代のリスク項目、中国の規制当局との『秘密の合意』の報道、下院情報委員会の聴取の中身。NVIDIA FQ3（売上 US$115.8B、DC US$107.6B、棚卸資産 US$39,724M）は pending_xbrl"
+  - "要確認：FOMC の SEP の中央値（2027年にあと2回、報道2本）、米11月CPI（総合 −0.1%・前年比 +3.7%、コア +0.2%・+2.9%、報道1本）"
+  - "要確認：Nanya の11月売上（NT$473億・+365%、見出し1本）、Winbond の11月売上（NT$305.20億・MoM +4.0%、報道1本）。MOPS の一次"
+  - "要確認：DRAMeXchange の11月の契約価格（DDR4 8Gb US$28・+1.8%、NAND MLC 128Gb US$28.2・−8.0%。報道2本）、TrendForce の1Q27 DRAM・HBM・server DDR5・LPDDR の数値、企業向け SSD の4Q26 予測の改定の有無、DDR5 スポットの数値"
+  - "要確認：ERCOT の12/10 の報告本文（資格あり 234件／344件の食い違い）、受電承認の停止の扱い、PUCT の命令、TCEQ の通常審査への復帰の公式発表の原文、他州の新しい措置、NY州の停止の法的形式、Cleanview の9州の州名"
+  - "要確認：CoreWeave の US$30億の増資（会社の発表・完了・使い道、報道1本）、Anthropic 関連のテキサスの DC の US$150億の融資の社債化の延期（事業者名・日付・条件、見出しのみ）、Nscale のウェストバージニアの工事停止、Rowan Digital の300MW の停止（報道1本）"
+  - "要確認：12/11 の KOSPI 約−5%・サイドカー・外国人の売り越し約2.5兆ウォン（Seoul Economic Daily の見出し）"
+  - "要確認：Bernstein の Micron 格下げ（目標 US$1,300→760、輸出規制の強化で顧客が発注を減らす）、Micron の 12/9 の急伸の理由（CHIPS 法の自社株買いの制限の終了の報道）"
+  - "要確認：IREN の Q1 FY27 決算の本文（Horizon 2〜4 の日付、年率売上の目標のずれ）、Galaxy Helios の引き渡し日・Oracle Abilene の残り2棟の会社の確認"
+  - "要確認：Marvell FQ3・Credo FQ2・ADI FQ4・AMAT FQ4（pending_xbrl）、Marvell による Lumentum 買収の完了時期（『2027年末まで』／『2028年前半の見込み』、S-4 の原文）"
+  - "要確認：Microsoft 暦年2026年CapEx 約US$170B・Alphabet 2026年 US$195〜205B の一次、KLA・Lam の WFE 見通し（tier4）、OpenAI の売上の報道の原文"
+  - "要確認：CoreWeave・Oracle・Alphabet の5年CDS（11/20、AI Weekly）、NVIDIA の5年CDS（11/6）、CoreWeave の社債利回り。今週の値なし（3週連続）"
+  - "要確認：DC 建設支出 2026年8月 年率 US$849.5億（報道経由。9・10月分は census.gov に届かず）"
+  - "要確認：中国のガリウム等の禁輸停止の 2027-01-27 までの延長（商務部の原文）、BIS 暫定最終規則の連邦官報の公示の実日付"
+  - "要確認：在庫日数（Yahoo）: MU 131.4／SNDK 166.0／WDC 87.7／STX 85.7／NVDA 119.3（FQ2）／AVGO 45.1（FQ3。FQ4 の推定 約45.5）。SEC XBRL 照合（6週連続で到達できず）"
+  - "要確認：DRAM ETF の AUM US$25,942.4M の基準日、NAV乖離・スプレッド、10月末・11月末の保有"
+  - "MU・TSM・ASML の予想PER・EPS予想（E3 除外8回目）"
+  - "SK hynix 3Q26 の ASP・bit 出荷・HBM 比率・2027年 CapEX・在庫日数"
+  - "CXL／CPO・光I/O／SRAM 中心設計の段階、KV キャッシュの退避、AI 効率化の本番採用、分解・BOM、GPU レンタル価格"
+PRIMARY_SOURCES:
+  - "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026（Broadcom IR、FQ4 FY2026、2026-12-09）"
+  - "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm（TSMC Form 6-K、11月売上、2026-12-10）"
+  - "https://www.sec.gov/Archives/edgar/data/0000883241/000119312526491035/d165275dex991.htm（Synopsys Form 8-K Ex.99.1、2026-12-08）"
+  - "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm（FRB、FOMC の声明、2026-12-09）"
+  - "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports（SEMI、装置市場予測、2026-12-09）"
+  - "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/（TrendForce、スポット価格、2026-12-09）"
+  - "https://www.unite.ai/nvidia-files-delayed-10-q-with-reporting-controls-still-ineffective/（unite.ai、NVIDIA の 10-Q、2026-12-09）"
+  - "https://fourweekmba.com/ai-nvidia-files-10-q-48-minutes-before-deadline-no-restatement/（fourweekmba、見出し、判定時の検索で確認）"
+  - "https://www.foley.com/insights/publications/2026/12/texas-large-loads-only-half-the-freeze-was-lifted-and-the-new-standard-interconnection-agreement-is-open-for-comment/（Foley & Lardner、テキサスの大口負荷、2026-12-03）"
+  - "https://blockspace.media/insight/ercot-texas-data-center-energization/（Blockspace、ERCOT の9件の受電承認の再開の要請、2026-12-08）"
+  - "https://www.yahoo.com/news/us/articles/ercot-releases-much-anticipated-data-010318880.html（Dallas Morning News 経由、ERCOT の監査結果、2026-12-10）"
+  - "https://www.roundhillinvestments.com/assets/pdfs/dram_factsheet.pdf（Roundhill、DRAM ETF ファクトシート、2026-12-12 取得）"
+  - "https://raw.githubusercontent.com/bakaho19920625-wq/market-data/main/reports/flows/fuel_latest.yaml（market-data、燃料計、12/4 週、更新 2026-12-11）"
+  - "前回から継続: TrendForce 11/19・11/25・11/27・12/1 のリリース、Kyunghyang（DRAMeXchange 11月）、NVIDIA FQ3 FY2027 決算リリース、Marvell・ADI 8-K Ex.99.1、4社の10-Q（3Q26）、TSMC 6-K（3Q26）、ASML 3Q26 リリース、Micron FQ4 8-K、SK hynix 6-K、Samsung 3Q26、BEA 10月PCE、BLS 10月PPI、OilPrice（テキサス）、S&P Global（ガリウム等）、Morgan Lewis（BIS）、AI Weekly（CDS 11/20）、IREN 8-K（2026-08-13）"
+  - "二次（tier3〜4）: StockTitan・Yahoo Finance ライブ・Chip Dispatch・Motley Fool・Seoul Economic Daily・Capacity・Bloomberg Government（見出し）・technews・経済日報（日次12/7〜12/11 の転記）"
+  - "data ブランチ: run_status.json / semis_manifest.json / levels.json / resilience.json / semis_snapshot.csv / sector_health.json / history_health.csv / history_key.csv / history_levels.csv / rebound_quality.json / adr_premium.csv / macro_daily.csv / fundamentals_latest.json（us_as_of 2026-12-11、生成 2026-12-12 07:23 JST）"
+  - "米国株側: market-data data ブランチ signals.json（基準日 2026-12-11、ST-1.5b／engine 1.4b、転記のみ）、main ブランチ reports/flows/fuel_latest.yaml（12/4 週、更新 2026-12-11 07:18 JST）"
