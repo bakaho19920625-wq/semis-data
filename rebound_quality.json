@@ -1,0 +1,281 @@
+{
+  "version": "1.1",
+  "status": "ok",
+  "us_as_of": "2026-12-18",
+  "prev_date": "2026-12-17",
+  "context": {
+    "index": "SOXX",
+    "dd_from_high_pct": -31.9,
+    "dd_low_pct": -43.5,
+    "high_date": "2026-06-22",
+    "low_date": "2026-11-20",
+    "in_correction": true,
+    "correction_rule": "SOXXが直近252営業日の高値（終値）から-10%以下",
+    "selloff_day": {
+      "date": "2026-12-04",
+      "index_ret_pct": -6.59,
+      "bars_ago": 10,
+      "rule": "直近10営業日でSOXXが最も下げた日（-4%以下のときだけ）"
+    }
+  },
+  "indexes": [
+    {
+      "name": "S&P500",
+      "price_ticker": "^GSPC",
+      "volume_ticker": "SPY",
+      "status": "ok",
+      "close": 7301.33,
+      "ret_1d_pct": 1.46,
+      "ret_5d_pct": 3.33,
+      "dv_vs_5d": 1.6,
+      "dv_vs_50d": 1.9,
+      "dv_vs_selloff_day": 1.88,
+      "volume_word": "多い",
+      "high_date": "2026-10-06",
+      "low_date": "2026-12-15",
+      "dd_low_pct": -11.8,
+      "dd_now_pct": -6.6,
+      "retrace_pct": 44.1
+    },
+    {
+      "name": "QQQ（ナスダック100）",
+      "price_ticker": "QQQ",
+      "volume_ticker": "QQQ",
+      "status": "ok",
+      "close": 677.9,
+      "ret_1d_pct": 1.57,
+      "ret_5d_pct": 5.83,
+      "dv_vs_5d": 1.37,
+      "dv_vs_50d": 1.27,
+      "dv_vs_selloff_day": 1.24,
+      "volume_word": "多い",
+      "high_date": "2026-10-06",
+      "low_date": "2026-11-20",
+      "dd_low_pct": -19.9,
+      "dd_now_pct": -10.8,
+      "retrace_pct": 45.9
+    },
+    {
+      "name": "SOX",
+      "price_ticker": "^SOX",
+      "volume_ticker": "SOXX",
+      "status": "ok",
+      "close": 10194.41,
+      "ret_1d_pct": 0.14,
+      "ret_5d_pct": 11.2,
+      "dv_vs_5d": 1.03,
+      "dv_vs_50d": 0.96,
+      "dv_vs_selloff_day": 0.89,
+      "volume_word": "平均並み",
+      "high_date": "2026-06-22",
+      "low_date": "2026-11-20",
+      "dd_low_pct": -42.5,
+      "dd_now_pct": -30.3,
+      "retrace_pct": 28.7
+    }
+  ],
+  "semis": {
+    "n": 42,
+    "status": "ok",
+    "up": 22,
+    "down": 20,
+    "avg_ret_pct": -0.26,
+    "median_ret_pct": 0.28,
+    "up_on_thin": 1,
+    "up_on_heavy": 12,
+    "down_on_thin": 7,
+    "down_on_heavy": 7,
+    "median_dv_vs_50d": 1.41,
+    "median_dv_vs_5d": 1.69,
+    "agg_dv_vs_5d": 1.72,
+    "agg_dv_vs_50d": 1.63,
+    "top_dv_ticker": "MU",
+    "top_dv_share_pct": 20.5,
+    "agg_ex_top_dv_vs_5d": 1.75,
+    "agg_ex_top_dv_vs_50d": 1.54,
+    "laggard_lead": {
+      "prior_bars": 20,
+      "rank_corr": -0.09,
+      "worst_third_avg_ret_pct": -0.1,
+      "best_third_avg_ret_pct": -0.95,
+      "word": "偏りなし",
+      "n": 42
+    },
+    "agg_dv_vs_selloff_day": 1.61
+  },
+  "memory_us": {
+    "n": 5,
+    "status": "ok",
+    "up": 0,
+    "down": 5,
+    "avg_ret_pct": -4.12,
+    "median_ret_pct": -3.93,
+    "up_on_thin": 0,
+    "up_on_heavy": 0,
+    "down_on_thin": 1,
+    "down_on_heavy": 3,
+    "median_dv_vs_50d": 1.57,
+    "median_dv_vs_5d": 1.61,
+    "agg_dv_vs_5d": 1.58,
+    "agg_dv_vs_50d": 1.73,
+    "top_dv_ticker": "MU",
+    "top_dv_share_pct": 69.6,
+    "agg_ex_top_dv_vs_5d": 1.52,
+    "agg_ex_top_dv_vs_50d": 1.22,
+    "laggard_lead": {
+      "prior_bars": 20,
+      "rank_corr": null,
+      "worst_third_avg_ret_pct": null,
+      "best_third_avg_ret_pct": null,
+      "word": null,
+      "n": 5
+    },
+    "rows": [
+      {
+        "ticker": "MU",
+        "ret_1d_pct": -6.22,
+        "dv_vs_50d": 2.11,
+        "dv_vs_5d": 1.61
+      },
+      {
+        "ticker": "SNDK",
+        "ret_1d_pct": -4.38,
+        "dv_vs_50d": 1.08,
+        "dv_vs_5d": 1.39
+      },
+      {
+        "ticker": "SKHY",
+        "ret_1d_pct": -3.33,
+        "dv_vs_50d": 0.88,
+        "dv_vs_5d": 1.16
+      },
+      {
+        "ticker": "WDC",
+        "ret_1d_pct": -3.93,
+        "dv_vs_50d": 1.85,
+        "dv_vs_5d": 1.88
+      },
+      {
+        "ticker": "STX",
+        "ret_1d_pct": -2.73,
+        "dv_vs_50d": 1.57,
+        "dv_vs_5d": 1.99
+      }
+    ],
+    "agg_dv_vs_selloff_day": 1.66
+  },
+  "names": [
+    {
+      "ticker": "NVDA",
+      "ret_1d_pct": 2.5,
+      "dv_vs_50d": 1.31,
+      "dv_vs_5d": 1.4,
+      "dv_vs_selloff_day": 1.11
+    },
+    {
+      "ticker": "AMD",
+      "ret_1d_pct": 1.12,
+      "dv_vs_50d": 1.13,
+      "dv_vs_5d": 1.52,
+      "dv_vs_selloff_day": 1.15
+    },
+    {
+      "ticker": "AVGO",
+      "ret_1d_pct": 0.51,
+      "dv_vs_50d": 4.03,
+      "dv_vs_5d": 2.6,
+      "dv_vs_selloff_day": 4.37
+    },
+    {
+      "ticker": "TSM",
+      "ret_1d_pct": -0.56,
+      "dv_vs_50d": 0.79,
+      "dv_vs_5d": 1.07,
+      "dv_vs_selloff_day": 0.93
+    },
+    {
+      "ticker": "MU",
+      "ret_1d_pct": -6.22,
+      "dv_vs_50d": 2.11,
+      "dv_vs_5d": 1.61,
+      "dv_vs_selloff_day": 2.13
+    },
+    {
+      "ticker": "SNDK",
+      "ret_1d_pct": -4.38,
+      "dv_vs_50d": 1.08,
+      "dv_vs_5d": 1.39,
+      "dv_vs_selloff_day": 0.79
+    },
+    {
+      "ticker": "SKHY",
+      "ret_1d_pct": -3.33,
+      "dv_vs_50d": 0.88,
+      "dv_vs_5d": 1.16,
+      "dv_vs_selloff_day": 1.06
+    },
+    {
+      "ticker": "WDC",
+      "ret_1d_pct": -3.93,
+      "dv_vs_50d": 1.85,
+      "dv_vs_5d": 1.88,
+      "dv_vs_selloff_day": 2.87
+    },
+    {
+      "ticker": "STX",
+      "ret_1d_pct": -2.73,
+      "dv_vs_50d": 1.57,
+      "dv_vs_5d": 1.99,
+      "dv_vs_selloff_day": 2.19
+    }
+  ],
+  "leveraged": {
+    "SOXL": {
+      "dv_usd_bn": 10.5,
+      "ret_1d_pct": 0.38,
+      "dv_vs_50d": 0.89,
+      "rank_in_history": 76,
+      "history_days": 757,
+      "record_date": "2026-06-09",
+      "record_usd_bn": 25.16
+    },
+    "SOXS": {
+      "dv_usd_bn": 4.31,
+      "ret_1d_pct": 0.56,
+      "dv_vs_50d": 0.83,
+      "rank_in_history": 51,
+      "history_days": 757,
+      "record_date": "2026-11-05",
+      "record_usd_bn": 11.59
+    },
+    "combined_vs_base": {
+      "ratio": 2.62,
+      "avg_50d": 2.94,
+      "percentile_in_history": 25.0,
+      "history_days": 757,
+      "meaning": "（SOXL＋SOXS）の売買代金 ÷ SOXX の売買代金。高いほど短期の値幅取りが多い"
+    }
+  },
+  "summary_ja": [
+    "指数：S&P500 +1.46%（売買代金は50日平均の1.90倍＝多い、5日平均の1.60倍）、QQQ（ナスダック100） +1.57%（売買代金は50日平均の1.27倍＝多い、5日平均の1.37倍）、SOX +0.14%（売買代金は50日平均の0.96倍＝平均並み、5日平均の1.03倍）。S&P500とSOXの売買代金はSPY・SOXXで代用",
+    "投げ売りの日（12/4、SOXX -6.6%）と比べた売買代金：S&P500 1.88倍、QQQ（ナスダック100） 1.24倍、SOX 0.89倍、半導体の合計 1.61倍",
+    "高値からの下げ幅のうち戻した割合：S&P500 44.1%（高値から-6.6%）、QQQ（ナスダック100） 45.9%（高値から-10.8%）、SOX 28.7%（高値から-30.3%）",
+    "半導体42銘柄：上げ22・下げ20（平均-0.3%）。上げた銘柄のうち、売買代金が50日平均より少ないのは1、1.5倍以上は12。合計の売買代金は5日平均の1.72倍、うちMUが20.5%を占め、除くと1.75倍",
+    "主役：偏りなし（直前20日の騰落率が下位3分の1の銘柄は今日平均-0.1%、上位3分の1は-0.9%、順位相関-0.09）",
+    "メモリー（米国5銘柄）：MU -6.2%（売買代金は50日平均の2.11倍）、SNDK -4.4%（売買代金は50日平均の1.08倍）、SKHY -3.3%（売買代金は50日平均の0.88倍）、WDC -3.9%（売買代金は50日平均の1.85倍）、STX -2.7%（売買代金は50日平均の1.57倍）",
+    "レバレッジETF：SOXL 売買代金 約105億ドル（50日平均の0.89倍、手元の757日で76番目）、SOXS 売買代金 約43億ドル（50日平均の0.83倍、手元の757日で51番目）。（SOXL＋SOXS）÷SOXX は2.62（50日平均2.94、手元の期間で下から25%の位置）"
+  ],
+  "reading": "描写であり予測ではない。手元の約3年（高値から10%以上下げた局面で1日+4%以上上げた18回）では、売買代金の比や「売られた銘柄ほど上げた」の強さだけで、その後の上げ下げは分けられなかった（docs/rebound_quality.md）。底の局面（売られ尽くした後の経過）は sector_health.json の washout.phase を見る",
+  "definitions": {
+    "dv": "売買代金＝終値×出来高",
+    "dv_vs_50d": "当日の売買代金÷直前50営業日の平均（50日平均の何倍か。日次の表の出来高比＝20日平均とは基準が違う）",
+    "dv_vs_5d": "同÷直前5営業日の平均",
+    "dv_vs_selloff_day": "同÷投げ売りの日の売買代金",
+    "retrace_pct": "高値→その後の安値の下げ幅のうち、いままでに戻した割合（終値）",
+    "thin": "50日平均の1.0倍未満",
+    "heavy": "50日平均の1.5倍以上",
+    "volume_word": "50日平均比 0.8未満＝少ない、1.2超＝多い、その間＝平均並み"
+  },
+  "generated_utc": "2026-12-19T09:44:01Z",
+  "generated_jst": "2026-12-19 18:44 JST"
+}

@@ -1,0 +1,243 @@
+{
+  "generated_utc": "2026-12-19T09:44:00Z",
+  "generated_jst": "2026-12-19 18:44 JST",
+  "definitions_version": "1.2",
+  "config_version": "1.6",
+  "us_as_of": "2026-12-18",
+  "backfill": null,
+  "prices_generated_utc": "2026-12-19T09:41:11Z",
+  "prices_failed": [],
+  "rows": 82,
+  "missing_tickers": [],
+  "flags": {
+    "DRAM": [
+      "short_history:181"
+    ],
+    "^VIX": [
+      "jump:2026-11-05"
+    ],
+    "SKHY": [
+      "short_history:114",
+      "adr_ratio_or_data_suspect"
+    ]
+  },
+  "scores": {
+    "S": {
+      "score": 30.0,
+      "coverage_pct": 100,
+      "missing": []
+    },
+    "D": {
+      "score": 28.7,
+      "coverage_pct": 100,
+      "missing": []
+    },
+    "TECHNICAL": 29.6
+  },
+  "levels": {
+    "S1": -2,
+    "S2": 0,
+    "S3": 1,
+    "S4": -1,
+    "S5": -1,
+    "D1": -2,
+    "D2": 0,
+    "D3": -1,
+    "D4": 1,
+    "D5": -1,
+    "D6": -2
+  },
+  "breadth": {
+    "semis_broad": {
+      "tickers_with_data": 42,
+      "above_sma20": {
+        "positive": 41,
+        "valid": 42,
+        "pct": 97.6
+      },
+      "above_sma50": {
+        "positive": 23,
+        "valid": 42,
+        "pct": 54.8
+      },
+      "above_sma200": {
+        "positive": 10,
+        "valid": 41,
+        "pct": 24.4
+      },
+      "up_1w": {
+        "positive": 42,
+        "valid": 42,
+        "pct": 100.0
+      },
+      "up_1m": {
+        "positive": 30,
+        "valid": 42,
+        "pct": 71.4
+      },
+      "median_ret_1m": 6.43
+    },
+    "memory": {
+      "tickers_with_data": 10,
+      "above_sma20": {
+        "positive": 7,
+        "valid": 10,
+        "pct": 70.0
+      },
+      "above_sma50": {
+        "positive": 3,
+        "valid": 10,
+        "pct": 30.0
+      },
+      "above_sma200": {
+        "positive": 1,
+        "valid": 9,
+        "pct": 11.1
+      },
+      "up_1w": {
+        "positive": 9,
+        "valid": 10,
+        "pct": 90.0
+      },
+      "up_1m": {
+        "positive": 7,
+        "valid": 10,
+        "pct": 70.0
+      },
+      "median_ret_1m": 5.78
+    }
+  },
+  "adr": [
+    {
+      "ads": "SKHY",
+      "local": "000660.KS",
+      "fx": "KRW=X",
+      "status": "ok",
+      "date": "2026-12-18",
+      "premium_pct": 44.55,
+      "premium_avg20": 39.39,
+      "premium_min20": 24.21,
+      "premium_max20": 53.98,
+      "ads_ret_1w": 2.65,
+      "local_ret_1w": 5.15,
+      "direction_match": true,
+      "ratio_or_data_suspect": true,
+      "observations": 60,
+      "local_shares_per_ads": 0.1,
+      "ratio_source": "SEC Form 424B4 (2026-07-09): Each ADS represents one-tenth of a common share",
+      "timing_note": "KRX終値（韓国15:30）は同じ日付の米国終値の約14.5時間前。同日比較は近似値"
+    }
+  ],
+  "macro": {
+    "status": "failed",
+    "generated_utc": "2026-12-19T09:43:01Z",
+    "latest": {
+      "BAMLH0A0HYM2": {
+        "date": "2026-12-16",
+        "value": 3.89,
+        "chg_5obs": 0.24,
+        "chg_21obs": 0.46,
+        "chg_63obs": 1.21
+      },
+      "BAMLH0A3HYC": {
+        "date": "2026-12-16",
+        "value": 13.7,
+        "chg_5obs": 0.01,
+        "chg_21obs": 0.41,
+        "chg_63obs": 2.87
+      },
+      "DFII10": {
+        "date": "2026-12-16",
+        "value": 2.81,
+        "chg_5obs": 0.0,
+        "chg_21obs": -0.11,
+        "chg_63obs": 0.19
+      },
+      "DGS10": {
+        "date": "2026-12-16",
+        "value": 4.9,
+        "chg_5obs": -0.02,
+        "chg_21obs": -0.22,
+        "chg_63obs": -0.1
+      },
+      "DGS2": {
+        "date": "2026-12-16",
+        "value": 4.71,
+        "chg_5obs": -0.07,
+        "chg_21obs": -0.12,
+        "chg_63obs": 0.04
+      },
+      "DTWEXBGS": {
+        "date": "2026-12-11",
+        "value": 125.16,
+        "chg_5obs": 0.571,
+        "chg_21obs": 3.046,
+        "chg_63obs": 7.082
+      }
+    },
+    "failed": [
+      {
+        "series": "DGS10",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "series": "DFII10",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "series": "DTWEXBGS",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ]
+  },
+  "history_rows": {
+    "levels": 40,
+    "key": 638
+  },
+  "files": [
+    "semis_snapshot.csv",
+    "levels.json",
+    "resilience.json",
+    "adr_premium.csv",
+    "macro_daily.csv",
+    "history_levels.csv",
+    "history_key.csv",
+    "sector_health.json",
+    "history_health.csv",
+    "rebound_quality.json",
+    "history_rebound.csv",
+    "daily_signals.json"
+  ],
+  "resilience": {
+    "state": "調整中",
+    "dd_low_pct": -43.5,
+    "dd_now_pct": -31.9,
+    "next_candidates": [
+      "TXN",
+      "MPWR",
+      "SWKS",
+      "LSCC",
+      "ENTG",
+      "SNPS"
+    ],
+    "late_breaks": [
+      "QCOM"
+    ],
+    "sector_leaders": [
+      "LSCC",
+      "NXPI",
+      "MPWR",
+      "SNPS",
+      "AVGO"
+    ],
+    "sector_laggards": [
+      "SNDK",
+      "INTC",
+      "CRDO",
+      "NVDA",
+      "AMKR"
+    ]
+  },
+  "price_basis": "split_adjusted_ex_dividends(yahoo_close)",
+  "source": "Yahoo Finance via yfinance (unofficial) / FRED"
+}

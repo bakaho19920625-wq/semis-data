@@ -1,0 +1,35 @@
+{
+  "generated_utc": "2026-12-19T09:43:01Z",
+  "generated_jst": "2026-12-19 18:43 JST",
+  "status": "failed",
+  "series_latest_date": {},
+  "failed": [
+    {
+      "series": "DGS10",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "series": "DFII10",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "series": "DTWEXBGS",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "optional_failed": [
+    {
+      "series": "BAMLH0A0HYM2",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "series": "BAMLH0A3HYC",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "series": "DGS2",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "source": "FRED (fredgraph.csv, no API key)"
+}
