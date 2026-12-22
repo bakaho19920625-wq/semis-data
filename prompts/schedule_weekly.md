@@ -17,11 +17,7 @@
 - 米国株指標チェックの判定結果（週次の4c節・MARKET_CONTEXT・反転リスク「テック内部の崩れ」に転記するだけで、採点には使わない）：
   `curl -sSf https://raw.githubusercontent.com/bakaho19920625-wq/market-data/data/signals.json -o /home/claude/mkt_signals.json`
   届かなければ `rm -rf /home/claude/mkt-data && git clone -q --depth 1 --branch data https://github.com/bakaho19920625-wq/market-data.git /home/claude/mkt-data`。
-- semis_manifest.json の us_as_of を日付ラベル YYYY-MM-DD にする。
-- データの取り直し（1回だけ）：us_as_of が直近の米国取引日（金曜が休場の週は木曜）より古いとき、または run_status.json の macro が failure（金利・信用を FRED から取れなかった）のときは、第2節の確認（配信済みなら終わる）のあとに、データ更新を自分で起動する。
-  /home/claude/semis-data で `mkdir -p refresh && date -u +%Y-%m-%dT%H:%M:%SZ > refresh/request.txt && git add refresh/request.txt && git commit -q -m "refresh request" && git push origin main`。
-  30秒おきに `git -C /home/claude/semis-data fetch -q origin data && git -C /home/claude/semis-data show FETCH_HEAD:run_status.json` の run_utc を見て、push した時刻より新しくなるまで最大15分待ち、/home/claude/sd-data を取り直す（push が断られたら第6節の「push が断られたとき」）。
-  取り直しても us_as_of が古ければ「GitHubデータ未更新」と明記して続行。macro が failure のままなら、そのまま続行し、第4節で判定エージェントに「金利・信用は ○/○ の値（取れなかった）。X1 は暫定」と伝える。
+- 日付ラベル YYYY-MM-DD（<日付>）は、直近の米国取引日（通常は金曜、金曜が休場の週は木曜。土日・NYSE 休場日を除く）にする。semis_manifest.json の us_as_of と見比べる。
 
 ## 2. 配信済みの確認
 - 同じ日付の週次がすでにある（reports/<日付>.md があり、handoff/latest.yaml の REPORT_DATE が同じ）なら、何も送らず終了する（再試行の回が、前の回が成功した日に二重に作らないため。再試行の時刻が増えても同じ規則）。
@@ -29,6 +25,12 @@
   prompts/archive_page.md の手順 1〜3（種類 semis_weekly）だけを行い（ページに入っていない週次があれば入れる）、
   最後の返答を次の1行だけにする：「<日付> の週次定点観測は配信済みです。レポートはここに並んでいます：https://claude.ai/artifact/8yev96zRruPECPTdCEu7P8」
   配信済みなら、ここで終わる。第3節から先と prompts/collector.md・prompts/judge.md は読まなくてよい。
+
+- データの取り直し（配信していない週だけ、1回）：us_as_of が <日付> より古いとき、または macro_manifest.json の failed か optional_failed が空でない（金利・信用を FRED から取れなかった系列がある）ときは、データ更新を自分で起動する。
+  /home/claude/semis-data で `mkdir -p refresh && date -u +%Y-%m-%dT%H:%M:%SZ > refresh/request.txt && git add refresh/request.txt && git commit -q -m "refresh request" && git push origin main`（push が断られたら第6節の「push が断られたとき」）。
+  30秒おきに `git -C /home/claude/semis-data fetch -q origin data && git -C /home/claude/semis-data show FETCH_HEAD:run_status.json` の run_utc を見て、push した時刻より新しくなるまで最大15分待ち、/home/claude/sd-data を取り直す。
+  それでも us_as_of が古ければ、<日付> を us_as_of に直し、「GitHubデータ未更新」と明記して続行（その日付の週次がすでにあれば、「GitHubデータが更新されていません（基準日○○）」と1行送って終了）。
+  金利・信用が取れないままなら、そのまま続行し、第4節で判定エージェントに「○○（系列）は ○/○ の値（取れなかった）。X1 は暫定」と伝える（DFII10 か DTWEXBGS が取れなかったとき）。
 
 ## 3. 収集（第1段階）
 - Agent（subagent_type: "general-purpose"、effort: 第0節の深さ、run_in_background: false）に prompts/collector.md に完全に従わせる。
@@ -113,11 +115,11 @@ reports/<日付>.md を SendUserFile で送る。
 - 次の4つの止まり方をしない：(1)「次は○○をします」と書いただけで終える、(2)「続けますか」と尋ねて待つ、
   (3) 決めなくても進められることを並べて判断を求める、(4) 区切り（書き手が書き終えた、点検が通った、push できた）で終える。
   途中経過を書くときは、次の道具の呼び出しと同じ返答の中に書く。
-- 止まってよいのは、この手順書が「終了」と書いている場面だけ：配信済み（第2節）、そして第6節の保存と第7節の配信がすべて終わったとき。
+- 止まってよいのは、この手順書が「終了」と書いている場面だけ：配信済みとデータ未更新（第2節）、そして第6節の保存と第7節の配信がすべて終わったとき。
 - 最初に、第1節〜第7節をやることリストに入れ（TaskCreate が使えるとき）、1つ終えるごとに消す。
 - 障害（エラー、タイムアウト、空の結果、取得の失敗）は、原因を見て別の方法を試す。代わりの手順が決まっているものは、その節に書いてあるとおりにする。
 - 収集と判定の Agent は順番に1つずつ動かす（収集の出力を判定が読むため）。Agent が戻ったら、同じ返答の中で次の節の道具を呼ぶ。
 - 変えないもの（障害ではなく決まり）：data ブランチ、prompts/ とプログラム、market-data リポジトリ。個人の保有・数量・売買指示は扱わない。
-- GitHub への書き込みは git の push だけで行う（第1節のデータの取り直しと、第6節の保存）。
+- GitHub への書き込みは git の push だけで行う（第2節のデータの取り直しと、第6節の保存）。
   add_repo と gh は、第6節の「push が断られたとき」以外では使わない。
   `gh auth status` も実行しない（gh が使えるときでも「The token in GH_TOKEN is invalid.」と出るので、判断材料にならない。2026-11-10 に確認）。
