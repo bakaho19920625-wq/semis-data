@@ -1,4 +1,4 @@
-# 半導体・メモリー定点観測｜追加仕様「セクターの状態」（sector_health v1.3、config 1.6）
+# 半導体・メモリー定点観測｜追加仕様「セクターの状態」（sector_health v1.4、config 1.6）
 
 作成 2026-11-10。v1.1（同日）：底の局面（washout.phase）と 2.4b「3条件がそろった後の経過」を追加、「外れなし」の表現を訂正。実装：`build_health.py`（出力 `sector_health.json`、履歴 `history_health.csv`）、`build_signals.py`（前日比の変化点）。
 設定：`config.json` の `sector_health`。プロンプト：日次 v1.7 の 0節、判定 v6.7 の 4d節と引継ぎ `SECTOR_HEALTH`。
@@ -122,6 +122,7 @@
 
 底の3条件がそろった局面で SOXL（半導体の3倍）を買い、リバウンドを取る場合の、本人が決めた決めごと。指標の合図ではない。
 `build_health.py` が `washout.plan` に、きょうの終値に当てはめた線と日付を出す（設定は `sector_health.rebound_plan`。無ければ既定値）。
+v1.4（2026-12-22）で、終値から見て線まであと何%か（`stop.to_line_pct`・`half_sell.to_line_pct`）と、3%以内の線の名前（`near`）を足した。決めごとの中身は同じで、レポートで見つけやすくするための表示。
 
 | 項目 | 決めごと |
 |---|---|

@@ -1,4 +1,4 @@
-# 半導体・メモリー定点観測｜日次の定期実行（流れ） schedule_daily v2.1
+# 半導体・メモリー定点観測｜日次の定期実行（流れ） schedule_daily v2.2
 # 定期実行（スケジュールタスク）の入口。上から順に進める。定期実行の本文は、このファイルを読む指示だけ。手順を変えるときはこのファイルを直す。
 # レポートの書き方は prompts/daily.md と prompts/daily/（節ごと）。欠けた日の補完は prompts/daily_backfill.md。読む用の保管ページへの保存は prompts/archive_page.md。変更の履歴は prompts/CHANGELOG.md（本文には履歴を書かない）。
 
@@ -54,7 +54,7 @@
 
 ## 5. 欠けた日と、先週の週次の確認
 - 欠けた日の確認：reports/daily/ に無い米国取引日（/home/claude/sd-data/history_levels.csv の us_as_of の列が取引日の一覧）が直近にあれば、今日の日次の前に prompts/daily_backfill.md を読んで補完版を作る（最大3日分。古い順）。
-- 直近の金曜の週次 reports/<金曜の日付>.md が無いとき、火・水・木の配信（基準日が月〜水の日次）では、配信の冒頭に「先週の週次定点観測は未作成です。「半導体の週次を補完して」で作れます」と1行出す（日次の中で週次は作らない）。
+- 前の週の最後の米国取引日（history_levels.csv の us_as_of。通常は金曜、金曜が休場の週は木曜。例：12/25 が休場の週は 2026-12-24）の週次 reports/<その日付>.md が無いとき、火・水・木の配信（基準日が月〜水の日次）では、配信の冒頭に「先週の週次定点観測は未作成です。「半導体の週次を補完して」で作れます」と1行出す（日次の中で週次は作らない）。
 
 ## 6. 作成（書き手に任せる）
 - レポートを書く作業は、Agent 1つに任せる（subagent_type: "general-purpose"、effort: 第0節の深さ、run_in_background: false）。

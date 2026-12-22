@@ -36,7 +36,7 @@ import pandas as pd
 
 import build_snapshot as bs
 
-HEALTH_VERSION = "1.3"   # 1.3（2026-12-08）：決めごとを plan_walk（検証と同じ順で1日ずつ）で数える。保有中に次の起点が出たら付け替え。1.2（2026-12-08）：リバウンド狙いの決めごと（washout.plan）を追加。1.1（2026-11-10）：底の局面（washout.phase）と、3条件がそろった後の経過の参考値
+HEALTH_VERSION = "1.4"   # 1.4（2026-12-22）：決めごとの線まであと何%か（to_line_pct）と、線が近い印（near）を足す（決めごとの中身は同じ）。1.3（2026-12-08）：決めごとを plan_walk（検証と同じ順で1日ずつ）で数える。保有中に次の起点が出たら付け替え。1.2（2026-12-08）：リバウンド狙いの決めごと（washout.plan）を追加。1.1（2026-11-10）：底の局面（washout.phase）と、3条件がそろった後の経過の参考値
 JST = timezone(timedelta(hours=9))
 DEFAULT = {
     "index": "SOXX",
@@ -254,6 +254,9 @@ def plan_walk(c, ma, starts, i, stop_pct, window, deadline):
     return ep
 
 
+NEAR_PCT = 3.0   # 決めごとの線に「近い」とみなす距離（%）。SOXX の1日の値動きは平均2.6%（2025-12〜2026-12）で、翌日に届きうる幅
+
+
 def rebound_plan(all3, S, w, rp):
     """リバウンド狙いの決めごと（末尾の日について）。all3＝3条件そろいの日、S＝指数の終値。売買の指示ではなく、本人が決めた線と日付の現在位置を出すだけ。
     起点＝底の局面と同じ（3条件そろいの間隔が episode_gap 営業日未満なら同じ局面）。
@@ -287,15 +290,24 @@ def rebound_plan(all3, S, w, rp):
     if ep["reanchors"] and ep["reanchors"][-1] == i:
         events.append("reanchor")
     ma_now = None if pd.isna(ma.iloc[i]) else float(ma.iloc[i])
+    # 線まであと何%か（2026-12-22。終値から見た距離。close_vs_line_pct は線から見た距離で、向きも分母も違う）。near＝まだ条件に当たっていない線が NEAR_PCT% 以内
+    to_stop = round((line / c - 1) * 100, 2)
+    to_half = None if ma_now is None else round((ma_now / c - 1) * 100, 2)
+    near = []
+    if status in ("active", "active_half_sold"):
+        if half is None and to_half is not None and abs(to_half) <= NEAR_PCT:
+            near.append("half_sell")
+        if abs(to_stop) <= NEAR_PCT:
+            near.append("stop")
     return {
-        "status": status, "status_ja": PLAN_JA[status], "etf": rp["etf"],
+        "status": status, "near": near, "near_pct": NEAR_PCT, "status_ja": PLAN_JA[status], "etf": rp["etf"],
         "anchor_date": d(a), "first_anchor_date": d(ep["first"]), "reanchor_dates": [d(x) for x in ep["reanchors"]], "anchor_close": round(ac, 2), "bars_since_anchor": bars, "close": round(c, 2), "close_vs_anchor_pct": round((c / ac - 1) * 100, 2),
         "first_buy": {"date": nxt(ep["first"]), "ja": "予定額の半分。最初の起点の翌営業日（付け替えでは買い足さない）"},
         "second_buy": {"state": sb, "condition_ja": f"終値が起点の終値（{ac:.2f}）以下。起点から{rp['second_buy_window']}営業日以内",
                        "condition_met_date": None if dip is None else d(dip), "date": nxt(dip), "ja": "残りの半分。条件がそろった日の翌営業日"},
-        "stop": {"line": round(line, 2), "close_vs_line_pct": round((c / line - 1) * 100, 2), "hit_date": None if stop is None else d(stop),
+        "stop": {"line": round(line, 2), "to_line_pct": to_stop, "close_vs_line_pct": round((c / line - 1) * 100, 2), "hit_date": None if stop is None else d(stop),
                  "ja": f"終値が起点の終値の{rp['stop_pct']}%以下で、翌営業日にすべて売る。次の起点まで買わない"},
-        "half_sell": {"line_ma": rp["half_sell_ma"], "line": None if ma_now is None else round(ma_now, 2),
+        "half_sell": {"line_ma": rp["half_sell_ma"], "line": None if ma_now is None else round(ma_now, 2), "to_line_pct": to_half,
                       "close_vs_line_pct": None if ma_now is None else round((c / ma_now - 1) * 100, 2), "condition_met_date": None if half is None else d(half),
                       "date": nxt(half), "ja": f"終値が{rp['half_sell_ma']}日線を上回ったら、翌営業日に持ち高の半分を売る（1回だけ）"},
         "deadline": {"bars": rp["deadline_bars"], "bars_left": max(0, rp["deadline_bars"] - bars), "ja": f"起点から{rp['deadline_bars']}営業日で、翌営業日に残りを売る"},

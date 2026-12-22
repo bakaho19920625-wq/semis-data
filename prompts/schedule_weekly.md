@@ -1,4 +1,4 @@
-# 半導体・メモリー定点観測｜週次の定期実行 手順（流れ） schedule_weekly v2.1
+# 半導体・メモリー定点観測｜週次の定期実行 手順（流れ） schedule_weekly v2.2
 # 定期実行（スケジュールタスク）の本文は、このファイルを読む指示だけ。手順を変えるときはこのファイルを直す。
 # 収集は prompts/collector.md、判定は prompts/judge.md と prompts/judge/（判定基準と節ごと）が正本。ここは「準備・2段階の回し方・点検・保存・配信」の段取りだけ。
 # 欠けた週の補完は prompts/weekly_backfill.md。読む用の保管ページへの保存は prompts/archive_page.md。変更の履歴は prompts/CHANGELOG.md。
@@ -18,7 +18,10 @@
   `curl -sSf https://raw.githubusercontent.com/bakaho19920625-wq/market-data/data/signals.json -o /home/claude/mkt_signals.json`
   届かなければ `rm -rf /home/claude/mkt-data && git clone -q --depth 1 --branch data https://github.com/bakaho19920625-wq/market-data.git /home/claude/mkt-data`。
 - semis_manifest.json の us_as_of を日付ラベル YYYY-MM-DD にする。
-  直近の米国取引日より古ければ「GitHubデータ未更新」と明記して続行。
+- データの取り直し（1回だけ）：us_as_of が直近の米国取引日（金曜が休場の週は木曜）より古いとき、または run_status.json の macro が failure（金利・信用を FRED から取れなかった）のときは、第2節の確認（配信済みなら終わる）のあとに、データ更新を自分で起動する。
+  /home/claude/semis-data で `mkdir -p refresh && date -u +%Y-%m-%dT%H:%M:%SZ > refresh/request.txt && git add refresh/request.txt && git commit -q -m "refresh request" && git push origin main`。
+  30秒おきに `git -C /home/claude/semis-data fetch -q origin data && git -C /home/claude/semis-data show FETCH_HEAD:run_status.json` の run_utc を見て、push した時刻より新しくなるまで最大15分待ち、/home/claude/sd-data を取り直す（push が断られたら第6節の「push が断られたとき」）。
+  取り直しても us_as_of が古ければ「GitHubデータ未更新」と明記して続行。macro が failure のままなら、そのまま続行し、第4節で判定エージェントに「金利・信用は ○/○ の値（取れなかった）。X1 は暫定」と伝える。
 
 ## 2. 配信済みの確認
 - 同じ日付の週次がすでにある（reports/<日付>.md があり、handoff/latest.yaml の REPORT_DATE が同じ）なら、何も送らず終了する（再試行の回が、前の回が成功した日に二重に作らないため。再試行の時刻が増えても同じ規則）。
@@ -77,6 +80,7 @@
   - 10a節（需給と信用の市場の値）があり、YAML に FLOWS_CREDIT がある。
     ①買い戻しの燃料は market-data の reports/flows/fuel_latest.yaml の値と一致（再計算していない。読めない週は「未取得」）、②の HY・CCC は /home/claude/sd-data/semis_manifest.json の macro.latest の値。
     10a節の値が採点（LEVELS）・反転リスクの段階・シナリオ確率に使われていない。
+  - `washout.plan` の status が none 以外の週は、4d節に「決めごと」の1行があり、線と「あと○%」がデータ（`to_line_pct`）と一致している。
   - 倍率に基準（20日平均・50日平均）が書かれ、4d節で簡易版の割合を「上昇中」「下落中」と書いていない。
 
 ## 6. 保存
@@ -114,6 +118,6 @@ reports/<日付>.md を SendUserFile で送る。
 - 障害（エラー、タイムアウト、空の結果、取得の失敗）は、原因を見て別の方法を試す。代わりの手順が決まっているものは、その節に書いてあるとおりにする。
 - 収集と判定の Agent は順番に1つずつ動かす（収集の出力を判定が読むため）。Agent が戻ったら、同じ返答の中で次の節の道具を呼ぶ。
 - 変えないもの（障害ではなく決まり）：data ブランチ、prompts/ とプログラム、market-data リポジトリ。個人の保有・数量・売買指示は扱わない。
-- GitHub への書き込みは git の push だけで行う（第6節の保存）。
+- GitHub への書き込みは git の push だけで行う（第1節のデータの取り直しと、第6節の保存）。
   add_repo と gh は、第6節の「push が断られたとき」以外では使わない。
   `gh auth status` も実行しない（gh が使えるときでも「The token in GH_TOKEN is invalid.」と出るので、判断材料にならない。2026-11-10 に確認）。
