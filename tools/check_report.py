@@ -249,6 +249,27 @@ def mentioned(text, ticker):
     return any(n in text for n in names_of(ticker))
 
 
+def check_plan(doc, pos, r, a, sec, where):
+    """リバウンド狙いの決めごと（sector_health.json の washout.plan。2026-12-22）：期間中は sec の節に「決めごと」の行、
+    線が近い日・週（near が空でない）は冒頭に、何の線か（半分売る線／損切りの線）とその値が要る。古いデータ（near が無い）では冒頭は見ない。"""
+    sh = load_json(os.path.join(a.data, "sector_health.json")) if a.data else None
+    plan = ((sh or {}).get("washout") or {}).get("plan") or {}
+    if plan.get("status") in (None, "none"):
+        return
+    k = pos.get(sec)
+    if k is not None:
+        r.check("決めごと" in doc.body(k), where, "リバウンド狙いの決めごと（washout.plan）の行がありません")
+    k = pos.get("今日のひとこと")
+    if k is None:
+        return
+    top = doc.block(k)
+    for key, name in (("half_sell", "半分売る線"), ("stop", "損切りの線")):
+        if key in (plan.get("near") or []):
+            line = (plan.get(key) or {}).get("line")
+            r.check(name in top and line is not None and has_number(numbers(top), float(line)), "今日のひとこと",
+                    "決めごとの%s（%s、あと%s%%）が近いので、「行動の目安」に何の線かと値を書きます" % (name, line, (plan.get(key) or {}).get("to_line_pct")))
+
+
 def check_semis_daily(doc, r, a):
     backfill = "補完版" in "\n".join(doc.lines[:6])
     r.check(bool(doc.heads) and doc.heads[0][1] == 1 and "日次" in doc.heads[0][2], "題", "1行目が「# 半導体・メモリー定点観測｜日次 <基準日>（米国終値）」の形ではありません")
@@ -295,6 +316,7 @@ def check_semis_daily(doc, r, a):
                 parts = [x for x in re.split(r"[・／/、]", ph) if len(x) >= 2]
                 r.check(any(x in body for x in parts), "0節", "底の局面（%s）が書かれていません" % ph)
 
+    check_plan(doc, pos, r, a, "0. セクターの状態", "0節")
     k = pos.get("1. 本日のシグナル")
     if k is not None and sig is not None:
         head, body = doc.heads[k][2], doc.body(k)
@@ -896,6 +918,9 @@ def check_semis_weekly(doc, r, a):
     mkt = load_json(a.mkt) if a.mkt else None
     if man and m:
         r.check(m.group(1) == man.get("us_as_of"), "題", "題の日付がデータの基準日（%s）と違います（補完版・データ未更新の週はそのままでよい）" % man.get("us_as_of"), WARN)
+
+    if not (man and m and m.group(1) != man.get("us_as_of")):      # 補完版など、データの基準日が違う週は見ない
+        check_plan(doc, pos, r, a, "4d. セクターの状態", "4d")
 
     # 2026-12-04：引継ぎのYAMLは本文に貼らず、handoff/<日付>.yaml に書く（本文の4割がYAMLだったため）。本文の16節はリンクの1行。
     blocks = re.findall(r"```yaml\n(.*?)```", doc.text, flags=re.S)
