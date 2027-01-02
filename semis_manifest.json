@@ -1,0 +1,234 @@
+{
+  "generated_utc": "2027-01-02T11:14:51Z",
+  "generated_jst": "2027-01-02 20:14 JST",
+  "definitions_version": "1.2",
+  "config_version": "1.6",
+  "us_as_of": "2026-12-31",
+  "backfill": null,
+  "prices_generated_utc": "2027-01-02T11:13:56Z",
+  "prices_failed": [
+    "FORM"
+  ],
+  "rows": 82,
+  "missing_tickers": [],
+  "flags": {
+    "DRAM": [
+      "short_history:189"
+    ],
+    "^VIX": [
+      "jump:2026-11-05"
+    ],
+    "SKHY": [
+      "short_history:122",
+      "adr_ratio_or_data_suspect"
+    ],
+    "USDJPY=X": [
+      "ahead_of_us_close(intraday_bar?)"
+    ],
+    "KRW=X": [
+      "ahead_of_us_close(intraday_bar?)"
+    ]
+  },
+  "scores": {
+    "S": {
+      "score": 22.5,
+      "coverage_pct": 100,
+      "missing": []
+    },
+    "D": {
+      "score": 31.2,
+      "coverage_pct": 100,
+      "missing": []
+    },
+    "TECHNICAL": 25.1
+  },
+  "levels": {
+    "S1": -2,
+    "S2": -2,
+    "S3": 1,
+    "S4": -2,
+    "S5": 1,
+    "D1": -1,
+    "D2": -2,
+    "D3": -1,
+    "D4": 2,
+    "D5": 0,
+    "D6": -2
+  },
+  "breadth": {
+    "semis_broad": {
+      "tickers_with_data": 42,
+      "above_sma20": {
+        "positive": 10,
+        "valid": 42,
+        "pct": 23.8
+      },
+      "above_sma50": {
+        "positive": 8,
+        "valid": 42,
+        "pct": 19.0
+      },
+      "above_sma200": {
+        "positive": 7,
+        "valid": 41,
+        "pct": 17.1
+      },
+      "up_1w": {
+        "positive": 0,
+        "valid": 42,
+        "pct": 0.0
+      },
+      "up_1m": {
+        "positive": 10,
+        "valid": 42,
+        "pct": 23.8
+      },
+      "median_ret_1m": -9.45
+    },
+    "memory": {
+      "tickers_with_data": 10,
+      "above_sma20": {
+        "positive": 2,
+        "valid": 10,
+        "pct": 20.0
+      },
+      "above_sma50": {
+        "positive": 2,
+        "valid": 10,
+        "pct": 20.0
+      },
+      "above_sma200": {
+        "positive": 0,
+        "valid": 9,
+        "pct": 0.0
+      },
+      "up_1w": {
+        "positive": 0,
+        "valid": 10,
+        "pct": 0.0
+      },
+      "up_1m": {
+        "positive": 2,
+        "valid": 10,
+        "pct": 20.0
+      },
+      "median_ret_1m": -8.64
+    }
+  },
+  "adr": [
+    {
+      "ads": "SKHY",
+      "local": "000660.KS",
+      "fx": "KRW=X",
+      "status": "ok",
+      "date": "2026-12-30",
+      "premium_pct": 37.41,
+      "premium_avg20": 39.83,
+      "premium_min20": 29.45,
+      "premium_max20": 51.26,
+      "ads_ret_1w": -9.61,
+      "local_ret_1w": -4.91,
+      "direction_match": true,
+      "ratio_or_data_suspect": true,
+      "observations": 60,
+      "local_shares_per_ads": 0.1,
+      "ratio_source": "SEC Form 424B4 (2026-07-09): Each ADS represents one-tenth of a common share",
+      "timing_note": "KRX終値（韓国15:30）は同じ日付の米国終値の約14.5時間前。同日比較は近似値"
+    }
+  ],
+  "macro": {
+    "status": "ok",
+    "generated_utc": "2027-01-02T11:13:58Z",
+    "latest": {
+      "BAMLH0A0HYM2": {
+        "date": "2026-12-30",
+        "value": 3.56,
+        "chg_5obs": -0.02,
+        "chg_21obs": -0.04,
+        "chg_63obs": 0.32
+      },
+      "BAMLH0A3HYC": {
+        "date": "2026-12-30",
+        "value": 13.44,
+        "chg_5obs": 0.03,
+        "chg_21obs": -0.27,
+        "chg_63obs": 1.29
+      },
+      "DFII10": {
+        "date": "2026-12-30",
+        "value": 2.9,
+        "chg_5obs": 0.04,
+        "chg_21obs": 0.12,
+        "chg_63obs": 0.0
+      },
+      "DGS10": {
+        "date": "2026-12-30",
+        "value": 5.06,
+        "chg_5obs": 0.04,
+        "chg_21obs": 0.13,
+        "chg_63obs": -0.18
+      },
+      "DGS2": {
+        "date": "2026-12-30",
+        "value": 4.83,
+        "chg_5obs": -0.02,
+        "chg_21obs": 0.09,
+        "chg_63obs": -0.09
+      },
+      "DTWEXBGS": {
+        "date": "2026-12-24",
+        "value": 125.375,
+        "chg_5obs": -0.408,
+        "chg_21obs": 1.375,
+        "chg_63obs": 5.258
+      }
+    },
+    "failed": []
+  },
+  "history_rows": {
+    "levels": 48,
+    "key": 766
+  },
+  "files": [
+    "semis_snapshot.csv",
+    "levels.json",
+    "resilience.json",
+    "adr_premium.csv",
+    "macro_daily.csv",
+    "history_levels.csv",
+    "history_key.csv",
+    "sector_health.json",
+    "history_health.csv",
+    "rebound_quality.json",
+    "history_rebound.csv",
+    "daily_signals.json"
+  ],
+  "resilience": {
+    "state": "調整中",
+    "dd_low_pct": -43.5,
+    "dd_now_pct": -37.9,
+    "next_candidates": [
+      "TXN",
+      "MPWR",
+      "SWKS",
+      "LSCC"
+    ],
+    "late_breaks": [],
+    "sector_leaders": [
+      "LSCC",
+      "NXPI",
+      "AVGO",
+      "TXN",
+      "MPWR"
+    ],
+    "sector_laggards": [
+      "CRDO",
+      "SNDK",
+      "CAMT",
+      "FORM",
+      "INTC"
+    ]
+  },
+  "price_basis": "split_adjusted_ex_dividends(yahoo_close)",
+  "source": "Yahoo Finance via yfinance (unofficial) / FRED"
+}

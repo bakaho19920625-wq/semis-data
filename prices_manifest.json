@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2027-01-02T11:13:56Z",
+  "generated_jst": "2027-01-02 20:13 JST",
+  "runtime_sec": 14,
+  "source": "Yahoo Finance via yfinance (unofficial)",
+  "yfinance_version": "1.9.0",
+  "price_basis": "split_adjusted_ex_dividends(yahoo_close)",
+  "period": "3y",
+  "us_as_of": "2026-12-31",
+  "rows": 60044,
+  "tickers_requested": 83,
+  "tickers_ok": 83,
+  "tickers_failed": [
+    "FORM"
+  ],
+  "tickers_behind_us": [
+    "000660.KS",
+    "005930.KS",
+    "285A.T"
+  ],
+  "rows_kept_from_previous": 770,
+  "unclosed_dropped": {
+    "date": null,
+    "rows": 0
+  }
+}
