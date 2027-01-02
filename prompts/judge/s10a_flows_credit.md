@@ -4,7 +4,7 @@
 - 見出し：`### 10a. 需給と信用の市場の値`
 - （追補 R1、2026-11-10。表示のみ。採点・反転リスクの段階・シナリオ確率の計算には入れない）需給と信用の市場の値。
   配信（schedule_weekly.md 第7節の3「需給と信用」の1行）でも、①の棒と残り約○割、②の要点、④のまとめを省かない：
-  ①買い戻しの燃料：market-data の main ブランチ `reports/flows/fuel_latest.yaml`（https://raw.githubusercontent.com/bakaho19920625-wq/market-data/main/reports/flows/fuel_latest.yaml）から転記する。
+  ①買い戻しの燃料：/home/claude/mkt_fuel.yaml（market-data の main ブランチ `reports/flows/fuel_latest.yaml`。段取りの側が取っておく）から転記する。
   棒（`fuel.bar`）と「残り約○割（水準）」、入力3つを言葉で（プロの買い持ち／自分の判断で売買する投資家／機械的に売買するファンド。百分位・発表元・基準日を括弧）、
   これから出る売り・買い（`flows`：機械的な売りの見込み、自社株買いの解禁割合）、`sector_note`。
   前回YAMLの FLOWS_CREDIT.fuel と並べる（前回なしは「初回」）。

@@ -1,7 +1,7 @@
 # 半導体・メモリー定点観測｜追加仕様 v6.1「セクター内RS」「調整耐性」
 
 定義の正本は米国株指標チェック側の追補（E7.1 セクター相対強度、E7.2 調整耐性）：
-`https://raw.githubusercontent.com/bakaho19920625-wq/market-data/main/03_Addendum_v4.3_SectorRS_Resilience.txt`
+`03_Addendum_v4.3_SectorRS_Resilience.txt`（market-data の main。定期実行では /home/claude/mkt-docs/ にある）
 本ファイルは、この観測で使うパラメータ、データの出力先、プロンプトとの対応だけを書く。
 実装：build_snapshot.py（`sector_rs_and_resilience`）、build_signals.py。設定：config.json の `sector_rs`・`resilience`。
 作成 2026-10-31（当時：DEFINITIONS 1.2、config 1.3、判定プロンプト v6.1、日次プロンプト v1.1。プロンプトの版はその後上がっている）。

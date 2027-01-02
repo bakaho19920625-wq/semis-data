@@ -44,10 +44,9 @@
    semis-data では計算しない値で、**転記だけ**する。
    定義は market-data の `04_Addendum_v4.4_Breadth_FollowThrough.txt` と `06_Addendum_v4.5_Leadership_Hedge_SPYModel.txt`
 
-- 定期実行では段取り側が用意している：/home/claude/sd-data/（data ブランチ）、/home/claude/mkt_signals.json（market-data の signals.json）、/home/claude/semis-data/（main。handoff/、evidence/）。
-- 手元に無いときの取得経路：market-data の signals.json は `curl -sSf https://raw.githubusercontent.com/bakaho19920625-wq/market-data/data/signals.json -o /home/claude/mkt_signals.json`（届かなければ `git clone -q --depth 1 --branch data https://github.com/bakaho19920625-wq/market-data.git /home/claude/mkt-data`）。
-  シェルが使える環境では `git clone -q --depth 1 --branch data https://github.com/bakaho19920625-wq/semis-data.git md`（main は `--branch` なしで clone）。
-  シェルがない通常のチャットでは raw URL で読む：市場データは `https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/<ファイル名>`、引継ぎ・予測台帳・証拠は `https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/handoff/latest.yaml`、`https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/handoff/forecasts.csv`、`https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/evidence/latest.yaml`。
+- 定期実行では段取り側が用意している：/home/claude/sd-data/（data ブランチ）、/home/claude/mkt_signals.json（market-data の signals.json）、/home/claude/mkt_fuel.yaml（買い戻しの燃料）、/home/claude/mkt-docs/（米国株側の言葉と定義のファイル）、/home/claude/semis-data/（main。handoff/、evidence/）。
+- 手元に無いときの取り方：prompts/schedule_weekly.md の第1節（保存場所をつないでから git clone する）。
+  raw.githubusercontent.com のアドレスは使わない（非公開の保存場所は読めない）。シェルがない通常のチャットでは、必要なファイルを添付してもらう。
 
 ## データ監査
 - `run_status` に failure があればそのファイルは前回のもの。
