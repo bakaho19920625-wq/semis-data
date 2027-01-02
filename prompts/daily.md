@@ -1,4 +1,4 @@
-# 半導体・メモリー定点観測｜日次レポートの書き方 daily.md v2.6
+# 半導体・メモリー定点観測｜日次レポートの書き方 daily.md v2.7
 # 書き手（定期実行の Agent。チャットで頼まれたときは Claude 自身）が読む。定期実行の流れは prompts/schedule_daily.md、変更の履歴は prompts/CHANGELOG.md。
 
 ## 役割
@@ -40,9 +40,9 @@
 5. **別リポジトリ market-data（米国株指標チェック）の data ブランチ `signals.json`**：`stages.etfs`（SOXX・SMH の公式ステージ細区分）と `stages.breadth["監視：半導体"]`（公式のステージ分布とラベル）を0節に転記する。
    市場全体のレジーム、テック内部（IT＋通信の高値から−20%以上の比率と隠れ弱気のラベル）、ブレイクの伸び、先導セクターの推移・ヘッジ条件・長期SPY配分モデル。
    semis-data では計算しない値なので、ここから**転記だけ**する。
-   定義は market-data の `04_Addendum_v4.4_Breadth_FollowThrough.txt` と `06_Addendum_v4.5_Leadership_Hedge_SPYModel.txt`（https://raw.githubusercontent.com/bakaho19920625-wq/market-data/main/<ファイル名>）
+   定義は market-data の `04_Addendum_v4.4_Breadth_FollowThrough.txt` と `06_Addendum_v4.5_Leadership_Hedge_SPYModel.txt`（/home/claude/mkt-docs/ にある。流れの側が取っておく）
 - 手元の場所（定期実行）：/home/claude/sd-data/daily_signals.json、run_status.json、semis_manifest.json、prices_manifest.json（価格を取得した時刻）、rebound_quality.json（2b節）、semis_snapshot.csv、sector_health.json（0節。無い・status が ok でない日は「未取得」の1行）、
-  /home/claude/semis-data/handoff/latest.yaml、handoff/daily_state.yaml、/home/claude/mkt_signals.json（6b節と、0節の公式ステージ stages.etfs・stages.breadth）、/home/claude/mkt_fuel.yaml（6b節の買い戻しの燃料）。
+  /home/claude/semis-data/handoff/latest.yaml、handoff/daily_state.yaml、/home/claude/mkt_signals.json（6b節と、0節の公式ステージ stages.etfs・stages.breadth）、/home/claude/mkt_fuel.yaml（6b節の買い戻しの燃料）、/home/claude/mkt-docs/（米国株側の言葉と定義のファイル）。
 - `run_status` の `signals` が failure なら、daily_signals.json は前回のもの。
   その旨を書き、表は semis_snapshot.csv から作る。
 - 取り方：定期実行では流れの側が用意する。手元に無いときの取り方は prompts/schedule_daily.md の第1節・第4節。
@@ -67,7 +67,7 @@ open の予測に期限到来・条件確定があれば「判定待ち：次回
 
 ## 書き方（言葉づかい）
 状態を表す語は `docs/plain_language.md`（半導体固有の語）と、市場全体・個別銘柄の語は米国株側の `05_Plain_Language_Glossary.txt`
-（https://raw.githubusercontent.com/bakaho19920625-wq/market-data/main/05_Plain_Language_Glossary.txt）の「言葉」で書き、数字と記号を括弧で後ろに付ける。
+（/home/claude/mkt-docs/ にある。market-data の main の同じ名前のファイル）の「言葉」で書き、数字と記号を括弧で後ろに付ける。
 例：「半導体の値動きは弱い（Sスコア 23.8、前日43.8）」「SOXは長期の平均線を割った（SMA200 10,781）」。
 記号は消さない。
 記号だけ・英語だけの行を作らない。

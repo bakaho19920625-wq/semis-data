@@ -5,7 +5,7 @@
 
 作成 2026-11-01。日次（daily.md）・週次（judge.md）の両方で使う。採点の定義・閾値はここでは変えない。変えるのは「書き方」だけ。
 市場全体・個別銘柄・セクター内の語（レジーム、IX、BR、FB1、RSライン、リーダー／ラガード、調整耐性、ステージ等）は
-米国株側の対応表 `https://raw.githubusercontent.com/bakaho19920625-wq/market-data/main/05_Plain_Language_Glossary.txt` を使う（同じ言葉にそろえる）。
+米国株側の対応表 `05_Plain_Language_Glossary.txt`（market-data の main。定期実行では /home/claude/mkt-docs/ にある）を使う（同じ言葉にそろえる）。
 
 ## 0. 書き方の約束
 

@@ -8,27 +8,15 @@
 - mainブランチの `handoff/`：レポート間の引継ぎ（手動またはClaudeのコミットで更新）
 - 元データ：Yahoo Finance（yfinance経由の非公式な取得）、FRED
 
-### 経路A：シェルが使える環境
+### 取り方（シェルが使える環境）
+保存場所をつないでから（prompts/schedule_weekly.md 第1節。定期実行では段取りの側が済ませてあり、市場データは /home/claude/sd-data、main は /home/claude/semis-data にある）、次を実行する：
 `git clone -q --depth 1 --branch data https://github.com/bakaho19920625-wq/semis-data.git md`
 引継ぎ・証拠・プロンプトは main ブランチ：`git clone -q --depth 1 https://github.com/bakaho19920625-wq/semis-data.git hs`（`hs/handoff/`、`hs/evidence/`、`hs/prompts/`）。
 
-### 経路B：Web取得のみの環境（raw URL）
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/run_status.json
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/semis_manifest.json
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/levels.json
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/semis_snapshot.csv
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/history_key.csv
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/history_levels.csv
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/adr_premium.csv
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/resilience.json
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/daily_signals.json
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/macro_daily.csv
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/fundamentals_latest.json
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/fundamentals.csv
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/handoff/latest.yaml
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/handoff/forecasts.csv
-- https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/evidence/latest.yaml
-（`prices_daily.csv.gz` は圧縮ファイルのため経路Bでは読めない）
+### シェルが使えない環境
+raw.githubusercontent.com のアドレスは使わない（非公開の保存場所は読めない）。必要なファイルを添付してもらう：
+data ブランチの run_status.json、semis_manifest.json、levels.json、semis_snapshot.csv、history_key.csv、history_levels.csv、adr_premium.csv、resilience.json、daily_signals.json、macro_daily.csv、fundamentals_latest.json、fundamentals.csv と、
+main ブランチの handoff/latest.yaml、handoff/forecasts.csv、evidence/latest.yaml。
 
 | ファイル | 中身 |
 |---|---|
@@ -124,7 +112,7 @@ TrendForce/DRAMeXchange、WSTS、SEMI、SIA、Omdia、TechInsights。スポッ�
 
 ## 13. 需給・信用の市場の値・DC建設の実績（追補 R1、2026-11-10。収集プロンプト P1-7 の f・g、判定の10a節、日次の2b・6b節）
 - 買い戻しの燃料計（プロの持ち高の百分位、機械的な売りの見込み、自社株買いの解禁割合）：**半導体側では集めない**。米国株側（market-data）が週次と火曜の日次で更新する
-  控え https://raw.githubusercontent.com/bakaho19920625-wq/market-data/main/reports/flows/fuel_latest.yaml を転記する。定義は market-data の `08_Addendum_v4.7_Flows_Fuel_VolTerm.txt`。
+  控え（market-data の main の reports/flows/fuel_latest.yaml。定期実行では /home/claude/mkt_fuel.yaml）を転記する。定義は market-data の `08_Addendum_v4.7_Flows_Fuel_VolTerm.txt`。
   元の掲載先（参考。2026-11-10 に実在を確認）：TheStreet Pro「The Week Ahead」（Goldman のプライムブック・CTA、Deutsche Bank の持ち高、Citadel の自社株買いをまとめる）、
   Tickmill ブログ「Institutional Insights」（Deutsche Bank／Goldman の週次の要約）、Investing.com の Deutsche Bank positioning の記事
 - 信用の市場の値：CRWV・ORCL などの5年CDS、CRWV 2032年債（US$12.5億、表面利率9.625%）の利回りは、主要報道（CNBC、Yahoo Finance、Reuters、Bloomberg）の数字を使う。データの出どころは S&P Global Market Intelligence・LSEG など（記事に書かれたとおりに）。

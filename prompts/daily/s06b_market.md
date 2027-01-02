@@ -23,8 +23,8 @@
 - ヘッジと長期の目安：`hedge.allowed`・`hedge.status`・`hedge.setups`（銘柄、水準、損切り）を1行（許可外なら「検討できる地合いではない」）。
   `spy_model.allocation_pct`・`signal`・`signal_since` を1行「長く持つ分の目安 ○%（buy／sell、○月○日から）」。
   どちらも米国株側の条件の転記で、半導体の売買指示ではない。
-- 買い戻しの燃料：market-data の main ブランチ `reports/flows/fuel_latest.yaml` を読む
-  （`curl -sSf https://raw.githubusercontent.com/bakaho19920625-wq/market-data/main/reports/flows/fuel_latest.yaml -o /home/claude/mkt_fuel.yaml`。届かなければ「買い戻しの燃料：未取得」）。
+- 買い戻しの燃料：/home/claude/mkt_fuel.yaml を読む
+  （market-data の main ブランチ `reports/flows/fuel_latest.yaml`。流れの側が取っておく。無ければ「買い戻しの燃料：未取得」）。
   `fuel.bar` と、`line_ja` の先頭（最初の閉じ括弧まで）を1行で転記する（例「■■■■■■■■□□ 買い戻しの燃料：残り約8割（多い。11/6 週のデータ）」）。
   `line_ja` のその後ろの文（入力の内訳、これから出る売り・買い）は日次には書かない（週次の10a節にある）。
   `sector_note`（テック・半導体の持ち高についての発表元の言葉）があれば、1行120字に収まる範囲で続けて1句。

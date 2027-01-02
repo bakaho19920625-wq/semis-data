@@ -35,7 +35,7 @@
 | `prices_daily.csv.gz` | 全銘柄の日足（約3年） |
 | `rebound_quality.json` / `history_rebound.csv` | 戻りの質（追補 R1、2026-11-10）：S&P500・QQQ・SOX と半導体約40銘柄・メモリーの前日比と売買代金の比（50日平均／5日平均／投げ売りの日）、下げ幅のうち戻した割合、売られた銘柄ほど上げたか、レバレッジETF（SOXL・SOXS）の過熱。描写専用で採点・シグナルには使わない。定義と検証は `docs/rebound_quality.md`。失敗した日は前回のまま（`us_as_of` で確認） |
 
-生ファイルのURL：`https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/<ファイル名>`
+取り方：保存場所をつないでから `git clone --depth 1 --branch data`（手順は prompts/schedule_daily.md 第1節）
 
 ## main ブランチのファイル
 
@@ -48,7 +48,7 @@
 - `prompts/daily.md` … 日次レポートのプロンプト（daily_signals.json を読み、重要ニュースを少数確認して短く書く）。共通部分とひな形がこのファイル、節ごとの書き方が `prompts/daily/` のファイル。欠けた日・週の補完は `prompts/daily_backfill.md`・`prompts/weekly_backfill.md`、読む用の保管ページへの保存は `prompts/archive_page.md`、変更の履歴は `prompts/CHANGELOG.md`（本文には履歴を書かない）
 - `tools/check_report.py` … 書き上がったレポートを保存・配信の前に機械で点検する（見出しがひな形の順にそろっているか、表の行、全件並べる決まり、主な数字、書かない言い方、配信の長さ。見出しの一覧はプロンプトの「ひな形」の表から読む）。market-data と同じファイル
 - `tools/archive_doc.py` … 読む用の保管ページ（レポートだけが基準日の新しい順に並ぶ、ユーザー専用の Artifact。日次と週次に1つずつ）に入れる文書を `reports/` から作る。ページへの書き込みは定期実行が段取りファイルのとおり行う（2026-11-10）
-- `prompts/schedule_daily.md` / `prompts/schedule_weekly.md` … 定期実行（スケジュールタスク。日次は火〜土 7:21（データ未更新や利用上限なら 9:21・12:21 に再試行）、週次は土 10:11（利用上限などで動けなければ 14:11・19:11 に再試行）。日本時間。米国株側の日次 7:07 の後。新しいセッションで動く）の段取り。定期実行の本文はこれを読む指示だけにし、手順はここで直す。レポートを書く作業は Agent に任せ、深さ（effort）は各ファイルの「0. 設定」の1行で決める（2026-11-10 から xhigh。モデルは定期実行の設定で claude-opus-5-5）
+- `prompts/schedule_daily.md` / `prompts/schedule_weekly.md` … 定期実行（スケジュールタスク。日次は火〜土 7:21（データ未更新や利用上限なら 9:21・12:21 に再試行）、週次は土 10:11（利用上限などで動けなければ 14:11・19:11 に再試行）。日本時間。米国株側の日次 7:07 の後。新しいセッションで動く）の段取り。定期実行の本文はこれを読む指示だけにし、手順はここで直す。レポートを書く作業は Agent に任せ、深さ（effort）は各ファイルの「0. 設定」の1行で決める（2026-11-10 から xhigh。モデルは定期実行の設定で claude-opus-5-6（2027-01-02から。それまで claude-opus-5-5））
 - `docs/sources.md` … 収集プロンプトが最初に1回読む情報源マップ。`docs/universe_kpi.md` … 必要なときだけ読む参照資料。`docs/sector_rs_resilience.md` … セクター内の強弱と調整耐性の定義
 - `docs/plain_language.md` … やさしい表記の対応表（段階・スコア・小項目・判定の語を日本語に。日次・週次の書き方の約束）。`docs/sector_health.md` … セクターの状態の定義と15年の検証結果（乗り換え戦略が負けた記録を含む）
 - `docs/base_rates.md` … 株価の位置ごとの基準率（SOX が高値から○%下にいた日の、3か月後の実績）。週次の11節・14節で、シナリオの確率の横に並べる。
@@ -64,6 +64,6 @@
 ## 注意
 
 - データ元は Yahoo の非公式な取得方法のため、まれに失敗する日がある
-- 公開リポジトリのため、個人の保有情報などは置かない。SEC への名乗り（User-Agent）は GitHub の noreply アドレスを既定にし、変えるときは Secret `SEC_USER_AGENT` に置く（ファイルには書かない）
+- 個人の保有情報などは置かない（公開でも非公開でも同じ）。SEC への名乗り（User-Agent）は GitHub の noreply アドレスを既定にし、変えるときは Secret `SEC_USER_AGENT` に置く（ファイルには書かない）
 - GitHub Actions（クラウドのIP）からは SEC EDGAR が 403 で拒否される（2026-11-02 確認）。そのため四半期実績の機械取得は Yahoo で行い、SEC は収集エージェントが確認に使う。SEC に届く環境（自前のVM等）で `python fetch_fundamentals.py --source sec` を動かせば SEC の値に切り替わる
 - SEC の XBRL には決算発表（8-K）の数字は入らず、10-Q/10-K の受理後（発表の当日〜2週間後）に反映される。Yahoo の値も決算直後は未反映のことがある

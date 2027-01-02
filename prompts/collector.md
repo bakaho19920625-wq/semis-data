@@ -15,7 +15,7 @@
 - 機械取得の実績値：`fundamentals_latest.json`（data ブランチ。GitHub Actions が毎日、Yahoo Finance の四半期財務諸表から取った四半期実績（非公式・階層4）と、
   判断に効く数字を SEC の XBRL で確認するためのURL `sec_check_urls`。SEC に届く環境で動いたときは SEC の値（階層1）が入る。第2節）
 - 取得先と経路は `docs/sources.md` に従う（最初に1回読む）
-- シェルがない通常のチャットでは raw URL で読む：`https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/docs/sources.md`、`https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/handoff/latest.yaml`、`https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/main/evidence/latest.yaml`、`https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/semis_manifest.json`、`https://raw.githubusercontent.com/bakaho19920625-wq/semis-data/data/fundamentals_latest.json`
+- raw.githubusercontent.com のアドレスは使わない（非公開の保存場所は読めない）。シェルがない通常のチャットでは、docs/sources.md、handoff/latest.yaml、evidence/latest.yaml、data ブランチの semis_manifest.json と fundamentals_latest.json を添付してもらう
 - 通常のチャットでは出力したYAMLを私が判定のチャットに貼る。
   ファイル保存の指示がなければチャットに出力するだけでよい
 
